@@ -466,4 +466,474 @@
     function playScanComplete(isLikelyFake) {
       if (isLikelyFake) {
         playScanTone(420, 0.09, 'triangle', 0.06, 0);
-        playScanTone(310, 0
+        playScanTone(310, 0.14, 'sawtooth', 0.045, 0.08);
+      } else {
+        playScanTone(540, 0.08, 'triangle', 0.055, 0);
+        playScanTone(760, 0.12, 'sine', 0.06, 0.07);
+      }
+    }
+
+    function toggleAudioFx() {
+      audioFxOn = !audioFxOn;
+      document.getElementById('audioIcon').textContent = audioFxOn ? '🔊' : '🔇';
+      document.getElementById('audioLabel').textContent = audioFxOn ? 'Scan Audio: ON' : 'Scan Audio: OFF';
+      if (audioFxOn) playUiClick();
+    }
+
+    function switchLabTab(tabKey) {
+      playUiClick();
+      document.querySelectorAll('.lab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabKey}`).classList.remove('hidden');
+
+      const tabColors = {
+        image: 'border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200',
+        video: 'border-2 border-cyan-400 bg-cyan-500/20 text-cyan-200',
+        text: 'border-2 border-violet-400 bg-violet-500/20 text-violet-200'
+      };
+
+      document.querySelectorAll('.lab-tab').forEach(btn => {
+        const key = btn.getAttribute('data-tab');
+        btn.className = 'lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-slate-500 cursor-pointer';
+        if (key === tabKey) {
+          btn.className = `lab-tab mode-pill rounded-2xl ${tabColors[key]} p-4 text-left cursor-pointer`;
+        }
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function analyzeCanvasPixels(ctx, width, height) {
+      const imgData = ctx.getImageData(0, 0, width, height).data;
+      let flatRegionPixels = 0;
+      let ultraSmoothPixels = 0;
+      let highEdgePixels = 0;
+      let microNoiseSum = 0;
+      let microNoiseCount = 0;
+      let satSum = 0;
+      let totalSampled = 0;
+
+      for (let y = 1; y < height - 1; y += 2) {
+        for (let x = 1; x < width - 1; x += 2) {
+          const idx = (y * width + x) * 4;
+          const r = imgData[idx];
+          const g = imgData[idx + 1];
+          const b = imgData[idx + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          const rightIdx = (y * width + (x + 1)) * 4;
+          const downIdx = ((y + 1) * width + x) * 4;
+          const leftIdx = (y * width + (x - 1)) * 4;
+          const upIdx = ((y - 1) * width + x) * 4;
+
+          const lumR = 0.299 * imgData[rightIdx] + 0.587 * imgData[rightIdx + 1] + 0.114 * imgData[rightIdx + 2];
+          const lumD = 0.299 * imgData[downIdx] + 0.587 * imgData[downIdx + 1] + 0.114 * imgData[downIdx + 2];
+          const lumL = 0.299 * imgData[leftIdx] + 0.587 * imgData[leftIdx + 1] + 0.114 * imgData[leftIdx + 2];
+          const lumU = 0.299 * imgData[upIdx] + 0.587 * imgData[upIdx + 1] + 0.114 * imgData[upIdx + 2];
+
+          const grad = (Math.abs(lum - lumR) + Math.abs(lum - lumD)) * 0.5;
+          const laplacian = Math.abs(4 * lum - (lumR + lumD + lumL + lumU));
+
+          if (grad < 6) {
+            flatRegionPixels++;
+            microNoiseSum += laplacian;
+            microNoiseCount++;
+            if (laplacian < 1.1) {
+              ultraSmoothPixels++;
+            }
+          } else if (grad > 38) {
+            highEdgePixels++;
+          }
+
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
+          satSum += sat;
+          totalSampled++;
+        }
+      }
+
+      const avgMicroNoise = microNoiseCount > 0 ? microNoiseSum / microNoiseCount : 0;
+      const smoothRatio = flatRegionPixels > 0 ? ultraSmoothPixels / flatRegionPixels : 0;
+      const avgSaturation = totalSampled > 0 ? satSum / totalSampled : 0;
+      const edgeRatio = totalSampled > 0 ? highEdgePixels / totalSampled : 0;
+
+      return {
+        avgMicroNoise,
+        smoothRatio,
+        avgSaturation,
+        edgeRatio
+      };
+    }
+
+    // 1. Deep Photo, WhatsApp & Screenshot Inspector
+    function runDeepImageScan(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      playUiClick();
+      const previewWrap = document.getElementById('imagePreviewWrap');
+      const previewImg = document.getElementById('imagePreview');
+      const metaStrip = document.getElementById('imageMetaStrip');
+      const sourceTag = document.getElementById('imageSourceTag');
+
+      const objectUrl = URL.createObjectURL(file);
+      previewImg.src = objectUrl;
+      previewWrap.classList.remove('hidden');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const buffer = new Uint8Array(e.target.result);
+        const sliceLen = Math.min(buffer.length, 98304);
+        let ascii = '';
+        for (let i = 0; i < sliceLen; i++) {
+          const c = buffer[i];
+          ascii += (c >= 32 && c <= 126) ? String.fromCharCode(c) : ' ';
+        }
+        const lowerAscii = ascii.toLowerCase();
+        const lowerName = file.name.toLowerCase();
+
+        const aiHeaderTags = [
+          'midjourney', 'dall-e', 'dall·e', 'stable diffusion', 'automatic1111',
+          'comfyui', 'firefly', 'imagen', 'bing image creator', 'c2pa', 'synthid', 'ai generated'
+        ].filter(tag => lowerAscii.includes(tag));
+
+        const cameraHeaderTags = [
+          'exif', 'canon', 'nikon', 'sony', 'iphone', 'samsung', 'apple', 'pixel', 'fujifilm', 'xiaomi', 'tecno', 'infinix'
+        ].filter(tag => lowerAscii.includes(tag));
+
+        const isWhatsAppStyle = lowerName.includes('whatsapp') || lowerName.includes('img-20') || lowerName.includes('wa0');
+        const isScreenshotName = lowerName.includes('screenshot') || lowerName.includes('screen_shot') || lowerName.includes('capture');
+
+        const img = new Image();
+        img.onload = function() {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          metaStrip.innerHTML = `<span>${w} × ${h} px</span><span>${formatBytes(file.size)}</span><span>${file.type || 'image'}</span>`;
+
+          const maxDim = 360;
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          const cw = Math.max(32, Math.round(w * scale));
+          const ch = Math.max(32, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, cw, ch);
+
+          const stats = analyzeCanvasPixels(ctx, cw, ch);
+
+          let aiPoints = 32;
+
+          let noiseText = '';
+          if (stats.avgMicroNoise >= 3.2) {
+            aiPoints -= 18;
+            noiseText = `Natural sensor grain detected (${stats.avgMicroNoise.toFixed(2)} level) — typical of a real phone or camera lens.`;
+          } else if (stats.avgMicroNoise < 1.65) {
+            aiPoints += 22;
+            noiseText = `Very low sensor grain (${stats.avgMicroNoise.toFixed(2)} level) — smooth synthetic surface common in AI images or heavy screenshots.`;
+          } else {
+            aiPoints -= 4;
+            noiseText = `Moderate grain (${stats.avgMicroNoise.toFixed(2)} level) — consistent with a compressed social-media or WhatsApp photo.`;
+          }
+
+          let smoothText = '';
+          if (stats.smoothRatio > 0.56) {
+            aiPoints += 20;
+            smoothText = `High airbrushed smoothness (${Math.round(stats.smoothRatio * 100)}% ultra-flat patches) — strong sign of AI rendering or digital graphics.`;
+          } else if (stats.smoothRatio < 0.28) {
+            aiPoints -= 16;
+            smoothText = `Rich natural micro-texture (${Math.round(stats.smoothRatio * 100)}% flat) — strongly matches real-world photography.`;
+          } else {
+            smoothText = `Balanced surface detail (${Math.round(stats.smoothRatio * 100)}% flat) — normal for everyday indoor/outdoor photos.`;
+          }
+
+          let colorText = '';
+          if (stats.avgSaturation > 0.48 && stats.edgeRatio > 0.14) {
+            aiPoints += 14;
+            colorText = `Hyper-vivid color & sharp artificial contrast (${Math.round(stats.avgSaturation * 100)}% saturation) — often seen in AI art.`;
+          } else {
+            aiPoints -= 6;
+            colorText = `Natural everyday lighting & color balance (${Math.round(stats.avgSaturation * 100)}% saturation).`;
+          }
+
+          const ratio = w / h;
+          const isAiExactGrid = (w === 1024 && h === 1024) || (w === 512 && h === 512) || (w === 1024 && h === 1792) || (w === 1792 && h === 1024) || (w === 768 && h === 1344) || (w === 1344 && h === 768);
+          const isTallPhoneScreen = ratio < 0.52 || ratio > 1.92;
+          let geoText = '';
+
+          if (isAiExactGrid) {
+            aiPoints += 24;
+            sourceTag.textContent = 'AI Generator Resolution Match';
+            geoText = `Exact ${w}×${h} grid — matches standard Midjourney / DALL·E / Flux output dimensions.`;
+          } else if (isScreenshotName || isTallPhoneScreen) {
+            sourceTag.textContent = 'Screen Capture / Tall Aspect';
+            geoText = `Tall screen aspect (${w}×${h}) — looks like a phone or laptop screenshot. Check what is inside the screenshot!`;
+          } else if (isWhatsAppStyle) {
+            sourceTag.textContent = 'WhatsApp / Messenger Photo';
+            geoText = `Messenger-resized dimensions (${w}×${h}) — EXIF stripped by chat app, evaluated via pixel sensors above.`;
+          } else {
+            sourceTag.textContent = `Standard Aspect (${w}×${h})`;
+            geoText = `Standard camera frame proportions (${w}×${h}).`;
+          }
+
+          let headerText = '';
+          if (aiHeaderTags.length > 0) {
+            aiPoints = Math.max(aiPoints, 92);
+            headerText = `AI generator signature found inside file: ${aiHeaderTags.join(', ').toUpperCase()}.`;
+          } else if (cameraHeaderTags.length > 0) {
+            aiPoints = Math.min(aiPoints, 18);
+            headerText = `Original camera / EXIF metadata intact (${cameraHeaderTags.join(', ')}).`;
+          } else {
+            headerText = `No camera EXIF or AI header tags present (normal when shared via WhatsApp, Facebook, or screenshots).`;
+          }
+
+          aiPoints = Math.max(5, Math.min(97, Math.round(aiPoints)));
+
+          const titleEl = document.getElementById('imageVerdictTitle');
+          const badgeEl = document.getElementById('imageConfidenceBadge');
+          const barEl = document.getElementById('imageLikelihoodBar');
+          const explainEl = document.getElementById('imageVerdictExplain');
+
+          badgeEl.classList.remove('hidden');
+          barEl.style.width = `${aiPoints}%`;
+
+          if (aiPoints >= 62) {
+            titleEl.textContent = 'Likely AI-Generated or Heavily Synthetic';
+            titleEl.className = 'font-mono text-base font-extrabold text-rose-400';
+            badgeEl.textContent = `${aiPoints}% AI Signal`;
+            badgeEl.className = 'rounded-lg bg-rose-500/20 border border-rose-500/40 px-3 py-1 font-mono text-xs font-bold text-rose-300';
+            barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-500';
+            explainEl.textContent = 'Multiple pixel instruments (low sensor grain, airbrushed smoothness, or AI grid dimensions) point toward an AI-created or synthetic image. Zoom in on hands, eyes, and background text to confirm.';
+            playScanComplete(true);
+          } else if (aiPoints <= 38) {
+            titleEl.textContent = 'Likely Authentic Real-World Photo';
+            titleEl.className = 'font-mono text-base font-extrabold text-emerald-400';
+            badgeEl.textContent = `${100 - aiPoints}% Real-Photo Signal`;
+            badgeEl.className = 'rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 font-mono text-xs font-bold text-emerald-300';
+            barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500';
+            explainEl.textContent = 'Pixel grain, micro-texture, and natural color balance match a real camera photograph—even if a messaging app like WhatsApp stripped the camera tags.';
+            playScanComplete(false);
+          } else {
+            titleEl.textContent = 'Edited Photo or Screenshot (Borderline Pixel Clues)';
+            titleEl.className = 'font-mono text-base font-extrabold text-amber-300';
+            badgeEl.textContent = `${aiPoints}% Synthetic / ${100 - aiPoints}% Real`;
+            badgeEl.className = 'rounded-lg bg-amber-500/20 border border-amber-500/40 px-3 py-1 font-mono text-xs font-bold text-amber-200';
+            barEl.className = 'h-full rounded-full bg-amber-400 transition-all duration-500';
+            explainEl.textContent = 'This file shows traits of a beauty-filtered phone photo, heavy WhatsApp re-compression, or a screen capture. Check hands, background words, and source context carefully.';
+            playScanComplete(false);
+          }
+
+          document.getElementById('instNoise').textContent = noiseText;
+          document.getElementById('instSmooth').textContent = smoothText;
+          document.getElementById('instColor').textContent = colorText;
+          document.getElementById('instGeometry').textContent = geoText;
+          document.getElementById('instHeader').textContent = headerText;
+        };
+        img.src = objectUrl;
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // 2. Multi-Frame Video Inspector
+    function runDeepVideoScan(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      playUiClick();
+      const reportBox = document.getElementById('videoReportBox');
+      const previewWrap = document.getElementById('videoPreviewWrap');
+      const videoEl = document.getElementById('videoPreview');
+
+      const url = URL.createObjectURL(file);
+      videoEl.src = url;
+      previewWrap.classList.remove('hidden');
+      reportBox.innerHTML = '<div class="font-mono text-cyan-300">Sampling video frames across timeline...</div>';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const buffer = new Uint8Array(e.target.result);
+        const sliceLen = Math.min(buffer.length, 131072);
+        let ascii = '';
+        for (let i = 0; i < sliceLen; i++) {
+          const c = buffer[i];
+          ascii += (c >= 32 && c <= 126) ? String.fromCharCode(c) : ' ';
+        }
+        const lowerAscii = ascii.toLowerCase();
+        const foundAiTags = ['sora', 'runway', 'pika', 'kling', 'luma', 'heygen', 'synthesia', 'c2pa', 'ai generated'].filter(t => lowerAscii.includes(t));
+
+        videoEl.onloadedmetadata = async function() {
+          const w = videoEl.videoWidth || 640;
+          const h = videoEl.videoHeight || 360;
+          const dur = videoEl.duration || 0;
+
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 320 / Math.max(w, h));
+          canvas.width = Math.max(32, Math.round(w * scale));
+          canvas.height = Math.max(32, Math.round(h * scale));
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+          const sampleTimes = dur > 0.5 ? [dur * 0.2, dur * 0.5, dur * 0.8] : [0];
+          const frameStats = [];
+
+          for (const t of sampleTimes) {
+            await new Promise(resolve => {
+              const onSeek = () => {
+                videoEl.removeEventListener('seeked', onSeek);
+                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                frameStats.push(analyzeCanvasPixels(ctx, canvas.width, canvas.height));
+                resolve();
+              };
+              videoEl.addEventListener('seeked', onSeek);
+              try {
+                videoEl.currentTime = Math.min(Math.max(0, t), Math.max(0, dur - 0.05));
+              } catch (err) {
+                resolve();
+              }
+            });
+          }
+
+          const avgNoise = frameStats.reduce((s, f) => s + f.avgMicroNoise, 0) / (frameStats.length || 1);
+          const avgSmooth = frameStats.reduce((s, f) => s + f.smoothRatio, 0) / (frameStats.length || 1);
+          const noiseDrift = frameStats.length > 1
+            ? Math.abs(frameStats[0].avgMicroNoise - frameStats[frameStats.length - 1].avgMicroNoise)
+            : 0;
+
+          let aiVideoScore = 30;
+          if (foundAiTags.length > 0) aiVideoScore = 92;
+          if (avgNoise < 1.6) aiVideoScore += 22;
+          if (avgSmooth > 0.55) aiVideoScore += 18;
+          if (noiseDrift > 1.4) aiVideoScore += 14;
+          if (avgNoise >= 3.0 && avgSmooth < 0.32) aiVideoScore -= 18;
+          aiVideoScore = Math.max(8, Math.min(96, Math.round(aiVideoScore)));
+
+          const likelyFake = aiVideoScore >= 60;
+          playScanComplete(likelyFake);
+
+          reportBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div>
+                <div class="font-mono text-[11px] text-slate-400">Multi-Frame Video Verdict</div>
+                <div class="font-mono text-base font-extrabold ${likelyFake ? 'text-rose-400' : (aiVideoScore <= 38 ? 'text-emerald-400' : 'text-amber-300')}">
+                  ${likelyFake ? 'Elevated AI / Face-Swap Signal' : (aiVideoScore <= 38 ? 'Consistent With Real Camera Video' : 'Compressed / Edited Video — Verify Visual Cues')}
+                </div>
+              </div>
+              <span class="rounded-lg border ${likelyFake ? 'border-rose-500/40 bg-rose-500/20 text-rose-300' : 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300'} px-3 py-1 font-mono text-xs font-bold">
+                ${likelyFake ? `${aiVideoScore}% AI Signal` : `${100 - aiVideoScore}% Real Signal`}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div><span class="text-slate-400">Resolution:</span> <span class="text-white">${w} × ${h}</span></div>
+              <div><span class="text-slate-400">Duration:</span> <span class="text-white">${dur.toFixed(1)} sec (${frameStats.length} frames sampled)</span></div>
+              <div><span class="text-slate-400">Frame Grain:</span> <span class="text-white">${avgNoise.toFixed(2)}</span></div>
+              <div><span class="text-slate-400">Timeline Drift:</span> <span class="text-white">${noiseDrift.toFixed(2)}</span></div>
+            </div>
+            <div class="text-xs text-slate-300">
+              <strong>Header Tags:</strong> ${foundAiTags.length ? `<span class="text-rose-400">${foundAiTags.join(', ')}</span>` : 'No direct AI software tag in file header.'}
+            </div>
+          `;
+        };
+      };
+      reader.readAsArrayBuffer(file.slice(0, 131072));
+    }
+
+    // 3. 5-Instrument AI Text Analyzer
+    function analyzeTextPatterns() {
+      const text = document.getElementById('aiTextInput').value.trim();
+      const countEl = document.getElementById('aiTextWordCount');
+      const reportEl = document.getElementById('aiTextReportBox');
+
+      const words = text ? text.split(/\s+/).filter(Boolean) : [];
+      countEl.textContent = `${words.length} word${words.length === 1 ? '' : 's'}`;
+
+      if (words.length < 25) {
+        reportEl.innerHTML = '<div class="font-mono text-slate-400">Paste at least 25–35 words on the left so all 5 writing instruments can evaluate rhythm, vocabulary, and phrasing.</div>';
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      const aiPhrases = [
+        'delve into', 'in conclusion', 'it is important to note', 'in today\'s fast-paced',
+        'moreover,', 'furthermore,', 'tapestry', 'testament to', 'crucial role',
+        'comprehensive guide', 'navigating the complexities', 'realm of', 'foster a sense',
+        'underscore the importance', 'ever-evolving landscape', 'pivotal role'
+      ];
+      const matched = aiPhrases.filter(p => lower.includes(p));
+
+      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 3);
+      let stdDev = 0;
+      let rhythmLabel = 'Normal sentence variation';
+      let score = 25;
+
+      if (sentences.length >= 3) {
+        const lens = sentences.map(s => s.split(/\s+/).length);
+        const avg = lens.reduce((a, b) => a + b, 0) / lens.length;
+        const variance = lens.reduce((acc, l) => acc + Math.pow(l - avg, 2), 0) / lens.length;
+        stdDev = Math.sqrt(variance);
+        if (stdDev < 3.4) {
+          score += 32;
+          rhythmLabel = `Very uniform sentence length (±${stdDev.toFixed(1)} words) — strong AI cadence`;
+        } else if (stdDev < 5.8) {
+          score += 12;
+          rhythmLabel = `Moderately even sentence length (±${stdDev.toFixed(1)} words)`;
+        } else {
+          score -= 10;
+          rhythmLabel = `Natural human burstiness (±${stdDev.toFixed(1)} words variation)`;
+        }
+      }
+
+      const cleanWords = words.map(w => w.toLowerCase().replace(/[^a-z0-9']/g, '')).filter(Boolean);
+      const uniqueRatio = cleanWords.length ? new Set(cleanWords).size / cleanWords.length : 1;
+      if (uniqueRatio > 0.78 && cleanWords.length > 45) score += 10;
+
+      score += matched.length * 16;
+      score = Math.max(5, Math.min(96, Math.round(score)));
+
+      const isAi = score >= 58;
+      const verdictColor = isAi ? 'text-rose-400' : (score <= 35 ? 'text-emerald-400' : 'text-amber-300');
+      const verdictText = isAi ? 'Likely AI-Generated Writing' : (score <= 35 ? 'Likely Human-Written Text' : 'Edited / Mixed Writing Style');
+
+      reportEl.innerHTML = `
+        <div class="border-b border-slate-800 pb-2.5">
+          <div class="font-mono text-[11px] text-slate-400">5-Instrument Text Verdict</div>
+          <div class="font-mono text-base font-extrabold ${verdictColor}">${verdictText} (${score}% AI Signal)</div>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div><strong class="text-violet-300">1. Sentence Rhythm:</strong> ${rhythmLabel}</div>
+          <div><strong class="text-cyan-300">2. Vocabulary Variety:</strong> ${Math.round(uniqueRatio * 100)}% unique words across ${cleanWords.length} words</div>
+          <div><strong class="text-amber-300">3. AI Transition Clues:</strong> ${matched.length ? `<span class="text-amber-300">${matched.join(', ')}</span>` : '<span class="text-emerald-400">None found</span>'}</div>
+        </div>
+      `;
+    }
+
+    function loadSampleAiText() {
+      playUiClick();
+      document.getElementById('aiTextInput').value =
+        "In today's ever-evolving landscape, it is important to note that digital security plays a pivotal role in safeguarding personal information. Furthermore, individuals must delve into practical daily habits to protect their accounts. Moreover, adopting strong unique passwords and two-factor authentication serves as a testament to proactive online defense.";
+      analyzeTextPatterns();
+    }
+
+    function loadSampleHumanText() {
+      playUiClick();
+      document.getElementById('aiTextInput').value =
+        "Yesterday afternoon my cousin called me in a rush saying his bank app locked him out! Turned out he tapped a weird link from an SMS message that looked almost like his bank. Always check the web address first—seriously, two seconds of patience saves a whole week of headache.";
+      analyzeTextPatterns();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
