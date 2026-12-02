@@ -15,7 +15,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy &amp; Terms of Service — CyberShield Check</title>
-  <meta name="description" content="Official Privacy Policy, Google AdSense cookie disclosure, and Terms of Service for CyberShield Check (cybershieldcheck.com)." />
+  <meta name="description" content="Privacy Policy, cookie and advertising disclosures, and Terms of Service for CyberShield Check (cybershieldcheck.com)." />
   <link rel="canonical" href="https://cybershieldcheck.com/privacy" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
@@ -27,16 +27,44 @@
           colors: {
             slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
             emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #070b14; color: #e2e8f0; }
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 68%);
+    }
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.92) 0%, rgba(13, 19, 34, 0.96) 100%);
       border: 1px solid rgba(52, 211, 153, 0.16);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    button:active, a:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
@@ -44,8 +72,8 @@
 
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
@@ -54,14 +82,14 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="/" class="hover:text-emerald-400 transition">Security Tools</a>
+        <a href="/" class="hover:text-emerald-400 transition">Safety Tools</a>
         <a href="/guides" class="hover:text-emerald-400 transition">Security Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About &amp; Contact</a>
-        <a href="/privacy" class="text-emerald-400 font-semibold">Privacy &amp; Terms</a>
+        <a href="/privacy" class="text-emerald-400 font-semibold transition">Privacy &amp; Terms</a>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white" aria-label="Open Navigation Menu">
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -71,7 +99,7 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Tools</a>
+        <a href="/" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Safety Tools</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
         <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About &amp; Contact</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Privacy &amp; Terms</a>
@@ -79,25 +107,54 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-8">
-    <section class="glass-card rounded-2xl p-6 sm:p-8">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Legal &amp; Data Protection</span>
+  <main class="hero-glow mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-8">
+    <section class="reveal glass-card rounded-2xl p-6 sm:p-8">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Privacy &amp; Data Protection</span>
       <h1 class="mt-2 text-3xl font-extrabold text-white">Privacy Policy</h1>
       <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-        <p><strong>Effective Date:</strong> November 21, 2026 • <strong>Website:</strong> https://cybershieldcheck.com</p>
-        <p><strong>1. Zero-Knowledge Client-Side Processing:</strong> Passwords, passphrases, quiz answers, and URLs entered into CyberShield Check tools are processed exclusively inside your local browser memory using client-side JavaScript. We never transmit, log, or store passwords or sensitive inputs on any server.</p>
-        <p><strong>2. DNS Queries:</strong> When using the Email Domain Spoofing Check, any email local-part before the <code class="text-emerald-400">@</code> symbol is stripped locally in your browser; only the domain name is queried against Cloudflare's public DNS-over-HTTPS resolver (<code class="text-slate-200">cloudflare-dns.com</code>) to retrieve public SPF and DMARC records.</p>
-        <p><strong>3. Advertising &amp; Cookies (Google AdSense):</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to <code class="text-emerald-400">cybershieldcheck.com</code> and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-emerald-400 underline">Google Ads Settings</a>.</p>
-        <p><strong>4. Contact:</strong> For privacy or compliance inquiries, contact publisher <strong>Mr. Soulwizard</strong> (Cybersecurity Defense Specialist) at <a href="mailto:official@cybershieldcheck.com" class="text-emerald-400 underline">official@cybershieldcheck.com</a>.</p>
+        <p><strong>Last Updated:</strong> December 2, 2026 • <strong>Website:</strong> <code class="text-emerald-400">https://cybershieldcheck.com</code></p>
+        <p>
+          Think of your browser like a locked room inside your own house. When you check a password or inspect a suspicious link on <strong>CyberShield Check</strong>, the work happens right inside that room on your own device—we do not pack your passwords or personal inputs into an envelope and mail them away to our servers.
+        </p>
+
+        <h2 class="pt-2 text-lg font-bold text-white">1. Browser-Only Tool Processing</h2>
+        <p>
+          Any password, passphrase, quiz answer, or link you type into our interactive tools is handled locally inside your browser using JavaScript. We do not collect, log, or store typed passwords or sensitive checker inputs on our own servers.
+        </p>
+
+        <h2 class="pt-2 text-lg font-bold text-white">2. Domain &amp; Sender Checks</h2>
+        <p>
+          When you check an email address or website name in our sender checker, any personal username before the <code class="text-emerald-400">@</code> sign is separated locally in your browser so only the public website domain is checked against public DNS records (such as Cloudflare DNS) to see if anti-impersonation records exist.
+        </p>
+
+        <h2 class="pt-2 text-lg font-bold text-white">3. Cookies, Analytics &amp; Advertising (Google AdSense)</h2>
+        <p>
+          Just like a shop tracks how many people walk through the front door each day to improve its shelves, we use basic analytics (such as Google Analytics) to understand which safety guides and tools are most helpful. Third-party advertising partners, including Google, may also use cookies or similar technologies to serve ads based on visits to <code class="text-emerald-400">cybershieldcheck.com</code> and other websites.
+        </p>
+        <p>
+          You can learn more about how Google handles ad cookies or manage your ad preferences anytime through <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-emerald-400 underline hover:text-emerald-300">Google Ads Settings</a> or your browser's privacy settings.
+        </p>
+
+        <h2 class="pt-2 text-lg font-bold text-white">4. Contacting Us</h2>
+        <p>
+          If you have any questions about privacy, data handling, or this policy, reach out directly to <strong>Mr. Soulwizard</strong> at <a href="mailto:official@cybershieldcheck.com" class="text-emerald-400 underline hover:text-emerald-300">official@cybershieldcheck.com</a>.
+        </p>
       </div>
     </section>
 
-    <section class="glass-card rounded-2xl p-6 sm:p-8">
-      <h2 class="text-2xl font-bold text-white">Terms of Service</h2>
+    <section class="reveal glass-card rounded-2xl p-6 sm:p-8">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Terms of Use</span>
+      <h2 class="mt-2 text-2xl font-bold text-white">Terms of Service</h2>
       <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-        <p>By accessing <strong>cybershieldcheck.com</strong>, you agree to use our security calculators and educational guides solely for lawful defensive and educational purposes.</p>
-        <p><strong>Educational Disclaimer:</strong> Entropy estimates, URL risk flags, and cyber hygiene scores are provided on an "as-is" informational basis and do not constitute formal legal, regulatory, or penetration-testing certification.</p>
-        <p><strong>Intellectual Property:</strong> All original articles, tool interfaces, and diagnostic scripts on cybershieldcheck.com are owned by CyberShield Check.</p>
+        <p>
+          By visiting and using <strong>cybershieldcheck.com</strong>, you agree to use our tools and guides for lawful, personal, or everyday defensive safety purposes only.
+        </p>
+        <p>
+          <strong>Helpful Guidance, Not a Guarantee:</strong> Our password strength estimates, link checks, safety quizzes, and guides are designed to help you make smarter everyday choices. Just like locking your front door makes your home safer without promising that nothing bad can ever happen outside, no tool or guide can guarantee 100% immunity from every online threat.
+        </p>
+        <p>
+          <strong>Original Content:</strong> All articles, explanations, tool layouts, and scripts on <code class="text-emerald-400">cybershieldcheck.com</code> belong to CyberShield Check unless stated otherwise. Please do not copy and republish full articles as your own.
+        </p>
       </div>
     </section>
   </main>
@@ -106,12 +163,27 @@
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center gap-5">
-        <a href="/" class="hover:text-emerald-400">Tools</a>
-        <a href="/guides" class="hover:text-emerald-400">Guides</a>
-        <a href="/about" class="hover:text-emerald-400">About &amp; Contact</a>
-        <a href="/privacy" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/" class="hover:text-emerald-400 transition">Safety Tools</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About &amp; Contact</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">official@cybershieldcheck.com</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
 </body>
 </html>
