@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5540405724745707"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YW01VN0L2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6YW01VN0L2');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide 02: Two-Factor Authentication &amp; Passkeys Explained — CyberShield Check</title>
+  <meta name="description" content="Complete plain-English guide to Two-Factor Authentication (2FA), SMS codes vs. authenticator apps, passkeys, backup recovery codes, and stopping login-bombarding scams." />
+  <link rel="canonical" href="https://cybershieldcheck.com/guide-2fa" />
+  <link rel="icon" type="image/gif" href="/favicon.gif" />
+  <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
+            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.15) 0%, rgba(7, 11, 20, 0) 50%),
+        radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-badge {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    button:active, a:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </span>
+        <span>CyberShield <span class="text-emerald-400">Check</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-glow border-b border-slate-800/70 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
+        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        Guide 02 Masterclass • Two-Step Login, Authenticator Apps &amp; Passkeys
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+        Two-Factor Authentication &amp; Passkeys: <span class="text-cyan-400">Needing Both a Key</span> and a <span class="text-emerald-400">Security Badge</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+        Even the strongest password can be leaked in a website breach or typed into a fake login screen by mistake. Learn how two-step login and passkeys stop intruders cold—even when they already hold your password—and how to avoid locking yourself out if you lose your phone.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/safety-checkup" class="rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-950/50 hover:bg-cyan-500 transition">
+          Run 5-Step Account Checkup ↗
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 transition">
+          ← All 8 Guides
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article + Sticky Chapter Sidebar -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="sticky top-24 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapters in This Guide</div>
+            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">1. Key + Security Badge Mental Model</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">2. The 3 Factors of Identity Proof</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">3. 5 Types of 2FA Compared Side-by-Side</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">4. How Passkeys Beat Phishing Websites</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">5. Real-Life Scenario: Email Master Key</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">6. Login Bombarding &amp; 2FA Traps</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">7. Never Lock Yourself Out: Backup Codes</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">8. Priority Rollout Checklist</a>
+            </nav>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-emerald-500/25">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Audit Your Accounts</div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+              Take our 60-second Personal Cyber Safety Checkup to see how well your email, mobile number, and backups are guarded.
+            </p>
+            <div class="mt-4 space-y-2">
+              <a href="/safety-checkup" class="block w-full rounded-xl bg-cyan-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-cyan-500 transition">
+                Start Safety Checkup ↗
+              </a>
+              <a href="/password-checker" class="block w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                Test Password Strength ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Long-Form Masterclass Content -->
+      <article class="lg:col-span-8 space-y-8">
+
+        <!-- Chapter 1 -->
+        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 01 • The Core Mental Model</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Needing Both a Key and a Security Badge</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Suppose you lock a room with a single metal key. No matter how heavy that key is, if someone quietly borrows it for ten seconds, makes a wax impression at a roadside locksmith, or finds a spare copy lying on a table, they can walk straight through the door whenever you step away.
+            </p>
+            <p>
+              Relying only on a password works the exact same way. Even if you craft a brilliant 20-character passphrase, a server breach at a third-party service, a shoulder-surfer at a cafe, or a split-second mistake on a lookalike webpage can put your password into the wrong hands.
+            </p>
+            <p>
+              <strong>Two-Factor Authentication (2FA)</strong>—often called <em>two-step verification</em> or <em>two-step login</em>—changes the lock from a single key to a <strong>two-part security checkpoint</strong>:
+            </p>
+            <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+              <li><strong>Step 1 (Your Key):</strong> You enter your password to prove you know the secret phrase.</li>
+              <li><strong>Step 2 (Your Security Badge):</strong> Before the door opens, the system asks for a second proof that only you physically hold—such as a rotating 6-digit code inside your phone, a tap prompt on your trusted device, or a fingerprint/passkey check.</li>
+            </ul>
+            <p>
+              If an attacker sitting in another city steals your password from a leaked database and tries to sign in at 2:00 AM, they hit a brick wall at Step 2 because your phone is sitting right beside your bed.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 02 • How Authentication Works</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">The Three Ways a Website Proves You Are Really You</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Every login system on the internet verifies your identity using one or more of three basic categories. True two-factor authentication always combines <strong>two different categories</strong>, not two questions from the same category:
+            </p>
+            <ol class="list-decimal space-y-3 pl-5 text-slate-300">
+              <li><strong>Something You Know:</strong> A password, a 4-digit ATM PIN, or a secret passphrase stored in your head.</li>
+              <li><strong>Something You Have:</strong> Your personal smartphone running an authenticator app, a SIM card registered to your line, or a physical USB/NFC security key on your keyring.</li>
+              <li><strong>Something You Are:</strong> A biometric check built into your device, such as your fingerprint sensor or facial recognition.</li>
+            </ol>
+            <div class="rounded-xl border border-cyan-500/30 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-200">
+              <strong class="text-cyan-400">Important Distinction:</strong> Asking for a password <em>plus</em> a "security question" like <em>"What street did you grow up on?"</em> is <strong>not</strong> real two-factor authentication—both rely on "something you know" (and your childhood street is often easy to find on social media). Combining a password ("something you know") with an authenticator app on your phone ("something you have") creates genuine two-layer protection.
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 03 • Comparing Your Choices</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Five Types of Two-Step Login: From Good to Unbeatable</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            When you open the <em>Security</em> menu inside Google, Apple, Microsoft, WhatsApp, Instagram, or your bank, you will often see several options. Every option is dramatically safer than having no 2FA at all, yet some stand up far better against advanced scams:
+          </p>
+
+          <div class="mt-5 overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-800 bg-slate-950 font-mono text-slate-300">
+                <tr>
+                  <th class="p-3.5">2FA Method</th>
+                  <th class="p-3.5">How It Works</th>
+                  <th class="p-3.5">Defense Strength</th>
+                  <th class="p-3.5">Main Watch-Out</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 bg-slate-950/60 text-slate-300">
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">Email Code</td>
+                  <td class="p-3.5">Sends a code to your email inbox</td>
+                  <td class="p-3.5 text-amber-400 font-semibold">Basic</td>
+                  <td class="p-3.5">Fails if your email itself isn't locked</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">SMS Text Code</td>
+                  <td class="p-3.5">Sends a 6-digit code via text message</td>
+                  <td class="p-3.5 text-amber-300 font-semibold">Good Baseline</td>
+                  <td class="p-3.5">Vulnerable to SIM-swap or lock-screen previews</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">Authenticator App</td>
+                  <td class="p-3.5">Generates offline 30-second codes on your phone</td>
+                  <td class="p-3.5 text-emerald-400 font-semibold">Strong (Recommended)</td>
+                  <td class="p-3.5">Save your backup codes before switching phones</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">Device Tap Prompt</td>
+                  <td class="p-3.5">Shows map &amp; device name; you tap Yes/No</td>
+                  <td class="p-3.5 text-emerald-300 font-semibold">Strong</td>
+                  <td class="p-3.5">Never tap "Yes" if you didn't just log in</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">Passkey / Hardware Key</td>
+                  <td class="p-3.5">Fingerprint/PIN tied cryptographically to the real site</td>
+                  <td class="p-3.5 text-cyan-400 font-semibold">Maximum (Phish-Proof)</td>
+                  <td class="p-3.5">Sync passkeys safely or register a backup device</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-violet-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 04 • Modern Defense</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Why Passkeys Are Changing Online Login Forever</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Traditional 6-digit codes have one clever weakness: if a scammer builds a pixel-perfect fake copy of a bank website and tricks you into typing your password <em>and</em> your 6-digit code onto that fake page, the scammer can quickly relay both into the real bank website in real time.
+            </p>
+            <p>
+              <strong>Passkeys</strong> solve that problem completely. When you set up a passkey on your phone or computer (supported by Google, Apple, Microsoft, PayPal, WhatsApp, GitHub, and many banks), your device creates a mathematical pair of keys: a public key stored by the real website, and a private key locked inside your device's security chip behind your fingerprint or screen PIN.
+            </p>
+            <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+              <li><strong>Domain-Bound Protection:</strong> Your phone checks the exact official web address automatically. If you accidentally click a lookalike link such as <code class="text-rose-300">g00gle-verify.com</code>, your passkey simply refuses to appear—making phishing pages powerless.</li>
+              <li><strong>No Codes to Type or Steal:</strong> Because there is no password or 6-digit number typed onto the screen, there is nothing for a fake form to capture or a data breach to leak.</li>
+              <li><strong>Fast Everyday Sign-In:</strong> You touch your fingerprint sensor or unlock your screen, and you are signed in within two seconds.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 05 • Real-Life Scenario</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Why Your Primary Email Inbox Is the Master Key Ring</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Think about what happens whenever you forget your password on almost any website—your bank, social media, cloud storage, shopping app, or domain registrar. You click <em>"Forgot Password,"</em> and where does the reset link go? Straight to your primary email inbox.
+            </p>
+            <p>
+              That means whoever controls your primary email inbox holds the master key ring to every single account connected to it. Picture someone putting heavy steel locks on every bedroom door inside a house while leaving the front door wide open with a bowl of spare keys sitting on the hallway table.
+            </p>
+            <p>
+              If you only have ten minutes today to improve your security, spend all ten minutes locking down your primary email account:
+            </p>
+            <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+              <li>Set a unique 4-word passphrase for your email that you use nowhere else.</li>
+              <li>Turn on Two-Step Verification using an Authenticator App or Passkey.</li>
+              <li>Remove old recovery phone numbers or secondary email addresses you no longer control.</li>
+              <li>Print or write down your 8-digit emergency backup codes and store them safely at home.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 06 • Scam Watch</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Three Two-Step Login Traps Scammers Use</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Because two-step login blocks direct hacking, scammers now try to trick <em>you</em> into handing over your second step voluntarily. Watch out for these three patterns:
+            </p>
+            <div class="space-y-3">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div class="font-mono text-xs font-bold text-amber-400">TRAP 1: "I Sent a Code to Your Phone by Mistake"</div>
+                <p class="mt-1 text-xs sm:text-sm">A WhatsApp message—sometimes even from a friend's hijacked account—says: <em>"Sorry! I accidentally entered your phone number when recovering my account. Can you forward me the 6-digit SMS code you just got?"</em> That code is actually for <strong>your own</strong> WhatsApp or email account. Never share it.</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div class="font-mono text-xs font-bold text-rose-400">TRAP 2: Login Bombarding ("MFA Fatigue")</div>
+                <p class="mt-1 text-xs sm:text-sm">An attacker who already has your password triggers 15 login approval prompts in a row late at night, hoping you get annoyed or sleepy and tap <em>"Yes, Approve"</em> just to make your phone stop buzzing. Always tap <strong>"No / Deny"</strong> and change your password the next morning.</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div class="font-mono text-xs font-bold text-cyan-400">TRAP 3: Fake "Bank Fraud Desk" Phone Calls</div>
+                <p class="mt-1 text-xs sm:text-sm">Someone calls claiming to be from your bank's security team blocking a fake transfer, and asks you to read out the one-time code just sent to your phone "to cancel the transaction." Real bank staff will never ask for your login or transfer PIN/OTP.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 07 • Disaster Prevention</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">How to Make Sure You Never Lock Yourself Out</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              The single biggest reason people hesitate to turn on two-step login is fear: <em>"What happens if my phone is stolen, falls into water, or breaks? Will I lose my email and photos forever?"</em>
+            </p>
+            <p>
+              That only happens when you rely on a single phone with no backup plan. Setting up a simple recovery safety net takes three minutes:
+            </p>
+            <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+              <li><strong>Download &amp; Store Backup Codes:</strong> Every major service gives you 8 to 10 one-time emergency backup codes when you turn on 2FA. Write them neatly on paper and keep them in a locked drawer or safe at home—never saved as an unencrypted screenshot on the same phone.</li>
+              <li><strong>Use Cloud-Synced Authenticator Apps:</strong> Apps like Google Authenticator (with account sync enabled), Microsoft Authenticator, or 2FAS let you restore your 2FA tokens onto a replacement phone safely.</li>
+              <li><strong>Register a Second Device or Passkey:</strong> Add both your phone and your home laptop as trusted passkey devices so either one can approve your sign-in.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/30">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 08 • Priority Rollout Checklist</span>
+          <h2 class="mt-1.5 text-2xl
