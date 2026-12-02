@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5540405724745707"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YW01VN0L2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6YW01VN0L2');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide 06: Securing Home Wi-Fi &amp; Staying Safe on Public Hotspots — CyberShield Check</title>
+  <meta name="description" content="Complete plain-English guide to locking down your home Wi-Fi router, WPA3/WPA2 encryption, guest networks, rogue airport/cafe hotspots, VPN basics, and safe travel habits." />
+  <link rel="canonical" href="https://cybershieldcheck.com/guide-wifi" />
+  <link rel="icon" type="image/gif" href="/favicon.gif" />
+  <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
+            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
+        radial-gradient(circle at 50% 30%, rgba(14, 165, 233, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-badge {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    button:active, a:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </span>
+        <span>CyberShield <span class="text-emerald-400">Check</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-glow border-b border-slate-800/70 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
+        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        Guide 06 Masterclass • Home Router Hardening &amp; Public Wi-Fi Safety
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+        Securing <span class="text-cyan-400">Home Wi-Fi</span> &amp; Staying Safe on <span class="text-emerald-400">Public Hotspots</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+        Every message, bank login, and file download passes through your wireless connection first. Learn how to lock down your home or shop router in ten minutes, separate guest devices, and avoid fake "Evil Twin" hotspots at airports, hotels, and cafes.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/safety-checkup" class="rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-950/50 hover:bg-cyan-500 transition">
+          Run Safety Checkup ↗
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 transition">
+          ← All 8 Guides
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article + Sticky Chapter Sidebar -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="sticky top-24 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapters in This Guide</div>
+            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">1. Open Radio Broadcast vs. Sealed Envelope</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">2. Six Steps to Lock Down a Home Router</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">3. Wi-Fi Security Modes Compared (WPA3 to Open)</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">4. Why You Need a Separate Guest Network</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">5. Real-Life Scenario: Fake Airport Wi-Fi</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">6. Public Hotspot Rules &amp; When a VPN Helps</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">7. Wi-Fi Myths vs. Everyday Facts</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">8. 10-Minute Router &amp; Travel Checklist</a>
+            </nav>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-emerald-500/25">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Generate Strong Wi-Fi Passwords</div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+              Need a strong passphrase for your home router admin login or main Wi-Fi network? Create one locally in seconds.
+            </p>
+            <div class="mt-4 space-y-2">
+              <a href="/password-checker" class="block w-full rounded-xl bg-cyan-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-cyan-500 transition">
+                Generate Router Passphrase ↗
+              </a>
+              <a href="/guide-firewall" class="block w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                Read Guide 03: Firewalls ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Long-Form Masterclass Content -->
+      <article class="lg:col-span-8 space-y-8">
+
+        <!-- Chapter 1 -->
+        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 01 • The Core Mental Model</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Shouting Across a Crowded Hall vs. Speaking in Code</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Unlike a physical internet cable plugged straight into a wall jack, Wi-Fi travels through the air as radio waves. Anyone sitting in a parked car outside your house, in the apartment next door, or at the next table in a cafe is inside that exact same radio bubble.
+            </p>
+            <p>
+              Using an unencrypted or weakly protected Wi-Fi network is like shouting sensitive bank details across a crowded hall—anyone within earshot with a basic receiver can listen in. Using modern Wi-Fi encryption (<strong>WPA3</strong> or <strong>WPA2-AES</strong>) plus <strong>HTTPS</strong> websites wraps every conversation inside a sealed, scrambled envelope that passersby cannot read.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 02 • Home &amp; Shop Setup</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Six Steps to Lock Down Your Home or Office Router</h2>
+          <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <li><strong>Change the Router Admin Password Immediately:</strong> Most routers ship with factory admin logins like <code class="text-rose-300">admin / admin</code> printed on the bottom sticker. Anyone who connects to your Wi-Fi can log into your router dashboard and alter DNS settings unless you replace that factory admin password with a strong passphrase.</li>
+            <li><strong>Set a Strong Wi-Fi Passphrase (14+ Characters):</strong> Use a clean 4-word passphrase instead of a phone number, street address, or family surname that neighbors could guess.</li>
+            <li><strong>Select WPA3 or WPA2-PSK (AES):</strong> Disable legacy WEP or TKIP modes, which can be cracked easily.</li>
+            <li><strong>Turn Off WPS (Wi-Fi Protected Setup):</strong> The 8-digit WPS PIN feature on older routers has well-known flaws that allow automated tools to recover your Wi-Fi password in hours.</li>
+            <li><strong>Disable Remote Management Over the Internet:</strong> Ensure router administration is only reachable from inside your own local network, never from the public internet.</li>
+            <li><strong>Install Router Firmware Updates:</strong> Check your router app or admin page every few months for security patches.</li>
+          </ol>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 03 • Encryption Levels</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Wi-Fi Security Standards Compared</h2>
+          <div class="mt-5 overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-800 bg-slate-950 font-mono text-slate-300">
+                <tr>
+                  <th class="p-3.5">Wi-Fi Mode</th>
+                  <th class="p-3.5">Protection Level</th>
+                  <th class="p-3.5">Recommendation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 bg-slate-950/60 text-slate-300">
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">WPA3-Personal</td>
+                  <td class="p-3.5 text-emerald-400 font-semibold">Best (Modern Standard)</td>
+                  <td class="p-3.5">Use whenever your router and devices support it</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">WPA2-AES (WPA2/WPA3 Mixed)</td>
+                  <td class="p-3.5 text-cyan-400 font-semibold">Strong &amp; Compatible</td>
+                  <td class="p-3.5">Great choice when mixing newer and older devices</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">WPA / WEP / TKIP</td>
+                  <td class="p-3.5 text-rose-400 font-semibold">Broken / Outdated</td>
+                  <td class="p-3.5">Never use—upgrade router settings immediately</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-white">Open (No Password)</td>
+                  <td class="p-3.5 text-rose-400 font-semibold">Unencrypted Airwaves</td>
+                  <td class="p-3.5">Avoid sensitive logins; prefer mobile data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-sky-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-sky-400">Chapter 04 • Smart Isolation</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Why You Should Put Visitors &amp; Smart Gadgets on a Guest Network</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Most modern routers let you turn on a <strong>Guest Wi-Fi Network</strong> with one toggle. Devices connected to the Guest network get internet access, but the router isolates them so they cannot see or communicate with your personal laptops, work files, or network printers on the main network.
+            </p>
+            <p>
+              Put visiting friends, customers, smart TVs, security cameras, and smart bulbs onto the Guest Wi-Fi. That way, if a visitor's phone carries malware or a cheap smart gadget has an unpatched flaw, it stays fenced off from your main computer.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 05 • Real-Life Scenario</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">The "Evil Twin" Hotspot at an Airport or Hotel</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Imagine sitting in an airport departure lounge or hotel lobby and opening your Wi-Fi list. You see two networks: <code class="text-slate-200">GrandHotel_Guest</code> and <code class="text-amber-300">GrandHotel_Free_WiFi</code>. Scammers frequently set up a laptop or pocket hotspot using a nearly identical name—called an <strong>Evil Twin</strong>—hoping travelers connect automatically.
+            </p>
+            <p>
+              Once connected to a rogue hotspot, the operator can redirect web pages, pop up fake "Software Update Required" prompts, or capture unencrypted traffic. Always confirm the exact official Wi-Fi name with staff, or simply use your own phone's mobile data / personal hotspot when checking banking or work email on the road.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 06 • Travel &amp; Cafe Habits</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Five Golden Rules for Public Wi-Fi &amp; VPNs</h2>
+          <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <li><strong>Prefer Mobile Data for Banking:</strong> Your cellular data connection is encrypted between your phone and carrier tower—far safer than unknown cafe Wi-Fi.</li>
+            <li><strong>Turn Off "Auto-Join" for Open Networks:</strong> Stop your phone or laptop from automatically reconnecting to saved public hotspot names behind your back.</li>
+            <li><strong>Disable File Sharing &amp; AirDrop to "Everyone":</strong> Keep local sharing turned off or restricted to "Contacts Only" in public spaces.</li>
+            <li><strong>Use a Reputable VPN on Untrusted Networks:</strong> A trustworthy VPN wraps all traffic from your device in an encrypted tunnel so local Wi-Fi operators cannot inspect which sites you visit.</li>
+            <li><strong>Never Accept Surprise Certificate Warnings:</strong> If a browser warns that a website's security certificate is invalid on public Wi-Fi, stop immediately—someone may be intercepting the connection.</li>
+          </ul>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 07 • Myths vs. Facts</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Wi-Fi Myths vs. Everyday Facts</h2>
+          <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "Hiding my Wi-Fi network name (SSID) makes my network invisible and secure."</div>
+              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> Hidden network names are still easily spotted by basic Wi-Fi scanning tools and actually cause your phone to broadcast the network name aloud wherever you walk. Strong WPA3/WPA2 encryption with a long passphrase is what truly protects you.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "A VPN makes me immune to phishing links and weak passwords."</div>
+              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> A VPN protects your connection in transit on untrusted networks, but if you click a phishing link or reuse a leaked password, a VPN cannot stop you from handing your login to a fake website.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/30">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 08 • 10-Minute Action Checklist</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Quick Wi-Fi &amp; Travel Hardening Checklist</h2>
+          <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <li><strong>Replace your router's default factory admin password</strong> with a unique passphrase.</li>
+            <li><strong>Switch your Wi-Fi encryption to WPA3 or WPA2-AES</strong> and disable WPS.</li>
+            <li><strong>Turn on a separate Guest Wi-Fi network</strong> for visitors and smart home gadgets.</li>
+            <li><strong>Switch off automatic Wi-Fi connection</strong> on your phone and laptop before traveling.</li>
+          </ol>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5 text-xs font-mono">
+            <a href="/guide-sim" class="text-emerald-400 hover:underline">← Previous: Guide 05 — SIM-Swap &amp; Call Defense</a>
+            <a href="/guide-deepfakes" class="text-violet-400 font-bold hover:underline">Next Masterclass: Guide 07 — Spotting AI Photos &amp; Voice Clones →</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('readProgressBar').style.width = `${pct}%`;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
