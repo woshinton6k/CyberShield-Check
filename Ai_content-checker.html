@@ -157,7 +157,7 @@
         Deep <span class="text-emerald-400">AI</span> &amp; <span class="text-cyan-400">Deepfake</span> <span class="text-violet-400">Reality</span> Lab
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-        Apps like WhatsApp erase camera tags when you send or download photos—so simple file-tag checkers get fooled. Our <strong>multi-instrument pixel, frame, and language lab</strong> scans texture grain, skin-tone smoothness, edge halos, and video motion right inside your browser to give you a clear verdict.
+        Apps like WhatsApp erase camera tags when you send or download photos—so simple file-tag checkers get fooled. Our <strong>multi-instrument pixel, frame, and language lab</strong> scans texture grain, skin-tone smoothness, edge halos, and video metadata right inside your browser to help you inspect media safely.
       </p>
     </div>
   </section>
@@ -175,8 +175,8 @@
 
       <button type="button" data-tab="video" onclick="switchLabTab('video')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-cyan-400/60 cursor-pointer">
         <span class="block font-mono text-cyan-400">● INSTRUMENT 02 • VIDEO LAB</span>
-        <span class="mt-1 block text-sm text-white">Multi-Frame Deepfake &amp; Flicker Scan</span>
-        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">Samples frames across time for face-swap stability</span>
+        <span class="mt-1 block text-sm text-white">Video Metadata &amp; Visual Check</span>
+        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">Checks file tags &amp; specs without fake "Real" guesses</span>
       </button>
 
       <button type="button" data-tab="text" onclick="switchLabTab('text')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-violet-400/60 cursor-pointer">
@@ -262,23 +262,23 @@
       </div>
     </section>
 
-    <!-- PANEL 2: Deep Video Lab -->
+    <!-- PANEL 2: Video Lab (Honest Metadata + Visual Check) -->
     <section id="panel-video" class="lab-panel hidden glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/30">
       <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Video Frame Forensics</span>
-            <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-mono text-cyan-300">Multi-Frame Scan</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Video Inspection Deck</span>
+            <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-mono text-cyan-300">Honest Status</span>
           </div>
-          <h2 class="text-2xl font-bold text-white">Scan a Video Clip Across Multiple Frames</h2>
+          <h2 class="text-2xl font-bold text-white">Inspect a Video File &amp; Check for Known AI Tags</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Deepfake face-swaps and AI videos often show subtle frame-to-frame texture flicker, overly smooth skin patches, or synthetic dimensions. Select a video clip to sample frames across the timeline locally.
+            Modern AI videos can look realistic enough to fool basic browser pixel/motion math—especially after social media compression. Instead of giving a false "Real" score, this tool checks filenames and file headers for known AI generator tags and shows clear technical details so you can inspect the clip carefully.
           </p>
 
           <label class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/45 bg-slate-950/85 p-6 text-center hover:border-cyan-400 hover:bg-slate-950 transition cursor-pointer">
             <span class="rounded-full bg-cyan-500/15 px-3 py-1 font-mono text-xs font-bold text-cyan-300">+ Choose Video File</span>
             <span class="mt-2 text-sm font-semibold text-white">MP4, WEBM, or MOV Clip</span>
-            <span class="mt-1 text-[11px] text-slate-400">Processed locally inside your browser—zero upload</span>
+            <span class="mt-1 text-[11px] text-slate-400">100% private—processed locally in your browser</span>
             <input id="videoFileInput" type="file" accept="video/*" onchange="runDeepVideoScan(this)" class="hidden" />
           </label>
 
@@ -288,19 +288,19 @@
         </div>
 
         <div class="lg:col-span-7 space-y-4">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Multi-Frame Diagnostic Report</div>
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Video Inspection Report</div>
           <div id="videoReportBox" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 text-xs text-slate-300 space-y-3 leading-relaxed">
-            <div class="font-mono text-slate-400">Select a video file on the left to inspect frame stability, texture grain, aspect ratio, and header tags.</div>
+            <div class="font-mono text-slate-400">Select a video file on the left to check its file specs, filename/header tags, and visual verification checklist.</div>
           </div>
 
           <div class="grid gap-3 sm:grid-cols-2 text-xs">
             <div class="rounded-xl border border-cyan-500/25 bg-slate-950/80 p-3.5">
-              <div class="font-mono font-bold text-cyan-400">Visual Cue: Jawline &amp; Hair</div>
-              <p class="mt-1 text-slate-300">Watch the edge of the cheeks and hair when the speaker turns sideways—face-swaps often shimmer or blur.</p>
+              <div class="font-mono font-bold text-cyan-400">Visual Cue: Hands, Face &amp; Background</div>
+              <p class="mt-1 text-slate-300">Pause and zoom in on fingers, teeth, eye reflections, jawline edges, and small text on signs or screens.</p>
             </div>
             <div class="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3.5">
-              <div class="font-mono font-bold text-amber-400">Audio Cue: Cloned Voice</div>
-              <p class="mt-1 text-slate-300">Listen for flat breathing, unnatural pauses, or robotic pronunciation on names and numbers.</p>
+              <div class="font-mono font-bold text-amber-400">Why Browser Video Scores Can Mislead</div>
+              <p class="mt-1 text-slate-300">Browsers cannot read hidden AI model weights or deep neural watermarks inside video streams, so unflagged clips are marked <strong>Unverified</strong> rather than falsely called real.</p>
             </div>
           </div>
         </div>
@@ -356,7 +356,7 @@
           Think of a normal camera photo like a signed letter inside a stamped envelope showing which town and post office handled it. When you snap a picture on your phone, the phone writes invisible notes (called <strong>EXIF metadata</strong>) inside the file—such as the phone model, lens settings, and timestamp.
         </p>
         <p>
-          However, when you send that photo over <strong>WhatsApp</strong>, take a <strong>screenshot</strong>, or download it from social media, those apps strip away the envelope and re-save only the pixels themselves to save mobile data. That is why simple file-header checkers say "Inconclusive" on WhatsApp photos—and why our <strong>Deep Photo &amp; Video Lab</strong> inspects the pixels, grain, smoothness, and motion frames directly.
+          However, when you send that photo over <strong>WhatsApp</strong>, take a <strong>screenshot</strong>, or download it from social media, those apps strip away the envelope and re-save only the pixels themselves to save mobile data. That is why simple file-header checkers say "Inconclusive" on WhatsApp photos—and why our <strong>Deep Photo Lab</strong> inspects pixels, grain, and smoothness directly, while our <strong>Video Lab</strong> focuses on file markers and human visual verification instead of guessing.
         </p>
 
         <!-- Section 1: 8 Visual Clues in Photos -->
@@ -431,7 +431,7 @@
     </div>
   </footer>
 
-  <!-- Deep Pixel, Multi-Frame & Text Forensics Script -->
+  <!-- Deep Pixel, Video Marker & Text Forensics Script -->
   <script>
     let audioFxOn = true;
     let audioContext = null;
@@ -738,20 +738,7 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // 2. Multi-Frame Video Inspector
-    function measureFrameDifference(imgA, imgB) {
-      let diffSum = 0;
-      const len = Math.min(imgA.length, imgB.length);
-      let count = 0;
-      for (let i = 0; i < len; i += 16) {
-        const lumA = 0.299 * imgA[i] + 0.587 * imgA[i + 1] + 0.114 * imgA[i + 2];
-        const lumB = 0.299 * imgB[i] + 0.587 * imgB[i + 1] + 0.114 * imgB[i + 2];
-        diffSum += Math.abs(lumA - lumB);
-        count++;
-      }
-      return count > 0 ? diffSum / count : 0;
-    }
-
+    // 2. Honest Video Metadata & Tag Inspector (No Fake "Real" Guesses)
     function runDeepVideoScan(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -764,7 +751,7 @@
       const url = URL.createObjectURL(file);
       videoEl.src = url;
       previewWrap.classList.remove('hidden');
-      reportBox.innerHTML = '<div class="font-mono text-cyan-300">Scanning multiple frames, motion jumps, and file markers...</div>';
+      reportBox.innerHTML = '<div class="font-mono text-cyan-300">Checking video metadata, file markers, and dimensions...</div>';
 
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -782,114 +769,27 @@
           'veo', 'minimax', 'hailuo', 'wan', 'cogvideo', 'c2pa', 'synthid', 'ai-generated', 'ai_generated'
         ].filter(t => combinedMeta.includes(t));
 
-        videoEl.onloadedmetadata = async function() {
-          const w = videoEl.videoWidth || 640;
-          const h = videoEl.videoHeight || 360;
-          const dur = videoEl.duration || 0;
+        videoEl.onloadedmetadata = function() {
+          const w = videoEl.videoWidth || 0;
+          const h = videoEl.videoHeight || 0;
+          const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
+          const hasAiTag = aiVideoTags.length > 0;
 
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 240 / Math.max(w, h));
-          canvas.width = Math.max(32, Math.round(w * scale));
-          canvas.height = Math.max(32, Math.round(h * scale));
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          playScanComplete(hasAiTag);
 
-          const fractions = [0.15, 0.35, 0.5, 0.7, 0.85];
-          const sampleTimes = dur > 0.4
-            ? fractions.map(f => Math.min(Math.max(0.05, dur * f), Math.max(0.05, dur - 0.1)))
-            : [0];
-
-          const frameStats = [];
-          const frameBuffers = [];
-
-          for (const t of sampleTimes) {
-            await new Promise(resolve => {
-              let done = false;
-              const finish = () => {
-                if (done) return;
-                done = true;
-                videoEl.removeEventListener('seeked', onSeek);
-                try {
-                  ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-                  frameStats.push(analyzeCanvasPixels(ctx, canvas.width, canvas.height));
-                  frameBuffers.push(ctx.getImageData(0, 0, canvas.width, canvas.height).data);
-                } catch (err) {}
-                resolve();
-              };
-              const onSeek = () => setTimeout(finish, 60);
-              videoEl.addEventListener('seeked', onSeek);
-              setTimeout(finish, 450);
-              try {
-                videoEl.currentTime = t;
-              } catch (err) {
-                finish();
-              }
-            });
-          }
-
-          const avgNoise = frameStats.length
-            ? frameStats.reduce((s, f) => s + f.avgMicroNoise, 0) / frameStats.length
-            : 0;
-          const avgSmooth = frameStats.length
-            ? frameStats.reduce((s, f) => s + f.smoothRatio, 0) / frameStats.length
-            : 0;
-
-          let motionDeltas = [];
-          for (let i = 1; i < frameBuffers.length; i++) {
-            motionDeltas.push(measureFrameDifference(frameBuffers[i - 1], frameBuffers[i]));
-          }
-          const avgMotionDelta = motionDeltas.length
-            ? motionDeltas.reduce((a, b) => a + b, 0) / motionDeltas.length
-            : 0;
-
-          let deltaJitter = 0;
-          if (motionDeltas.length > 1) {
-            const meanD = avgMotionDelta;
-            deltaJitter = Math.sqrt(
-              motionDeltas.reduce((acc, d) => acc + Math.pow(d - meanD, 2), 0) / motionDeltas.length
-            );
-          }
-
-          // Calibrated scoring for real WhatsApp phone videos vs AI-generated clips
-          let aiVideoScore = 42;
-
-          if (aiVideoTags.length > 0) aiVideoScore += 40;
-          if (avgSmooth > 0.56) aiVideoScore += 18;
-          if (deltaJitter > 11) aiVideoScore += 14;
-          if (avgNoise < 1.35 && avgSmooth > 0.48) aiVideoScore += 12;
-
-          // Reward real camera stability: steady motion jitter + non-waxy smoothness + no AI tags
-          if (aiVideoTags.length === 0) {
-            if (avgSmooth < 0.46 && deltaJitter < 6) aiVideoScore -= 22;
-            if (dur >= 12 && deltaJitter < 7) aiVideoScore -= 8;
-          }
-
-          aiVideoScore = Math.max(12, Math.min(96, Math.round(aiVideoScore)));
-
-          const isLikelyAi = aiVideoScore >= 60;
-          const isBorderline = aiVideoScore >= 45 && aiVideoScore < 60;
-          playScanComplete(isLikelyAi);
-
-          let verdictHeadline = 'Consistent With Real Camera Video';
-          let verdictColor = 'text-emerald-400';
-          let badgeText = `${100 - aiVideoScore}% Real Signal`;
-          let badgeClasses = 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300';
-
-          if (isLikelyAi) {
-            verdictHeadline = 'Likely AI-Generated Video';
-            verdictColor = 'text-rose-400';
-            badgeText = `${aiVideoScore}% AI Signal`;
-            badgeClasses = 'border-rose-500/40 bg-rose-500/20 text-rose-300';
-          } else if (isBorderline) {
-            verdictHeadline = 'Likely Real / Compressed Video — Check Visuals';
-            verdictColor = 'text-amber-300';
-            badgeText = `${100 - aiVideoScore}% Real Signal`;
-            badgeClasses = 'border-amber-500/40 bg-amber-500/20 text-amber-200';
-          }
+          const verdictHeadline = hasAiTag
+            ? 'AI Generator Tag Detected in File / Name'
+            : 'Unverified — Visual & Source Check Required';
+          const verdictColor = hasAiTag ? 'text-rose-400' : 'text-amber-300';
+          const badgeText = hasAiTag ? 'AI Marker Found' : 'Unverified';
+          const badgeClasses = hasAiTag
+            ? 'border-rose-500/40 bg-rose-500/20 text-rose-300'
+            : 'border-amber-500/40 bg-amber-500/20 text-amber-200';
 
           reportBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <div>
-                <div class="font-mono text-[11px] text-slate-400">Multi-Frame Video Verdict</div>
+                <div class="font-mono text-[11px] text-slate-400">Video Inspection Status</div>
                 <div class="font-mono text-base font-extrabold ${verdictColor}">${verdictHeadline}</div>
               </div>
               <span class="rounded-lg border ${badgeClasses} px-3 py-1 font-mono text-xs font-bold">
@@ -897,13 +797,18 @@
               </span>
             </div>
             <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
-              <div><span class="text-slate-400">Resolution:</span> <span class="text-white">${w} × ${h}</span></div>
-              <div><span class="text-slate-400">Frames Sampled:</span> <span class="text-white">${frameStats.length} (${dur.toFixed(1)}s)</span></div>
-              <div><span class="text-slate-400">Motion Delta:</span> <span class="text-white">${avgMotionDelta.toFixed(1)} (jitter ${deltaJitter.toFixed(1)})</span></div>
-              <div><span class="text-slate-400">Flat Smoothness:</span> <span class="text-white">${Math.round(avgSmooth * 100)}%</span></div>
+              <div><span class="text-slate-400">Resolution:</span> <span class="text-white">${w && h ? `${w} × ${h}` : 'Unknown'}</span></div>
+              <div><span class="text-slate-400">Duration:</span> <span class="text-white">${dur > 0 ? `${dur.toFixed(1)}s` : 'Unknown'}</span></div>
+              <div><span class="text-slate-400">File Size:</span> <span class="text-white">${formatBytes(file.size)}</span></div>
+              <div><span class="text-slate-400">Format:</span> <span class="text-white">${file.type || 'video'}</span></div>
             </div>
-            <div class="text-xs text-slate-300">
-              <strong>Generator / File Clues:</strong> ${aiVideoTags.length ? `<span class="text-rose-400">${aiVideoTags.join(', ')}</span>` : 'No AI tag in filename or header. Because browsers cannot read deep AI watermarks inside MP4 streams alone, always verify hands, faces, lip-sync, and context.'}
+            <div class="text-xs text-slate-300 space-y-1.5">
+              <div>
+                <strong>Metadata / Filename Tags:</strong> ${hasAiTag ? `<span class="text-rose-400 font-semibold">${aiVideoTags.join(', ')}</span>` : 'None found. Absence of a tag does not prove a video is real or AI—realistic AI clips and compressed videos often have no visible tags in the browser.'}
+              </div>
+              <div class="text-slate-400">
+                <strong>Next Step:</strong> Check hands, teeth, eye reflections, jawline motion, background text, and where the clip came from before trusting or sharing it.
+              </div>
             </div>
           `;
         };
