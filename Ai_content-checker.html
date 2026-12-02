@@ -176,7 +176,7 @@
       <button type="button" data-tab="video" onclick="switchLabTab('video')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-cyan-400/60 cursor-pointer">
         <span class="block font-mono text-cyan-400">● INSTRUMENT 02 • VIDEO LAB</span>
         <span class="mt-1 block text-sm text-white">Metadata, Visual Audit &amp; Detector Hub</span>
-        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">C2PA/AI tag check, red-flag audit &amp; neural detectors</span>
+        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">C2PA/tag check, red-flag audit &amp; neural detectors</span>
       </button>
 
       <button type="button" data-tab="text" onclick="switchLabTab('text')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-violet-400/60 cursor-pointer">
@@ -273,7 +273,7 @@
           </div>
           <h2 class="text-2xl font-bold text-white">Inspect a Video &amp; Cross-Check With Deepfake Tools</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Because browser scripts cannot run heavy neural networks inside a webpage, we never fake a "Real" score from pixel grain. Instead, we inspect file headers for <strong>C2PA Content Credentials</strong> and AI generator tags, give you a frame-scrubbing player with a 5-point visual audit, and link you directly to server-side neural detectors.
+            Because browser scripts cannot run heavy neural networks inside a webpage, we never fake a "Real" score from pixel grain. Instead, we inspect file headers for <strong>C2PA Content Credentials</strong> and clear AI generator names, give you a frame-scrubbing player with a 5-point visual audit, and link you directly to server-side neural detectors.
           </p>
 
           <label class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/45 bg-slate-950/85 p-6 text-center hover:border-cyan-400 hover:bg-slate-950 transition cursor-pointer">
@@ -303,7 +303,7 @@
               <span id="videoStatusBadge" class="hidden rounded-lg px-3 py-1 font-mono text-xs font-bold"></span>
             </div>
             <p id="videoStatusDetail" class="text-xs text-slate-400 leading-relaxed">
-              Checks container headers and filename for C2PA Content Credentials, SynthID markers, known AI generators (Sora, Runway, Kling, Veo, Pika, Luma, HeyGen, Synthesia), or camera metadata.
+              Checks container headers and filename for C2PA Content Credentials, SynthID markers, or clear AI tool names (Sora, Runway, Pika, Kling, Luma, HeyGen, Synthesia).
             </p>
           </div>
 
@@ -645,7 +645,7 @@
 
         const aiHeaderTags = [
           'midjourney', 'dall-e', 'dall·e', 'stable diffusion', 'automatic1111',
-          'comfyui', 'firefly', 'imagen', 'bing image creator', 'c2pa', 'synthid', 'ai generated'
+          'comfyui', 'firefly', 'bing image creator', 'c2pa', 'synthid', 'ai generated'
         ].filter(tag => lowerAscii.includes(tag));
 
         const cameraHeaderTags = [
@@ -785,7 +785,7 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // 2. Honest Video Metadata, C2PA & Visual Audit Inspector
+    // 2. Honest Video Metadata, C2PA & Visual Audit Inspector (No short/noisy binary false triggers)
     function inspectVideoMetadata(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -799,7 +799,6 @@
       const badgeEl = document.getElementById('videoStatusBadge');
       const detailEl = document.getElementById('videoStatusDetail');
 
-      // Reset visual checklist for the new video
       document.querySelectorAll('.video-clue-box').forEach(cb => { cb.checked = false; });
       updateVideoAudit();
 
@@ -822,7 +821,7 @@
 
         const aiVideoTags = [
           'sora', 'runway', 'pika', 'kling', 'luma', 'heygen', 'synthesia',
-          'veo', 'minimax', 'hailuo', 'wan', 'cogvideo', 'synthid', 'ai-generated', 'ai_generated', 'deepfake'
+          'minimax', 'hailuo', 'cogvideo', 'synthid', 'ai-generated', 'ai_generated', 'deepfake'
         ].filter(t => combinedMeta.includes(t));
 
         const hasC2pa = lowerAscii.includes('c2pa') || lowerAscii.includes('jumbf');
@@ -841,11 +840,11 @@
         badgeEl.classList.remove('hidden');
 
         if (aiVideoTags.length > 0) {
-          titleEl.textContent = `AI Generator Signature Found (${aiVideoTags.join(', ').toUpperCase()})`;
+          titleEl.textContent = `AI Tool Tag Found (${aiVideoTags.join(', ').toUpperCase()})`;
           titleEl.className = 'font-mono text-base font-extrabold text-rose-400';
-          badgeEl.textContent = 'AI Marker Found';
+          badgeEl.textContent = 'AI Tag Found';
           badgeEl.className = 'rounded-lg bg-rose-500/20 border border-rose-500/40 px-3 py-1 font-mono text-xs font-bold text-rose-300';
-          detailEl.textContent = `A known AI video generator tag (${aiVideoTags.join(', ')}) was detected inside the file header or filename.`;
+          detailEl.textContent = `A known AI video tool tag (${aiVideoTags.join(', ')}) appeared in the file header or filename.`;
           playScanComplete(true);
         } else if (hasC2pa) {
           titleEl.textContent = 'C2PA Content Credentials Detected in File';
@@ -855,18 +854,18 @@
           detailEl.textContent = 'This file contains embedded C2PA Content Credentials. Click "Content Credentials (C2PA) ↗" below to view its cryptographic creation and edit history.';
           playScanComplete(false);
         } else if (cameraTags.length > 0) {
-          titleEl.textContent = `Device Metadata Found (${cameraTags.join(', ')})`;
+          titleEl.textContent = `Camera / Device Tag Found (${cameraTags.join(', ')})`;
           titleEl.className = 'font-mono text-base font-extrabold text-emerald-400';
           badgeEl.textContent = 'Device Tag Intact';
           badgeEl.className = 'rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 font-mono text-xs font-bold text-emerald-300';
-          detailEl.textContent = `Original hardware container tags (${cameraTags.join(', ')}) are still intact in this file. Still complete the 5-point visual audit below to rule out face-swaps or screen recordings.`;
+          detailEl.textContent = `Original hardware container tags (${cameraTags.join(', ')}) are still present in this file. Still check the 5-point visual checklist below to rule out face-swaps or screen recordings.`;
           playScanComplete(false);
         } else {
-          titleEl.textContent = 'Metadata Stripped / Unverified — Complete Visual Audit or Neural Check';
+          titleEl.textContent = 'No Tags Found — Use Visual Check or External Detector';
           titleEl.className = 'font-mono text-base font-extrabold text-amber-300';
           badgeEl.textContent = 'No Tags Found';
           badgeEl.className = 'rounded-lg bg-amber-500/20 border border-amber-500/40 px-3 py-1 font-mono text-xs font-bold text-amber-200';
-          detailEl.textContent = 'No C2PA credentials, camera tags, or AI generator names remain in this file (common on WhatsApp, social-media downloads, and modern AI clips). Use the 5-point visual checklist below or upload to Sightengine / Hive Moderation.';
+          detailEl.textContent = 'No C2PA credentials, camera tags, or AI tool names were found in this file (normal for camera/phone clips without explicit tags or videos shared over chat apps). Use the 5-point checklist below or test on Sightengine / Hive Moderation.';
           playScanComplete(false);
         }
       };
