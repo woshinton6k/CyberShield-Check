@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5540405724745707"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YW01VN0L2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6YW01VN0L2');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide 04: Spotting Fake Bank Alerts, WhatsApp Traps &amp; Lookalike Links — CyberShield Check</title>
+  <meta name="description" content="Complete plain-English masterclass on spotting phishing emails, fake bank SMS alerts, WhatsApp impersonation scams, lookalike domains, QR code traps, and emergency recovery steps." />
+  <link rel="canonical" href="https://cybershieldcheck.com/guide-phishing" />
+  <link rel="icon" type="image/gif" href="/favicon.gif" />
+  <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
+            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(244, 63, 94, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
+        radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-badge {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    button:active, a:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </span>
+        <span>CyberShield <span class="text-emerald-400">Check</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-glow border-b border-slate-800/70 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-amber-300">
+        <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+        Guide 04 Masterclass • Phishing, Smishing, WhatsApp Traps &amp; URL Forensics
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+        Spotting Fake Bank Alerts, <span class="text-amber-400">WhatsApp Traps</span> &amp; <span class="text-rose-400">Lookalike Links</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+        Scammers rarely break down reinforced digital doors—they knock politely wearing a borrowed uniform and ask you to hand over the key. Learn how to read any web address like a security investigator, spot emotional pressure tactics, and recover fast if you ever tap a bad link.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/link-checker" class="rounded-xl bg-amber-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-amber-950/50 hover:bg-amber-500 transition">
+          Inspect a Link Safely ↗
+        </a>
+        <a href="/sender-check" class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-5 py-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
+          Analyze a Suspicious Message ↗
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-amber-400/50 transition">
+          ← All 8 Guides
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Article + Sticky Chapter Sidebar -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="sticky top-24 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapters in This Guide</div>
+            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">1. The Cardboard Bank Branch Analogy</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">2. How to Read Any Web Link Correctly</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">3. 6 Common Phishing Disguises</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">4. Real-Life Scenario: The 30-Minute Panic</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">5. WhatsApp &amp; Friend-Account Hijacks</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">6. QR Code Traps ("Quishing") &amp; Short Links</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">7. Phishing Myths vs. Everyday Facts</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-amber-400 transition">8. What to Do If You Already Clicked</a>
+            </nav>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-rose-500/25">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Free Scam-Checking Tools</div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+              Paste any suspicious URL or text message into our local browser scanners before clicking or replying.
+            </p>
+            <div class="mt-4 space-y-2">
+              <a href="/link-checker" class="block w-full rounded-xl bg-amber-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-amber-500 transition">
+                Open Link Spotter ↗
+              </a>
+              <a href="/sender-check" class="block w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-center text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
+                Open Sender Guard ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Long-Form Masterclass Content -->
+      <article class="lg:col-span-8 space-y-8">
+
+        <!-- Chapter 1 -->
+        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 01 • The Core Mental Model</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">The Cardboard Bank Branch Next to a Busy Street</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Imagine walking down a busy street when you notice what looks like a branch of your bank set up inside a pop-up booth. The banner outside uses the exact shade of blue or green you recognize, the logo looks sharp, and a polite person behind the counter holds a clipboard asking you to confirm your account number, PIN, and password so your card will not be blocked.
+            </p>
+            <p>
+              If you look closely at the wall behind the booth, you notice it is painted cardboard—not a real bank building at all. Yet anyone who rushes up in a hurry and hands over their details gives the person behind the desk everything they need to walk over to the <em>real</em> bank and empty the account.
+            </p>
+            <p>
+              That is <strong>phishing</strong> in a nutshell. Instead of hacking into a bank's heavily guarded servers, attackers build a convincing cardboard storefront—a fake login page, a deceptive SMS alert, or an urgent email—and count on stress, curiosity, or politeness to push you through the door before you check the street address.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 02 • The #1 Skill</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">How to Read Any Web Address Like a Security Pro</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Most people read a web address from left to right like an ordinary English sentence. Scammers rely on that habit. To find out who <em>actually</em> owns a webpage, always look at the words sitting <strong>immediately to the left of the first single forward slash (<code class="text-cyan-300">/</code>)</strong>.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="border-b border-slate-800 bg-slate-950 font-mono text-slate-300">
+                  <tr>
+                    <th class="p-3.5">Web Link Example</th>
+                    <th class="p-3.5">True Owner (Before 1st <code class="text-cyan-300">/</code>)</th>
+                    <th class="p-3.5">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 bg-slate-950/60 text-slate-300">
+                  <tr>
+                    <td class="p-3.5 font-mono text-emerald-300">https://accounts.google.com/signin</td>
+                    <td class="p-3.5 font-mono text-white">google.com</td>
+                    <td class="p-3.5 text-emerald-400 font-semibold">Real Google Domain</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-mono text-rose-300">https://google.com.verify-user.xyz/login</td>
+                    <td class="p-3.5 font-mono text-white">verify-user.xyz</td>
+                    <td class="p-3.5 text-rose-400 font-semibold">Fake Trap (Subdomain Trick)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-mono text-rose-300">https://paypa1-security-alert.com/confirm</td>
+                    <td class="p-3.5 font-mono text-white">paypa1-security-alert.com</td>
+                    <td class="p-3.5 text-rose-400 font-semibold">Fake Trap ("1" instead of "l")</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-mono text-amber-300">https://mybank.com@evil-host.net/app</td>
+                    <td class="p-3.5 font-mono text-white">evil-host.net</td>
+                    <td class="p-3.5 text-rose-400 font-semibold">Fake Trap (<code class="text-amber-300">@</code> Redirect Trick)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Notice how in <code class="text-rose-300">google.com.verify-user.xyz</code>, the attacker simply created a subdomain called <code class="text-slate-200">google.com</code> on their own cheap <code class="text-slate-200">verify-user.xyz</code> domain. Reading backwards from the first single slash exposes the trick in two seconds.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 03 • Recognizing the Disguises</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Six Common Phishing &amp; Scam Disguises</h2>
+          <ul class="mt-4 list-disc space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <li><strong>Fake Bank &amp; Fintech Suspension Alerts:</strong> Claims your account is restricted due to "unusual activity," "KYC update," or "BVN/NIN/tax verification," pushing a link to re-enter your login and PIN.</li>
+            <li><strong>Fake Parcel &amp; Customs Fee Texts (Smishing):</strong> A text claims a courier could not deliver your package and asks for a small redelivery fee—designed to harvest your full debit/credit card number and CVV.</li>
+            <li><strong>Remote Job &amp; Grant Offers:</strong> Promises high pay for simple tasks or government/NGO grants, then asks for upfront "processing fees," ID uploads, or wallet connections.</li>
+            <li><strong>Fake Tech Support &amp; Antivirus Pop-Ups:</strong> Loud browser screens claiming your computer is infected and telling you to call a phone number or install remote-access software.</li>
+            <li><strong>Invoice &amp; Payment-Detail Changes:</strong> For business owners, an email claiming a supplier changed their bank account number right before you pay an invoice. Always confirm bank-detail changes by calling a known phone number.</li>
+            <li><strong>Crypto Giveaway &amp; Wallet Drain Links:</strong> Posts promising to double tokens or offering a "claim airdrop" button that asks you to enter your 12-word recovery seed phrase. Never enter a seed phrase on any website.</li>
+          </ul>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-rose-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapter 04 • Real-Life Scenario</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">The 30-Minute Account Freeze Panic</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Imagine you are standing in line at a busy market or commuting home when your phone buzzes with an SMS: <em>"ALERT: A transfer of $480 / ₦250,000 has been initiated on your account. If this was NOT you, tap here immediately to block it."</em>
+            </p>
+            <p>
+              Notice how every single word is engineered to trigger panic. When humans feel sudden fear of losing money, the logical part of the brain slows down and the urge to <em>"tap fast and stop it"</em> takes over.
+            </p>
+            <div class="rounded-xl border border-amber-500/30 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-200">
+              <strong class="text-amber-400">The 10-Second Circuit Breaker:</strong> Whenever a message demands urgent action, <strong>never tap the link inside the message</strong>. Close the message completely, open your official banking app from your phone's home screen (or call the customer service number printed on the back of your bank card), and check your real balance directly. If there is no pending transfer inside your official app, the text was 100% bait.
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 05 • Social Trust Traps</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">When the Message Comes From a Real Friend's WhatsApp</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Some of the hardest scams to spot arrive from a contact already saved in your phone. When a scammer hijacks one person's WhatsApp, Telegram, or Instagram account, they immediately message everyone in that person's chat list using the victim's real name and photo.
+            </p>
+            <p>
+              Common scripts include: <em>"Please help me vote for my niece in this online competition—just click this link and log in,"</em> or <em>"I am stranded and need a quick transfer; I will pay you back tonight."</em>
+            </p>
+            <p>
+              Whenever a friend sends an unexpected link asking you to sign in or asks for money urgently, place a quick voice call to their regular mobile number before doing anything. Nine times out of ten, you will discover their chat account was compromised minutes earlier.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 06 • Hidden Destinations</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">QR Code Scams ("Quishing") &amp; Shortened Links</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              A QR code is simply a web link printed as a black-and-white square. Because human eyes cannot read a QR code before scanning it, scammers sometimes paste fake QR stickers over parking meters, restaurant menus, or posters—or embed QR codes inside emails to slip past text-based spam filters.
+            </p>
+            <p>
+              Whenever you scan a QR code or receive a shortened link (<code class="text-slate-200">bit.ly</code>, <code class="text-slate-200">tinyurl</code>, etc.), inspect the full destination web address in your browser preview bar before typing any password or payment details.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 07 • Myths vs. Facts</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Phishing Myths vs. Everyday Facts</h2>
+          <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "The padlock icon (HTTPS) means a website is trustworthy and safe."</div>
+              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> The padlock only means the connection between your browser and that server is encrypted so passersby on Wi-Fi cannot eavesdrop. Anyone—including a scammer—can get a free HTTPS certificate for <code class="text-slate-200">fake-bank-login.xyz</code> in five minutes. Always check the <strong>domain name</strong>, not just the padlock.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "Phishing messages always have terrible spelling and grammar."</div>
+              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> Scammers now use polished templates and AI writing tools to produce smooth, natural messages with official-looking logos. Never judge a message by its neat layout alone.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-rose-500/30">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapter 08 • Emergency Recovery Plan</span>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">What to Do Immediately If You Clicked a Fake Link</h2>
+          <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <li><strong>If you only opened the page and did NOT enter any details or download a file:</strong> Close the browser tab right away and clear browser site data. Simply viewing a webpage rarely compromises a modern updated phone or browser.</li>
+            <li><strong>If you typed a password:</strong> Immediately go to the <em>real</em> website or app, change that password (and any other account where you reused it), and click <em>"Log out of all devices/sessions."</em></li>
+            <li><strong>If you shared a 6-digit code or entered card/bank details:</strong> Contact your bank or mobile money provider immediately to freeze your card or restrict transfers, and enable/reset your two-step login.</li>
+            <li><strong>If you downloaded and ran a file:</strong> Disconnect the device from Wi-Fi/mobile data, run a full security scan, and change critical passwords from a separate clean device.</li>
+          </ol>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5 text-xs font-mono">
+            <a href="/guide-firewall" class="text-sky-400 hover:underline">← Previous: Guide 03 — How a Firewall Works</a>
+            <a href="/guide-sim" class="text-emerald-400 font-bold hover:underline">Next Masterclass: Guide 05 — Stopping SIM-Swap &amp; Call Hijacks →</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('readProgressBar').style.width = `${pct}%`;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
