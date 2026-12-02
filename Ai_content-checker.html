@@ -15,7 +15,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI &amp; Deepfake Reality Checker — CyberShield Check</title>
-  <meta name="description" content="Inspect suspicious photos, videos, and text inside your browser for AI-generation clues, metadata tags, and deepfake warning signs—with zero file uploads to external servers." />
+  <meta name="description" content="Deep pixel, frame, and writing-pattern inspection for photos, WhatsApp downloads, screenshots, videos, and text—plus an in-depth guide and practical verification tips." />
   <link rel="canonical" href="https://cybershieldcheck.com/ai-checker" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
@@ -57,18 +57,26 @@
 
     .hero-glow {
       background:
-        radial-gradient(circle at 25% 0%, rgba(16, 185, 129, 0.15) 0%, rgba(7, 11, 20, 0) 55%),
-        radial-gradient(circle at 75% 8%, rgba(56, 189, 248, 0.13) 0%, rgba(7, 11, 20, 0) 55%);
+        radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.15) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 50% 26%, rgba(168, 85, 247, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
     }
 
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
       border: 1px solid rgba(52, 211, 153, 0.18);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.82);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     }
     .glass-card:hover {
       border-color: rgba(52, 211, 153, 0.36);
+    }
+
+    .mode-pill {
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .mode-pill:hover {
+      transform: translateY(-2px);
     }
 
     .reveal {
@@ -111,7 +119,7 @@
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+      <button id="mobileMenuBtn" type="button" onclick="playUiClick(); document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -135,168 +143,270 @@
   <!-- Hero Section -->
   <section class="hero-glow relative border-b border-slate-800/70 py-12 sm:py-16">
     <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
-      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
-        100% Private • Files Stay on Your Device
+      <div class="mb-4 flex flex-wrap items-center justify-center gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
+          Deep Pixel &amp; Frame Forensics • Works Even After WhatsApp
+        </span>
+        <button id="soundToggleBtn" type="button" onclick="toggleAudioFx()" class="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-1.5 text-xs font-mono font-semibold text-cyan-300 hover:bg-cyan-500/20 transition cursor-pointer">
+          <span id="audioIcon">🔊</span>
+          <span id="audioLabel">Scan Audio: ON</span>
+        </button>
       </div>
+
       <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        AI &amp; Deepfake <span class="text-emerald-400">Reality Checker</span>
+        Deep <span class="text-emerald-400">AI</span> &amp; <span class="text-cyan-400">Deepfake</span> <span class="text-violet-400">Reality</span> Lab
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-        Think of AI-generated media like a realistic movie prop or stage illusion—it looks convincing at a quick scroll, yet closer inspection reveals clues. Check photos, short videos, and written messages right inside your browser without uploading files to any server.
+        Apps like WhatsApp erase camera tags when you send or download photos—so simple file-tag checkers get fooled. Our <strong>multi-instrument pixel, frame, and language lab</strong> scans texture grain, skin-tone smoothness, edge halos, and video motion right inside your browser to give you a clear verdict.
       </p>
     </div>
   </section>
 
-  <!-- Interactive Inspection Tools -->
-  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-10">
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
 
-    <!-- Mode Switcher Tabs -->
-    <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-      <button type="button" onclick="switchCheckerTab('image', this)" class="checker-tab rounded-xl border-2 border-emerald-400 bg-emerald-500/20 px-4 py-2.5 text-emerald-200 transition cursor-pointer">
-        1. Photo &amp; Image Inspector
+    <!-- Colorful Lab Mode Selector -->
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs font-bold">
+      <button type="button" data-tab="image" onclick="switchLabTab('image')" class="lab-tab mode-pill rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 p-4 text-left text-emerald-200 cursor-pointer">
+        <span class="block font-mono text-emerald-400">● INSTRUMENT 01 • PHOTO LAB</span>
+        <span class="mt-1 block text-sm text-white">Deep Photo, WhatsApp &amp; Screenshot Scan</span>
+        <span class="mt-0.5 block text-[11px] font-normal text-slate-300">5 pixel &amp; sensor instruments (works without EXIF)</span>
       </button>
-      <button type="button" onclick="switchCheckerTab('video', this)" class="checker-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-slate-300 hover:border-cyan-400/50 transition cursor-pointer">
-        2. Video Clip Inspector
+
+      <button type="button" data-tab="video" onclick="switchLabTab('video')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-cyan-400/60 cursor-pointer">
+        <span class="block font-mono text-cyan-400">● INSTRUMENT 02 • VIDEO LAB</span>
+        <span class="mt-1 block text-sm text-white">Multi-Frame Deepfake &amp; Flicker Scan</span>
+        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">Samples frames across time for face-swap stability</span>
       </button>
-      <button type="button" onclick="switchCheckerTab('text', this)" class="checker-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-slate-300 hover:border-violet-400/50 transition cursor-pointer">
-        3. AI Text Pattern Checker
+
+      <button type="button" data-tab="text" onclick="switchLabTab('text')" class="lab-tab mode-pill rounded-2xl border border-slate-700 bg-slate-900/90 p-4 text-left text-slate-200 hover:border-violet-400/60 cursor-pointer">
+        <span class="block font-mono text-violet-400">● INSTRUMENT 03 • TEXT LAB</span>
+        <span class="mt-1 block text-sm text-white">Writing Rhythm &amp; AI Phrasing Scan</span>
+        <span class="mt-0.5 block text-[11px] font-normal text-slate-400">5 linguistic checks for emails, posts &amp; essays</span>
       </button>
     </div>
 
-    <!-- PANEL 1: Image Inspector -->
-    <section id="panel-image" class="checker-panel reveal glass-card rounded-2xl p-6 sm:p-8">
+    <!-- PANEL 1: Deep Photo Lab -->
+    <section id="panel-image" class="lab-panel reveal glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/30">
       <div class="grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-6 space-y-4">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 01 • Local Photo &amp; Metadata Check</span>
-          <h2 class="text-2xl font-bold text-white">Inspect a Photo for AI Clues</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Real photos taken by a phone or camera usually carry hidden camera tags (like phone model or date), whereas AI-generated images often contain AI software signatures or stripped metadata. Select any photo below to inspect its file markers locally.
+
+        <!-- Left Upload + Visual Preview -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Photo Forensics Deck</span>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300">Offline Pixel Scan</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white">Scan Any Photo, Screenshot, or WhatsApp Image</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pick a photo snapped with your phone, a screenshot, or an image downloaded from WhatsApp or the web. Our pixel engine inspects sensor grain, color channel balance, edge sharpness, and grid geometry directly on the image pixels.
           </p>
 
-          <label class="mt-3 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-500/40 bg-slate-950/80 p-6 text-center hover:border-emerald-400 transition cursor-pointer">
-            <span class="text-sm font-semibold text-white">Click to Select a Photo (JPG, PNG, WEBP)</span>
-            <span class="mt-1 text-xs text-slate-400">Processed 100% locally in browser memory—never uploaded</span>
-            <input id="imageFileInput" type="file" accept="image/*" onchange="inspectImageFile(this)" class="hidden" />
+          <label class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-500/45 bg-slate-950/85 p-6 text-center hover:border-emerald-400 hover:bg-slate-950 transition cursor-pointer">
+            <span class="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">+ Choose Image File</span>
+            <span class="mt-2 text-sm font-semibold text-white">JPG, PNG, WEBP, or Screenshot</span>
+            <span class="mt-1 text-[11px] text-slate-400">100% private—your photo never leaves your device</span>
+            <input id="imageFileInput" type="file" accept="image/*" onchange="runDeepImageScan(this)" class="hidden" />
           </label>
 
-          <div id="imagePreviewWrap" class="hidden rounded-xl border border-slate-800 bg-slate-950 p-3">
-            <img id="imagePreview" alt="Selected preview" class="mx-auto max-h-64 rounded-lg object-contain" />
+          <div id="imagePreviewWrap" class="hidden space-y-2 rounded-2xl border border-slate-800 bg-slate-950 p-3">
+            <img id="imagePreview" alt="Preview of scanned photo" class="mx-auto max-h-64 rounded-xl object-contain" />
+            <div id="imageMetaStrip" class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-2 font-mono text-[11px] text-slate-400"></div>
           </div>
         </div>
 
-        <div class="lg:col-span-6 space-y-4">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Inspection Report &amp; Visual Checklist</div>
-          <div id="imageReportBox" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs text-slate-300 space-y-2 leading-relaxed">
-            <div class="font-mono text-slate-400">Choose an image on the left to inspect its dimensions, file signature, and embedded AI or camera tags.</div>
+        <!-- Right 5-Instrument Deep Diagnostic Readout -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Multi-Instrument Forensic Verdict</span>
+            <span id="imageSourceTag" class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">Waiting for Image</span>
           </div>
 
-          <div class="rounded-xl border border-slate-800/90 bg-slate-900/75 p-4 text-xs text-slate-300 space-y-2">
-            <div class="font-bold text-emerald-400">4 Quick Visual Checks to Do With Your Own Eyes:</div>
-            <ul class="list-disc space-y-1.5 pl-4">
-              <li><strong>Hands &amp; Fingers:</strong> Count fingers and look closely at where hands hold objects—AI still blends knuckles or adds extra joints.</li>
-              <li><strong>Background Words &amp; Signs:</strong> Zoom in on shop signs, T-shirt logos, or license plates—AI text often turns into wavy, unreadable letters.</li>
-              <li><strong>Glasses, Earrings &amp; Teeth:</strong> Check if eyeglass frames match on both sides or if earrings look uneven.</li>
-              <li><strong>Skin &amp; Lighting:</strong> Overly smooth, waxy skin or shadows pointing in two different directions often signal synthetic generation.</li>
-            </ul>
+          <!-- Overall Verdict Card -->
+          <div id="imageVerdictCard" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="imageVerdictTitle" class="font-mono text-base font-extrabold text-slate-300">Upload a photo on the left to start deep pixel analysis</div>
+              <div id="imageConfidenceBadge" class="hidden rounded-lg px-3 py-1 font-mono text-xs font-bold"></div>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div id="imageLikelihoodBar" class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-500"></div>
+            </div>
+            <p id="imageVerdictExplain" class="text-xs text-slate-400 leading-relaxed">
+              Even when WhatsApp, Telegram, or screenshots remove camera EXIF info, pixel grain, smoothness patterns, and color behavior still reveal how an image was created.
+            </p>
+          </div>
+
+          <!-- 5 Instrument Meters -->
+          <div id="imageInstrumentsGrid" class="grid gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="font-mono text-[11px] font-bold text-emerald-400">1. Sensor Grain &amp; Micro-Noise</div>
+              <div id="instNoise" class="mt-1 text-xs text-slate-400">Awaiting scan...</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="font-mono text-[11px] font-bold text-cyan-400">2. Airbrush / Waxy Smoothness</div>
+              <div id="instSmooth" class="mt-1 text-xs text-slate-400">Awaiting scan...</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="font-mono text-[11px] font-bold text-violet-400">3. RGB Color &amp; Lighting Balance</div>
+              <div id="instColor" class="mt-1 text-xs text-slate-400">Awaiting scan...</div>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="font-mono text-[11px] font-bold text-amber-400">4. Geometry &amp; Source Type</div>
+              <div id="instGeometry" class="mt-1 text-xs text-slate-400">Awaiting scan...</div>
+            </div>
+            <div class="sm:col-span-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="font-mono text-[11px] font-bold text-rose-400">5. File Header &amp; Leftover Marker Check</div>
+              <div id="instHeader" class="mt-1 text-xs text-slate-400">Awaiting scan...</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 2: Video Inspector -->
-    <section id="panel-video" class="checker-panel hidden glass-card rounded-2xl p-6 sm:p-8">
+    <!-- PANEL 2: Deep Video Lab -->
+    <section id="panel-video" class="lab-panel hidden glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/30">
       <div class="grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-6 space-y-4">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Tool 02 • Local Video File Check</span>
-          <h2 class="text-2xl font-bold text-white">Inspect a Video Clip for Deepfake Clues</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Select a short video file from your device to inspect its resolution, duration, and internal file header markers locally—and compare what you see against common face-swap and voice-clone signs.
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Video Frame Forensics</span>
+            <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-mono text-cyan-300">Multi-Frame Scan</span>
+          </div>
+          <h2 class="text-2xl font-bold text-white">Scan a Video Clip Across Multiple Frames</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Deepfake face-swaps and AI videos often show subtle frame-to-frame texture flicker, overly smooth skin patches, or synthetic dimensions. Select a video clip to sample frames at 20%, 50%, and 80% of the timeline locally.
           </p>
 
-          <label class="mt-3 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/40 bg-slate-950/80 p-6 text-center hover:border-cyan-400 transition cursor-pointer">
-            <span class="text-sm font-semibold text-white">Click to Select a Video (MP4, WEBM, MOV)</span>
-            <span class="mt-1 text-xs text-slate-400">Stays completely private inside your browser</span>
-            <input id="videoFileInput" type="file" accept="video/*" onchange="inspectVideoFile(this)" class="hidden" />
+          <label class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/45 bg-slate-950/85 p-6 text-center hover:border-cyan-400 hover:bg-slate-950 transition cursor-pointer">
+            <span class="rounded-full bg-cyan-500/15 px-3 py-1 font-mono text-xs font-bold text-cyan-300">+ Choose Video File</span>
+            <span class="mt-2 text-sm font-semibold text-white">MP4, WEBM, or MOV Clip</span>
+            <span class="mt-1 text-[11px] text-slate-400">Processed locally inside your browser—zero upload</span>
+            <input id="videoFileInput" type="file" accept="video/*" onchange="runDeepVideoScan(this)" class="hidden" />
           </label>
 
-          <div id="videoPreviewWrap" class="hidden rounded-xl border border-slate-800 bg-slate-950 p-3">
-            <video id="videoPreview" controls class="mx-auto max-h-64 w-full rounded-lg"></video>
+          <div id="videoPreviewWrap" class="hidden rounded-2xl border border-slate-800 bg-slate-950 p-3">
+            <video id="videoPreview" controls muted playsinline class="mx-auto max-h-64 w-full rounded-xl"></video>
           </div>
         </div>
 
-        <div class="lg:col-span-6 space-y-4">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Video File Report &amp; Deepfake Clues</div>
-          <div id="videoReportBox" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs text-slate-300 space-y-2 leading-relaxed">
-            <div class="font-mono text-slate-400">Select a video file on the left to inspect its frame dimensions, duration, and embedded software markers.</div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Multi-Frame Diagnostic Report</div>
+          <div id="videoReportBox" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 text-xs text-slate-300 space-y-3 leading-relaxed">
+            <div class="font-mono text-slate-400">Select a video file on the left to inspect frame stability, texture grain, aspect ratio, and header tags.</div>
           </div>
 
-          <div class="rounded-xl border border-slate-800/90 bg-slate-900/75 p-4 text-xs text-slate-300 space-y-2">
-            <div class="font-bold text-cyan-400">4 Deepfake Video Warning Signs:</div>
-            <ul class="list-disc space-y-1.5 pl-4">
-              <li><strong>Jawline &amp; Hair Edges:</strong> Watch the outline where the face meets the neck or hair—face-swap filters often shimmer or blur when the person turns sideways.</li>
-              <li><strong>Lip-Sync &amp; Mouth Inside:</strong> Check if lip movements lag slightly behind spoken words or if the inside of the mouth looks blurry.</li>
-              <li><strong>Unnatural Blinking or Stare:</strong> Early or rushed synthetic videos sometimes show people blinking too rarely or staring stiffly.</li>
-              <li><strong>Flat Voice Cadence:</strong> Cloned voices often sound slightly robotic on emotional words or pause in unnatural places.</li>
-            </ul>
+          <div class="grid gap-3 sm:grid-cols-2 text-xs">
+            <div class="rounded-xl border border-cyan-500/25 bg-slate-950/80 p-3.5">
+              <div class="font-mono font-bold text-cyan-400">Visual Cue: Jawline &amp; Hair</div>
+              <p class="mt-1 text-slate-300">Watch the edge of the cheeks and hair when the speaker turns sideways—face-swaps often shimmer or blur.</p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-slate-950/80 p-3.5">
+              <div class="font-mono font-bold text-amber-400">Audio Cue: Cloned Voice</div>
+              <p class="mt-1 text-slate-300">Listen for flat breathing, unnatural pauses, or robotic pronunciation on names and numbers.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 3: AI Text Checker -->
-    <section id="panel-text" class="checker-panel hidden glass-card rounded-2xl p-6 sm:p-8">
+    <!-- PANEL 3: Deep Text Lab -->
+    <section id="panel-text" class="lab-panel hidden glass-card rounded-2xl p-6 sm:p-8 border-violet-500/30">
       <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Tool 03 • Writing Pattern Analyzer</span>
-            <button type="button" onclick="loadSampleAiText()" class="text-xs font-mono text-cyan-400 hover:underline cursor-pointer">Load Sample Text</button>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">5-Instrument Writing Analyzer</span>
+            <div class="flex items-center gap-3 text-xs font-mono">
+              <button type="button" onclick="loadSampleAiText()" class="text-cyan-400 hover:underline cursor-pointer">AI Sample</button>
+              <button type="button" onclick="loadSampleHumanText()" class="text-emerald-400 hover:underline cursor-pointer">Human Sample</button>
+              <button type="button" onclick="document.getElementById('aiTextInput').value=''; analyzeTextPatterns();" class="text-rose-400 hover:underline cursor-pointer">Clear</button>
+            </div>
           </div>
-          <h2 class="text-2xl font-bold text-white">Check Written Text for AI-Generated Patterns</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Paste a suspicious message, review, email, or article (at least 40 words works best). This local analyzer checks sentence rhythm uniformity, repetitive transitions, and common AI phrasing.
+          <h2 class="text-2xl font-bold text-white">Scan Messages, Emails &amp; Articles for AI Writing Clues</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Paste at least 35 words below. Our analyzer checks sentence rhythm variation (burstiness), vocabulary variety, repetitive transition phrases, and punctuation flow locally in your browser.
           </p>
 
-          <textarea id="aiTextInput" rows="6" oninput="analyzeTextPatterns()" placeholder="Paste the message, email, or paragraph you want to inspect..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none transition"></textarea>
+          <textarea id="aiTextInput" rows="6" oninput="analyzeTextPatterns()" placeholder="Paste the message, email, review, or paragraph you want to check..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none transition"></textarea>
 
-          <div class="flex items-center justify-between text-xs text-slate-400">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
             <span id="aiTextWordCount">0 words</span>
-            <button type="button" onclick="document.getElementById('aiTextInput').value=''; analyzeTextPatterns();" class="font-mono text-rose-400 hover:underline cursor-pointer">Clear Text</button>
+            <span>100% Local Analysis</span>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Pattern Breakdown</div>
-          <div id="aiTextReportBox" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs text-slate-300 space-y-3 leading-relaxed">
-            <div class="font-mono text-slate-400">Paste at least 40 words on the left to inspect sentence rhythm and AI-style phrasing clues.</div>
-          </div>
-
-          <div class="rounded-xl border border-slate-800/90 bg-slate-900/75 p-4 text-xs text-slate-300 leading-relaxed">
-            <strong class="text-amber-400">Important Reminder:</strong> No text detector is 100% certain—human editors sometimes write formally, and AI tools can be prompted to sound casual. Always weigh context, sender identity, and verifiable sources.
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Linguistic Breakdown</div>
+          <div id="aiTextReportBox" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-5 text-xs text-slate-300 space-y-3 leading-relaxed">
+            <div class="font-mono text-slate-400">Paste at least 35 words on the left to run all 5 writing-pattern instruments.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- In-Depth Guide Underneath -->
-    <article class="reveal glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+    <!-- Comprehensive Field Guide & Verification Tips -->
+    <article class="reveal glass-card rounded-2xl p-6 sm:p-8 space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-        <span>PRACTICAL VERIFICATION GUIDE</span>
-        <span>UPDATED 2026</span>
+        <span>COMPLETE AI &amp; DEEPFAKE FIELD MANUAL</span>
+        <span>LONG READ • UPDATED 2026</span>
       </div>
-      <h2 class="text-2xl font-bold text-white sm:text-3xl leading-snug">
-        How to Verify Suspicious Photos, Videos, and Voice Notes Before You Trust or Share Them
-      </h2>
 
       <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl leading-snug">
+          How to Tell Real Photos, Videos, Voices, and Messages From AI Fakes in Everyday Life
+        </h2>
         <p>
-          Scammers and rumor-spreaders increasingly use AI tools to create realistic profile pictures, fake celebrity endorsements, and urgent voice messages that sound like someone you know. Checking media before acting protects both your money and your reputation.
+          Think of a normal camera photo like a signed letter inside a stamped envelope showing which town and post office handled it. When you snap a picture on your phone, the phone writes invisible notes (called <strong>EXIF metadata</strong>) inside the file—such as the phone model, lens settings, and timestamp.
+        </p>
+        <p>
+          However, when you send that photo over <strong>WhatsApp</strong>, take a <strong>screenshot</strong>, or download it from social media, those apps strip away the envelope and re-save only the pixels themselves to save mobile data. That is why simple file-header checkers say "Inconclusive" on WhatsApp photos—and why our <strong>Deep Photo &amp; Video Lab</strong> inspects the pixels, grain, smoothness, and motion frames directly.
         </p>
 
-        <h3 class="pt-2 text-lg font-bold text-white">Three Everyday Habits That Stop AI Scams</h3>
+        <!-- Section 1: 8 Visual Clues in Photos -->
+        <h3 class="pt-3 text-xl font-bold text-emerald-400">1. Eight Visual Clues to Spot an AI Photo With Your Own Eyes</h3>
+        <p>
+          Even the sharpest AI image generators still struggle with real-world physics and small background details. Whenever an image looks suspicious, zoom in closely on these eight spots:
+        </p>
         <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
-          <li><strong>Verify urgent calls on a trusted number:</strong> If a voice note or call sounds like a relative, friend, or boss asking for an urgent transfer or gift card, hang up and call them back on the phone number you already saved earlier.</li>
-          <li><strong>Check multiple reputable news sources:</strong> If a dramatic photo or video claims a major bank, government agency, or brand is giving away money or shutting down, check official channels before tapping any link.</li>
-          <li><strong>Protect your own photos and voice clips:</strong> Keep personal social accounts private where possible so strangers cannot easily harvest clear face photos or long voice recordings to impersonate you.</li>
+          <li><strong>Hands, Fingers &amp; Grips:</strong> Count the fingers and look at how a hand holds a phone, cup, or pen. AI often merges two fingers together, adds an extra knuckle, or makes objects float slightly against the palm.</li>
+          <li><strong>Background Words, Signs &amp; Labels:</strong> Zoom in on shop signs, T-shirt logos, street posters, or product labels in the background. Real cameras capture readable words (even when blurry), while AI frequently turns small text into wavy, gibberish symbols.</li>
+          <li><strong>Eyeglasses, Earrings &amp; Symmetry:</strong> Check whether both lenses of a pair of glasses match in shape and thickness, or if the left earring looks completely different from the right earring.</li>
+          <li><strong>Teeth &amp; Eye Reflections:</strong> Look closely at teeth—AI sometimes blends individual teeth into one smooth white bar—and check whether the tiny light reflections inside both pupils match the same light source.</li>
+          <li><strong>Waxy, Overly Smooth Skin:</strong> Real skin has pores, tiny lines, and uneven tone. AI portraits frequently look airbrushed or plastic, with overly uniform lighting across the cheeks and forehead.</li>
+          <li><strong>Shadows Pointing in Different Directions:</strong> If a person's shadow falls to the left while a nearby chair or tree casts a shadow to the right, the scene was likely stitched together or generated synthetically.</li>
+          <li><strong>Hair Strands &amp; Clothing Seams:</strong> Watch where loose hair meets a collar or background wall—AI strands often fade into thin air or turn into blurred smudges instead of clean strands.</li>
+          <li><strong>Too-Perfect "Movie Poster" Framing:</strong> Scammers often use hyper-dramatic lighting, rich cinema colors, and spotless backgrounds for fake giveaway posts, fake investment ads, or fake charity appeals.</li>
+        </ul>
+
+        <!-- Section 2: Video & Cloned Voice Scams -->
+        <h3 class="pt-3 text-xl font-bold text-cyan-400">2. Spotting Deepfake Videos &amp; Cloned Voice Notes</h3>
+        <p>
+          Criminals do not just use fake pictures—they also use short video face-swaps and cloned voice notes to impersonate relatives, employers, pastors, or public figures. Here is what gives them away:
+        </p>
+        <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+          <li><strong>Jawline &amp; Neck Flicker:</strong> Play a suspicious video and watch the border where the chin and cheeks meet the neck or hair. When the speaker turns their head quickly, face-swap filters often shimmer, lag, or blur for a split second.</li>
+          <li><strong>Lip-Sync &amp; Mouth Interior:</strong> Mute the video or slow it down and watch the lips. If sounds like <code class="text-cyan-300">P</code>, <code class="text-cyan-300">B</code>, or <code class="text-cyan-300">M</code> happen while the mouth stays open—or the inside of the mouth looks dark and featureless—be on high alert.</li>
+          <li><strong>Unnatural Breathing &amp; Flat Emotion:</strong> Cloned voice messages often sound rushed, lack normal breath pauses between long sentences, or mispronounce local names, streets, and slang.</li>
+          <li><strong>The "Urgent Emergency" Script:</strong> Scammers love voice clones because panic stops people from thinking. If a voice note claims a family member or boss is stranded, arrested, or needs immediate money sent to an unfamiliar account, pause immediately.</li>
+        </ul>
+
+        <!-- Section 3: AI-Written Scams & Fake Reviews -->
+        <h3 class="pt-3 text-xl font-bold text-violet-400">3. How to Spot AI-Written Scam Emails, Job Offers &amp; Fake Reviews</h3>
+        <p>
+          Scammers also use AI text generators to write hundreds of polished phishing emails, fake remote job offers, and glowing fake store reviews in seconds:
+        </p>
+        <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+          <li><strong>Overly Formal, Repetitive Rhythm:</strong> AI-generated messages often string together polished phrases like <em>"In today's fast-paced world," "It is important to note," "Furthermore,"</em> and <em>"Moreover"</em> with almost identical sentence lengths from top to bottom.</li>
+          <li><strong>Zero Specific Real-World Details:</strong> Fake product reviews written by AI praise an item with broad buzzwords (<em>"a testament to quality and seamless performance"</em>) without mentioning real specifics like delivery time, packaging, or everyday quirks.</li>
+          <li><strong>Polite Urgent Demands:</strong> Fake HR or bank emails written by AI sound smoother and free of old-school spelling mistakes—yet still push you to click an unverified link, pay a "processing fee," or share a one-time login code.</li>
+        </ul>
+
+        <!-- Section 4: 6 Everyday Golden Rules -->
+        <h3 class="pt-3 text-xl font-bold text-amber-400">4. Six Everyday Golden Rules to Protect Yourself &amp; Your Family</h3>
+        <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+          <li><strong>Tip 1 — Use the "Hang Up &amp; Call Back" Rule:</strong> Never send money or share codes based on an incoming call or voice note—even if it sounds 100% like someone you love. Hang up and call their saved number directly.</li>
+          <li><strong>Tip 2 — Set a Family Safe Word:</strong> Agree on a simple, private code word with close family members. If anyone ever calls claiming an emergency, asking for the family word proves instantly whether it is really them.</li>
+          <li><strong>Tip 3 — Do a Reverse Image Search Before Sharing Viral News:</strong> Before forwarding a shocking photo from WhatsApp or Facebook, check it with Google Lens or reverse image search to see if the picture actually came from an older event years ago.</li>
+          <li><strong>Tip 4 — Keep Personal Photos &amp; Voice Clips Private:</strong> Set social media profiles to private or friends-only where possible so strangers cannot easily harvest clear face photos and long voice clips to clone you.</li>
+          <li><strong>Tip 5 — Inspect Links Before Logging In:</strong> If an AI-written email or message links to a login page, paste the link into our <a href="/#tools" class="text-emerald-400 underline hover:text-emerald-300">Suspicious Link Spotter</a> first and read <a href="/guides#guide-phishing" class="text-emerald-400 underline hover:text-emerald-300">Guide 04 on Fake Links</a>.</li>
+          <li><strong>Tip 6 — Combine Tools With Common Sense:</strong> No automated detector—whether on a phone or a lab computer—is 100% infallible after heavy social-media compression. Treat pixel and text scores as helpful warning instruments alongside your own eyes and verification habits.</li>
         </ul>
       </div>
     </article>
@@ -321,228 +431,39 @@
     </div>
   </footer>
 
-  <!-- Client-Side Media & Text Inspection Logic -->
+  <!-- Deep Pixel, Multi-Frame & Text Forensics Script -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.06 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    });
+    let audioFxOn = true;
+    let audioContext = null;
 
-    function switchCheckerTab(tabName, btn) {
-      document.querySelectorAll('.checker-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.checker-tab').forEach(b => {
-        b.className = 'checker-tab rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-slate-300 hover:border-slate-500 transition cursor-pointer';
-      });
-      btn.className = 'checker-tab rounded-xl border-2 border-emerald-400 bg-emerald-500/20 px-4 py-2.5 text-emerald-200 transition cursor-pointer';
-    }
-
-    function formatBytes(bytes) {
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    // 1. Local Image Inspector
-    function inspectImageFile(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-
-      const reportBox = document.getElementById('imageReportBox');
-      const previewWrap = document.getElementById('imagePreviewWrap');
-      const previewImg = document.getElementById('imagePreview');
-
-      const objectUrl = URL.createObjectURL(file);
-      previewImg.src = objectUrl;
-      previewWrap.classList.remove('hidden');
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const buffer = new Uint8Array(e.target.result);
-        const sliceLen = Math.min(buffer.length, 65536);
-        let ascii = '';
-        for (let i = 0; i < sliceLen; i++) {
-          const code = buffer[i];
-          ascii += (code >= 32 && code <= 126) ? String.fromCharCode(code) : ' ';
-        }
-        const lowerAscii = ascii.toLowerCase();
-
-        const aiMarkers = [
-          'midjourney', 'dall-e', 'dall·e', 'stable diffusion', 'automatic1111',
-          'comfyui', 'firefly', 'imagen', 'bing image creator', 'c2pa', 'ai generated', 'synthid'
-        ];
-        const foundAi = aiMarkers.filter(m => lowerAscii.includes(m));
-
-        const cameraMarkers = ['exif', 'canon', 'nikon', 'sony', 'iphone', 'samsung', 'apple', 'pixel', 'fujifilm'];
-        const foundCamera = cameraMarkers.filter(m => lowerAscii.includes(m));
-
-        const imgObj = new Image();
-        imgObj.onload = function() {
-          const w = imgObj.naturalWidth;
-          const h = imgObj.naturalHeight;
-          const isStandardAiGrid = (w === 1024 && h === 1024) || (w === 512 && h === 512) || (w === 1024 && h === 1792) || (w === 1792 && h === 1024);
-
-          let verdictColor = 'text-amber-400';
-          let verdictText = 'Mixed / Inconclusive — Check Visual Details';
-          if (foundAi.length > 0) {
-            verdictColor = 'text-rose-400';
-            verdictText = 'AI Generation Signature Detected in File Metadata';
-          } else if (foundCamera.length > 0 && !isStandardAiGrid) {
-            verdictColor = 'text-emerald-400';
-            verdictText = 'Camera / EXIF Metadata Found (Consistent With Real Photo)';
-          }
-
-          reportBox.innerHTML = `
-            <div class="border-b border-slate-800 pb-2">
-              <div class="font-mono text-[11px] text-slate-400">Assessment</div>
-              <div class="font-mono text-sm font-bold ${verdictColor}">${verdictText}</div>
-            </div>
-            <div class="grid grid-cols-2 gap-2 font-mono text-[11px] pt-1">
-              <div><span class="text-slate-400">File Name:</span> <span class="text-white break-all">${file.name}</span></div>
-              <div><span class="text-slate-400">File Size:</span> <span class="text-white">${formatBytes(file.size)}</span></div>
-              <div><span class="text-slate-400">Dimensions:</span> <span class="text-white">${w} × ${h} px</span></div>
-              <div><span class="text-slate-400">Format:</span> <span class="text-white">${file.type || 'Unknown'}</span></div>
-            </div>
-            <div class="pt-2 space-y-1 text-xs">
-              <div><strong class="text-slate-200">AI Software Tags:</strong> ${foundAi.length ? `<span class="text-rose-400">${foundAi.join(', ')}</span>` : '<span class="text-slate-400">None found in header</span>'}</div>
-              <div><strong class="text-slate-200">Camera / EXIF Tags:</strong> ${foundCamera.length ? `<span class="text-emerald-400">${foundCamera.join(', ')}</span>` : '<span class="text-amber-300">No camera EXIF tags found (note: WhatsApp/social apps strip EXIF automatically)</span>'}</div>
-              ${isStandardAiGrid ? '<div class="text-amber-300">• Exact 1024×1024 / 512×512 dimensions are common default sizes for AI image generators.</div>' : ''}
-            </div>
-          `;
-        };
-        imgObj.src = objectUrl;
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    // 2. Local Video Inspector
-    function inspectVideoFile(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-
-      const reportBox = document.getElementById('videoReportBox');
-      const previewWrap = document.getElementById('videoPreviewWrap');
-      const videoEl = document.getElementById('videoPreview');
-
-      const url = URL.createObjectURL(file);
-      videoEl.src = url;
-      previewWrap.classList.remove('hidden');
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const buffer = new Uint8Array(e.target.result);
-        const sliceLen = Math.min(buffer.length, 131072);
-        let ascii = '';
-        for (let i = 0; i < sliceLen; i++) {
-          const code = buffer[i];
-          ascii += (code >= 32 && code <= 126) ? String.fromCharCode(code) : ' ';
-        }
-        const lowerAscii = ascii.toLowerCase();
-        const aiVideoTags = ['sora', 'runway', 'pika', 'kling', 'luma', 'heygen', 'synthesia', 'c2pa', 'ai generated'];
-        const foundAi = aiVideoTags.filter(t => lowerAscii.includes(t));
-
-        videoEl.onloadedmetadata = function() {
-          const dur = videoEl.duration ? `${videoEl.duration.toFixed(1)} sec` : 'Unknown';
-          reportBox.innerHTML = `
-            <div class="border-b border-slate-800 pb-2">
-              <div class="font-mono text-[11px] text-slate-400">Video File Check</div>
-              <div class="font-mono text-sm font-bold ${foundAi.length ? 'text-rose-400' : 'text-cyan-300'}">
-                ${foundAi.length ? 'AI Video Tool Marker Found in File Header' : 'No Direct AI Generator Header Found — Inspect Visual & Audio Clues Below'}
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2 font-mono text-[11px] pt-1">
-              <div><span class="text-slate-400">File Name:</span> <span class="text-white break-all">${file.name}</span></div>
-              <div><span class="text-slate-400">Size:</span> <span class="text-white">${formatBytes(file.size)}</span></div>
-              <div><span class="text-slate-400">Resolution:</span> <span class="text-white">${videoEl.videoWidth} × ${videoEl.videoHeight}</span></div>
-              <div><span class="text-slate-400">Duration:</span> <span class="text-white">${dur}</span></div>
-            </div>
-            <div class="pt-2 text-xs">
-              <strong class="text-slate-200">Detected AI Markers:</strong> ${foundAi.length ? `<span class="text-rose-400">${foundAi.join(', ')}</span>` : '<span class="text-slate-400">None detected in container header</span>'}
-            </div>
-          `;
-        };
-      };
-      reader.readAsArrayBuffer(file.slice(0, 131072));
-    }
-
-    // 3. Local AI Text Pattern Analyzer
-    function analyzeTextPatterns() {
-      const text = document.getElementById('aiTextInput').value.trim();
-      const countEl = document.getElementById('aiTextWordCount');
-      const reportEl = document.getElementById('aiTextReportBox');
-
-      const words = text ? text.split(/\s+/).filter(Boolean) : [];
-      countEl.textContent = `${words.length} word${words.length === 1 ? '' : 's'}`;
-
-      if (words.length < 25) {
-        reportEl.innerHTML = '<div class="font-mono text-slate-400">Paste at least 25–40 words on the left so the analyzer has enough sentences to evaluate patterns.</div>';
-        return;
+    function playScanTone(freq, dur = 0.08, type = 'sine', vol = 0.05, delay = 0) {
+      if (!audioFxOn) return;
+      if (!audioContext) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioContext = new Ctx();
       }
+      if (!audioContext) return;
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
 
-      const lower = text.toLowerCase();
-      const aiPhrases = [
-        'delve into', 'in conclusion', 'it is important to note', 'in today\'s fast-paced',
-        'moreover,', 'furthermore,', 'tapestry', 'testament to', 'crucial role',
-        'comprehensive guide', 'navigating the complexities', 'realm of', 'foster a sense'
-      ];
-      const matchedPhrases = aiPhrases.filter(p => lower.includes(p));
-
-      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 3);
-      let burstinessNote = 'Normal variation';
-      let uniformScore = 0;
-
-      if (sentences.length >= 3) {
-        const lengths = sentences.map(s => s.split(/\s+/).length);
-        const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
-        const variance = lengths.reduce((sum, len) => sum + Math.pow(len - avg, 2), 0) / lengths.length;
-        const stdDev = Math.sqrt(variance);
-        if (stdDev < 3.5) {
-          burstinessNote = 'Very uniform sentence lengths (common in AI text)';
-          uniformScore += 35;
-        } else if (stdDev < 6) {
-          burstinessNote = 'Moderately even sentence lengths';
-          uniformScore += 15;
-        } else {
-          burstinessNote = 'Varied human-like sentence rhythm';
-        }
-      }
-
-      const totalSignal = Math.min(95, uniformScore + matchedPhrases.length * 18);
-      let label = 'Low AI-Pattern Signal (Reads Mostly Natural)';
-      let color = 'text-emerald-400';
-      if (totalSignal >= 55) {
-        label = 'Elevated AI-Pattern Signal';
-        color = 'text-rose-400';
-      } else if (totalSignal >= 25) {
-        label = 'Moderate / Mixed Pattern Signal';
-        color = 'text-amber-400';
-      }
-
-      reportEl.innerHTML = `
-        <div class="border-b border-slate-800 pb-2">
-          <div class="font-mono text-[11px] text-slate-400">Writing Pattern Estimate</div>
-          <div class="font-mono text-sm font-bold ${color}">${label} (${totalSignal}%)</div>
-        </div>
-        <div class="space-y-1.5 text-xs">
-          <div><strong class="text-slate-200">Sentence Rhythm:</strong> <span class="text-slate-300">${burstinessNote}</span></div>
-          <div><strong class="text-slate-200">Common AI Transition Clues:</strong> ${matchedPhrases.length ? `<span class="text-amber-300">${matchedPhrases.join(', ')}</span>` : '<span class="text-emerald-400">None detected</span>'}</div>
-        </div>
-      `;
+      const now = audioContext.currentTime + delay;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
     }
 
-    function loadSampleAiText() {
-      document.getElementById('aiTextInput').value =
-        "In today's fast-paced digital landscape, it is important to note that online security plays a crucial role in protecting personal data. Furthermore, users must delve into practical habits to safeguard their accounts. Moreover, adopting strong passwords and two-factor authentication serves as a testament to proactive digital defense.";
-      analyzeTextPatterns();
+    function playUiClick() {
+      playScanTone(520, 0.055, 'triangle', 0.045, 0);
     }
-  </script>
-</body>
-</html>
+
+    function playScanComplete(isLikelyFake) {
+      if (isLikelyFake) {
+        playScanTone(420, 0.09, 'triangle', 0.06, 0);
+        playScanTone(310, 0
