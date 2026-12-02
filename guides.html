@@ -14,38 +14,89 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cybersecurity Research Guides — CyberShield Check</title>
-  <meta name="description" content="In-depth cybersecurity defense guides covering password entropy, FIDO2 passkeys, SIM-swap protection, SPF/DKIM/DMARC, and ransomware backups." />
+  <title>Security Guides &amp; Practical Safety Library — CyberShield Check</title>
+  <meta name="description" content="Complete, easy-to-follow cybersecurity guides with real-world examples covering strong passwords, phishing links, SIM-swap protection, home Wi-Fi, AI deepfakes, and safe online banking." />
   <link rel="canonical" href="https://cybershieldcheck.com/guides" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
+  <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: {
+              950: '#070b14',
+              900: '#0d1322',
+              850: '#121a2e',
+              800: '#19233c'
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #070b14; color: #e2e8f0; }
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 68%);
+    }
+
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.92) 0%, rgba(13, 19, 34, 0.96) 100%);
       border: 1px solid rgba(52, 211, 153, 0.16);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.34);
+      box-shadow: 0 24px 50px -18px rgba(16, 185, 129, 0.14);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button:active, a:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-emerald-500 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
@@ -54,14 +105,15 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="/" class="hover:text-emerald-400 transition">Security Tools</a>
-        <a href="/guides" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About &amp; Contact</a>
+        <a href="/#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Security Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white" aria-label="Open Navigation Menu">
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -71,117 +123,424 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Tools</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Safety Tools</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About &amp; Contact</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-    <div class="mb-10">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Threat Intelligence Library</span>
-      <h1 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Comprehensive Cybersecurity Defense Guides</h1>
-      <p class="mt-3 max-w-3xl text-sm text-slate-300 leading-relaxed">
-        Detailed technical briefings written by <strong>Mr. Soulwizard</strong> (Cybersecurity Defense Specialist) for individuals, remote teams, and small business owners looking to harden identity infrastructure, prevent financial fraud, and eliminate single points of failure.
-      </p>
-    </div>
-
-    <div class="space-y-8">
-      <article id="entropy" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 01 • CRYPTOGRAPHY &amp; AUTHENTICATION</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Password Entropy vs. Complexity: Why Length Mathematically Defeats GPU Cracking Clusters</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>For decades, corporate IT policies forced users to create passwords like <code class="text-emerald-300">P@ssw0rd!23</code>—eight to ten characters mixing uppercase letters, numbers, and symbols. Modern offline hash-cracking hardware has rendered those rules obsolete. Specialized rigs equipped with multiple NVIDIA RTX 4090 or enterprise H100 GPUs can evaluate over 150 billion NTLM or MD5 hashes per second, and hundreds of millions of salted SHA-256 guesses every second.</p>
-          <p>Cryptographic strength is governed by <strong>information entropy</strong>, measured in bits using the formula E = L × log₂(R), where L is password length and R is the size of the character pool. Adding a single symbol to an 8-character password increases the search space marginally, whereas adding six extra lowercase characters multiplies the combinations by 26⁶—over 308 million times harder to brute-force.</p>
-          <p>Instead of predictable character substitutions, generate random 4-to-5 word Diceware passphrases separated by punctuation, such as <code class="text-emerald-300">timber-velvet-quarry-compass-48</code>. Drawing from a 7,776-word dictionary gives roughly 12.9 bits of entropy per word, pushing a 5-word passphrase beyond 64 bits of true randomness while remaining effortless to type on mobile devices. Test your own passphrase locally on our <a href="/" class="text-emerald-400 underline">Password Entropy Analyzer</a>.</p>
-        </div>
-      </article>
-
-      <article id="passkeys" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 02 • IDENTITY SECURITY</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">FIDO2 Passkeys vs. SMS 2FA: Stopping Adversary-in-the-Middle (AiTM) Phishing</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Enabling Two-Factor Authentication (2FA) via SMS text messages or standard 6-digit authenticator apps used to block 99% of automated credential attacks. Today, criminal toolkits such as Evilginx and Tycoon 2FA operate as <strong>Adversary-in-the-Middle (AiTM) reverse proxies</strong> that bypass traditional 6-digit codes entirely.</p>
-          <p>When a victim clicks a convincing phishing link, the attacker's server sits transparently between the victim and the legitimate login portal, capturing the authenticated <strong>session cookie</strong> in real time. FIDO2/WebAuthn passkeys and physical security keys eliminate AiTM phishing through <strong>origin binding</strong>: your device signs the authentication challenge only if the exact cryptographic domain matches the registered site.</p>
-        </div>
-      </article>
-
-      <article id="simswap" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 03 • TELECOM &amp; MOBILE SECURITY</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">How SIM-Swap &amp; Call-Forwarding Hijacks Happen—And How to Lock Down Your Mobile Number</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Your mobile phone number acts as a master recovery key for dozens of financial apps and banking portals. In a <strong>SIM-swap attack</strong>, criminals socially engineer a mobile carrier representative into porting your phone number onto a SIM card or eSIM under their control.</p>
-          <p>A stealthier variant is <strong>unauthorized call and SMS forwarding</strong>. Dial <code class="text-emerald-300">*#21#</code> periodically on your keypad to audit active unconditional forwarding rules and <code class="text-emerald-300">##002#</code> to wipe unauthorized diversions. Always set a dedicated Number Transfer / Port-Out PIN with your mobile carrier.</p>
-        </div>
-      </article>
-
-      <article id="dmarc" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 04 • EMAIL INFRASTRUCTURE</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">SPF, DKIM, and DMARC Explained: Protecting Domains Against Executive Impersonation</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Without cryptographic DNS policies, fraudsters can forge <code class="text-slate-200">From:</code> headers to send fake wire-transfer requests appearing to originate from your domain. Publishing <strong>SPF</strong>, <strong>DKIM</strong>, and an enforced <strong>DMARC</strong> record (<code class="text-emerald-300">p=reject</code>) instructs global mail providers to block spoofed messages before they reach an inbox. Verify any domain live using our <a href="/" class="text-emerald-400 underline">Email Domain Spoofing Tool</a>.</p>
-        </div>
-      </article>
-
-      <article id="network" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 05 • ZERO-TRUST HOME &amp; REMOTE NETWORKS</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Hardening Home &amp; Remote-Work Routers: DNS Filtering, Guest Isolation, and UPnP</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Disable <strong>Universal Plug and Play (UPnP)</strong> and WPS in your router administration panel so compromised smart-home gadgets cannot open inbound firewall ports. Place IoT devices onto an isolated Guest Wi-Fi SSID and configure malware-blocking DNS resolvers such as Quad9 (<code class="text-emerald-300">9.9.9.9</code>) or Cloudflare (<code class="text-emerald-300">1.1.1.2</code>).</p>
-        </div>
-      </article>
-
-      <article id="ransomware" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 06 • RANSOMWARE RESILIENCE</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">The 3-2-1-1-0 Immutable Backup Strategy Against Modern Ransomware</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Modern Ransomware-as-a-Service payloads target mapped network drives and synced cloud folders before encrypting local files. Maintain <strong>3</strong> total copies of critical data across <strong>2</strong> storage media types, with <strong>1</strong> copy stored offsite, at least <strong>1</strong> copy kept strictly offline or immutable (Object Lock / WORM storage), and <strong>0</strong> unverified errors through quarterly test restores.</p>
-        </div>
-      </article>
-
-      <article id="infostealers" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 07 • BROWSER &amp; ENDPOINT SECURITY</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Defeating Infostealer Malware &amp; Session Token Theft in Modern Web Browsers</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Infostealers disguised as cracked software or fake browser updates sweep browser profile folders in seconds to steal saved passwords and active OAuth cookies. Never store high-value banking or cloud passwords inside browser autofill—use an encrypted password manager protected by a hardware key.</p>
-        </div>
-      </article>
-
-      <article id="fintech" class="glass-card rounded-2xl p-6 sm:p-8">
-        <span class="font-mono text-xs text-emerald-400">GUIDE 08 • FINANCIAL &amp; FINTECH DEFENSE</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Compartmentalizing Banking, Virtual Cards, and Recovery Emails</h2>
-        <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-          <p>Maintain a dedicated, private email address used exclusively for banking, tax portals, and domain registrars—never enter it on newsletters or public e-commerce sites. Pair online checkouts with single-merchant or spending-capped virtual debit cards so a breached merchant cannot drain your primary account.</p>
-        </div>
-      </article>
-    </div>
-
-    <!-- Guide 9: Bank & Mobile Money Smishing -->
-    <article class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-lg space-y-5 mt-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-        <span class="bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full">Threat Intelligence Guide</span>
-        <span class="text-slate-400">4 Min Read • Mobile &amp; Banking Security</span>
+  <!-- Hero Section -->
+  <section class="hero-glow relative border-b border-slate-800/70 py-14 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
+        Practical Defense Library • Updated 2026
       </div>
-
-      <h2 class="text-2xl md:text-3xl font-bold text-white leading-snug">
-        How to Spot Bank &amp; Mobile Money Phishing SMS (Smishing) Before You Click
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed">
-        <strong>Smishing</strong> (SMS phishing) happens when scammers send fake text messages pretending to be your bank, mobile wallet, or delivery company. Because text messages feel more personal and urgent than email, attackers use fear—such as claiming your account is suspended or a transfer failed—to rush you into tapping a malicious link before you think.
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+        Everyday Online Safety <span class="text-emerald-400">Explained Through Real Life</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+        Step-by-step defensive security guides built around familiar real-world examples—so you can lock down your passwords, phone number, home Wi-Fi, and bank accounts with confidence.
       </p>
 
-      <div class="grid md:grid-cols-2 gap-4 pt-2">
-        <div class="bg-slate-950/80 border border-red-500/30 rounded-xl p-5 space-y-2">
-          <h3 class="text-base font-semibold text-red-400">🚩 4 Red Flags of a Fake Bank SMS</h3>
-          <ul class="list-disc list-inside text-sm text-slate-300 space-y-2">
-            <li><strong>Artificial Urgency:</strong> Warnings like <em>"Your account will be restricted in 2 hours unless you verify your BVN/PIN."</em></li>
-            <li><strong>Lookalike Web Links:</strong> Misspelled domains (e.g., <code>gtb-verify-alert.com</code> instead of the bank's real website) or shortened links.</li>
-            <li><strong>Requests for Secrets:</strong> Legitimate banks and fintech apps will <strong>never</strong> ask for your PIN, password, card CVV, or One-Time Password (OTP) via SMS.</li>
-            <li><strong>Fake Credit Alerts:</strong> Fraudsters send doctored SMS credit alerts to trick vendors into releasing goods before money actually arrives.</li>
-          </ul>
+      <!-- Search & Filter Bar -->
+      <div class="mx-auto mt-8 max-w-2xl">
+        <div class="relative">
+          <input id="guideSearchInput" type="text" oninput="filterGuides()" placeholder="Search guides (e.g., firewall, WhatsApp, SIM swap, password, AI photo)..." class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3 pl-11 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition" />
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
         </div>
 
-        <div class="bg
+        <div id="categoryFilters" class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <button type="button" onclick="setCategory('all', this)" class="cat-btn rounded-full border border-emerald-500 bg-emerald-600 px-3.5 py-1.5 text-white transition">All 8 Guides</button>
+          <button type="button" onclick="setCategory('passwords', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">Passwords &amp; Logins</button>
+          <button type="button" onclick="setCategory('scams', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">Scams &amp; Fake Links</button>
+          <button type="button" onclick="setCategory('phone', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">Phone &amp; SIM</button>
+          <button type="button" onclick="setCategory('network', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">Firewalls &amp; Wi-Fi</button>
+          <button type="button" onclick="setCategory('ai', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">AI &amp; Deepfakes</button>
+          <button type="button" onclick="setCategory('money', this)" class="cat-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-slate-300 hover:border-emerald-500/40 transition">Banking &amp; Backups</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Guides Content + Sticky Jump Menu -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-12">
+
+      <!-- Left Sticky Table of Contents -->
+      <aside class="lg:col-span-4">
+        <div class="sticky top-24 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Jump to Any Guide</div>
+            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
+              <a href="#guide-passwords" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">01. Long Passwords vs. Short Tricky Ones</a>
+              <a href="#guide-2fa" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">02. Two-Step Login &amp; Passkeys Explained</a>
+              <a href="#guide-firewall" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">03. How a Firewall Works Like an Estate Gate</a>
+              <a href="#guide-phishing" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">04. Spotting Fake Bank Alerts &amp; Trap Links</a>
+              <a href="#guide-sim" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">05. Stopping SIM-Swap &amp; Call Hijacks</a>
+              <a href="#guide-wifi" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">06. Securing Home Wi-Fi &amp; Public Hotspots</a>
+              <a href="#guide-deepfakes" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">07. How to Spot AI-Generated Photos &amp; Voice Scams</a>
+              <a href="#guide-money" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">08. Protecting Money &amp; Backing Up Files</a>
+            </nav>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Test What You Learn</div>
+            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
+              Use our free browser tools to test your password strength, inspect suspicious links, or run a 5-question safety checkup.
+            </p>
+            <a href="/#tools" class="mt-4 block w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-center text-xs font-semibold text-white hover:bg-emerald-500 transition">
+              Open Safety Tools &rarr;
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Full-Length Editorial Articles -->
+      <div id="guidesContainer" class="space-y-8 lg:col-span-8">
+
+        <div id="noResultsMsg" class="hidden glass-card rounded-2xl p-8 text-center">
+          <p class="text-base font-semibold text-white">No guides matched that search term.</p>
+          <p class="mt-1 text-xs text-slate-400">Try searching for words like "password", "firewall", "phone", "bank", or click "All 8 Guides" above.</p>
+        </div>
+
+        <!-- GUIDE 01 -->
+        <article id="guide-passwords" data-category="passwords" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 01 • PASSWORDS &amp; LOCKS</span>
+            <span>6 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            Why Long Passwords Beat Short Tricky Ones (Like a Heavy Estate Gate vs. a Tiny Latch)
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              For years, websites told everyone to make passwords by taking a short word and swapping letters for symbols—something like <code class="text-emerald-300">P@ssw0rd!</code> or <code class="text-emerald-300">M@ngo12</code>. That advice made sense twenty years ago, but today it leaves your accounts wide open.
+            </p>
+            <p>
+              Think of a short password like a tiny metal latch on a wooden front door. Even if you paint that latch bright red or put a fancy sticker on it, a burglar with a crowbar can snap it open in seconds. Modern password-guessing computers work the exact same way—they can test billions of short combinations every single second, and they already know that people replace <code class="text-slate-200">a</code> with <code class="text-slate-200">@</code> and <code class="text-slate-200">o</code> with <code class="text-slate-200">0</code>.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">How Length Creates Real Protection</h3>
+            <p>
+              Now imagine a tall, reinforced steel estate gate secured by four heavy padlocks lined up in a row. Even if someone figures out one small piece, getting through all four locks takes so much time and effort that they give up and move on.
+            </p>
+            <p>
+              In digital security, <strong>length beats complexity every time</strong>. Adding six extra letters to a password multiplies the number of possible guesses by hundreds of millions, turning a password that a computer could guess during your lunch break into one that would take longer than the age of the universe.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">The 4-Word Passphrase Method</h3>
+            <p>
+              Instead of torturing yourself trying to remember random strings like <code class="text-slate-200">x9#Kp2$vQ!</code>, pick four unrelated everyday words and connect them with dashes and a number—for example: <code class="text-emerald-300">harbor-raincoat-lantern-47</code>.
+            </p>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Easy for your brain:</strong> You can picture a harbor, a raincoat, and a lantern in two seconds, so you will never forget it.</li>
+              <li><strong>Impossible for guessing software:</strong> At 26 characters long, automated guessing tools cannot realistically brute-force it.</li>
+              <li><strong>Never reuse keys:</strong> Using the same password on your email, social media, and bank is like using one key for your front door, your car, and your office. If one website leaks your password, criminals immediately try that exact key on every other door.</li>
+            </ul>
+
+            <div class="mt-4 rounded-xl border border-emerald-500/25 bg-slate-950/70 p-4 text-xs">
+              <strong class="text-emerald-400">Try It Now:</strong> Test how long your current password style would hold up using our <a href="/#tools" class="underline text-emerald-300 hover:text-white">Password Strength &amp; Guess-Time Checker</a> on the homepage.
+            </div>
+          </div>
+        </article>
+
+        <!-- GUIDE 02 -->
+        <article id="guide-2fa" data-category="passwords" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 02 • TWO-STEP LOGIN &amp; PASSKEYS</span>
+            <span>5 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            Two-Factor Authentication &amp; Passkeys: Needing Both a Key and a Security Badge
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Even the strongest password can still be stolen if a website suffers a data breach or if you accidentally type it into a convincing fake login page. That is why relying on a password alone is like locking a bank vault with a single key.
+            </p>
+            <p>
+              <strong>Two-Factor Authentication (2FA)</strong> adds a second, independent check before anyone is allowed inside. Even if a thief steals your password, they are stopped cold at the door because they do not have your phone, authenticator app, or fingerprint.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Choosing the Strongest Second Step</h3>
+            <p>
+              Not all second steps offer equal protection. Here is how they compare in everyday use:
+            </p>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>SMS Text Codes (Good Starter):</strong> Better than having no second step at all, though criminals can sometimes intercept texts if they hijack your phone number.</li>
+              <li><strong>Authenticator Apps (Much Stronger):</strong> Free apps like Google Authenticator, Microsoft Authenticator, or Authy generate a fresh 6-digit code every 30 seconds offline inside your phone—no mobile signal required.</li>
+              <li><strong>Passkeys &amp; Security Keys (Gold Standard):</strong> Think of a passkey like a smart security badge programmed to open only the real bank building. If a scammer tricks you onto a lookalike website across the street, your phone sees the wrong web address and refuses to unlock the door.</li>
+            </ul>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Where to Turn It On Today</h3>
+            <p>
+              Start with your <strong>primary email account</strong> (such as Gmail or Outlook). Your email is the master key ring for your entire digital life—anyone who breaks into your email can click "Forgot Password" on your bank, shopping, and social accounts and take them all over. Once your email is locked down, turn on 2FA for your bank, WhatsApp, and social media accounts.
+            </p>
+          </div>
+        </article>
+
+        <!-- GUIDE 03 -->
+        <article id="guide-firewall" data-category="network" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 03 • FIREWALLS &amp; NETWORK PROTECTION</span>
+            <span>5 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            How a Firewall Works Like an Estate Security Gate
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              You hear the word <strong>firewall</strong> all the time on computers, phones, and Wi-Fi routers, yet most explanations make it sound like complicated rocket science. In reality, a firewall works exactly like a guarded security gate at the entrance of a residential estate.
+            </p>
+            <p>
+              Imagine living in an estate with no gate at all. Delivery drivers, strangers, salespeople, and burglars could wander straight down every street, walk up to your windows, and rattle every doorknob to see which one was left unlocked.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Checking Visitors Coming In and Going Out</h3>
+            <p>
+              When the estate installs a security gate with clear rules, everything changes:
+            </p>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Expected Visitors Are Welcomed:</strong> When you open a browser and visit a trusted website, that is like inviting a friend to your house—the gate lets their reply come back to your screen.</li>
+              <li><strong>Uninvited Strangers Are Blocked:</strong> When random automated scanners on the internet probe your connection looking for open ports, the firewall sees they were never invited and turns them away at the gate.</li>
+              <li><strong>Suspicious Exit Traffic Is Flagged:</strong> If a sneaky program on a computer tries to quietly send your private files out to an unknown server, a good firewall stops unauthorized outbound connections too.</li>
+            </ul>
+
+            <h3 class="pt-2 text-lg font-bold text-white">How to Keep Your Firewall Working Properly</h3>
+            <p>
+              Both Windows (Windows Defender Firewall) and macOS include built-in firewalls, and your home Wi-Fi router has one too. Make sure your computer's firewall is turned <strong>ON</strong>—especially whenever you connect to hotel, airport, or cafe Wi-Fi—and keep your operating system updated so the gate guards always have the latest list of known threats.
+            </p>
+          </div>
+        </article>
+
+        <!-- GUIDE 04 -->
+        <article id="guide-phishing" data-category="scams" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 04 • SCAMS &amp; FAKE LINKS</span>
+            <span>6 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            Spotting Fake Bank Alerts, WhatsApp Traps, and Lookalike Links Before You Click
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Most account takeovers do not happen because a hacker broke through military-grade encryption. They happen because a scammer sent a message that triggered panic, excitement, or curiosity—causing someone to hand over their login details willingly.
+            </p>
+            <p>
+              Think of a phishing link like a fake storefront built out of painted cardboard. From across the street, it has your bank's logo and colors. The moment you walk inside and type your username, password, or OTP code, the scammer writes them down and logs into your real bank account seconds later.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Four Warning Signs of a Trap Message</h3>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Manufactured Panic:</strong> Messages claiming <em>"Your bank account will be frozen in 2 hours"</em> or <em>"Unauthorized transfer detected—click here to cancel"</em> are designed to make you rush before thinking.</li>
+              <li><strong>Lookalike Web Addresses:</strong> Scammers register tricky domains such as <code class="text-slate-200">yourbank-security-update.com</code> or <code class="text-slate-200">yourbank.com.verify-user.xyz</code>. Always look at the final two parts of the web address right before the first single slash <code class="text-slate-200">/</code>.</li>
+              <li><strong>Unexpected Verification Codes:</strong> If someone messages you on WhatsApp or SMS saying <em>"Sorry, I accidentally sent a 6-digit code to your phone, please send it back to me,"</em> never share it—they are trying to register your account on their own device.</li>
+              <li><strong>Requests for PINs or Passwords:</strong> Legitimate banks, mobile networks, and support agents will never call or text asking for your full password, card PIN, or one-time login code.</li>
+            </ul>
+
+            <h3 class="pt-2 text-lg font-bold text-white">The Golden Rule That Stops Phishing Cold</h3>
+            <p>
+              Never log into an important account through a link inside an email, text message, or chat. Close the message, open your browser or official banking app directly yourself, and check your account from there. You can also paste any suspicious link into our <a href="/#tools" class="underline text-emerald-300 hover:text-white">Suspicious Link &amp; Phishing Spotter</a> to inspect its true destination safely.
+            </p>
+          </div>
+        </article>
+
+        <!-- GUIDE 05 -->
+        <article id="guide-sim" data-category="phone" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 05 • PHONE &amp; SIM SECURITY</span>
+            <span>5 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            How SIM-Swap &amp; Call-Forwarding Hijacks Work—And How to Lock Your Phone Number
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Your mobile phone number is tied to almost everything you own—banks, mobile money apps, email recovery, and social media. Because so many services still send login codes via SMS or voice call, criminals actively target phone numbers.
+            </p>
+            <p>
+              In a <strong>SIM-swap attack</strong>, a fraudster uses personal details found online (like your name, birth date, or address) to trick a mobile carrier agent into transferring your phone number onto a blank SIM card in their possession. It is identical to a stranger walking into a post office with fake ID and saying, <em>"Please forward all letters for this person to my mailbox instead."</em>
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Three Practical Steps to Protect Your Number</h3>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Set a Carrier Number-Transfer / Port-Out PIN:</strong> Call your mobile provider or open their security settings to lock your SIM with a dedicated PIN required before any SIM replacement or number transfer can happen.</li>
+              <li><strong>Audit Call Forwarding with Official Dial Codes:</strong> If someone briefly accesses your unlocked phone, they can dial hidden forwarding codes. Dial <code class="text-emerald-300">*#21#</code> on your phone keypad to check if calls or texts are being forwarded, and dial <code class="text-emerald-300">##002#</code> to erase all active forwarding rules immediately.</li>
+              <li><strong>Watch for Sudden Signal Loss:</strong> If your phone unexpectedly drops to "No Service" or "SOS Only" in an area where you normally have full bars—and stays dead while nearby phones work—contact your mobile provider right away from another phone.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- GUIDE 06 -->
+        <article id="guide-wifi" data-category="network" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 06 • HOME WI-FI &amp; PUBLIC HOTSPOTS</span>
+            <span>5 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            Securing Home Wi-Fi &amp; Staying Safe on Public Airport or Cafe Networks
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Think of your home Wi-Fi router like the central hallway connecting every room in your house. Most people connect their work laptop, personal phone, smart TV, security cameras, and visiting friends' phones to the exact same Wi-Fi network.
+            </p>
+            <p>
+              The trouble is that inexpensive smart-home gadgets rarely receive security updates. If an unpatched smart TV or Wi-Fi plug gets compromised, keeping it on the same network as your banking laptop gives intruders a direct hallway into your most important devices.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Simple Router &amp; Hotspot Habits</h3>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Change the Default Router Admin Password:</strong> The sticker on the bottom of your router is meant for initial setup—change the router's login password so neighbors or visitors cannot alter your network settings.</li>
+              <li><strong>Use Guest Wi-Fi for Smart Gadgets &amp; Visitors:</strong> Turn on your router's Guest Network and connect smart TVs, bulbs, and guests there, keeping your primary phones and computers isolated on your main network.</li>
+              <li><strong>Be Careful on Free Public Wi-Fi:</strong> On open Wi-Fi at airports, hotels, or cafes, anyone on the same network can see unencrypted traffic—and scammers sometimes set up fake hotspots named <em>"Free_Airport_WiFi"</em>. Stick to sites showing the locked <strong>HTTPS</strong> padlock, avoid logging into bank accounts on open Wi-Fi, or use your phone's mobile data hotspot for sensitive transactions.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- GUIDE 07 -->
+        <article id="guide-deepfakes" data-category="ai" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 07 • AI &amp; DEEPFAKE AWARENESS</span>
+            <span>6 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            How to Spot AI-Generated Photos, Fake Videos, and Cloned Voice Scams
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Artificial intelligence tools can now generate realistic portraits, fake celebrity investment endorsements, and even short voice clips that mimic a relative's voice from just a few seconds of audio posted on social media.
+            </p>
+            <p>
+              Knowing what clues to look for keeps you from falling for fake news, romance scams, or urgent "family emergency" money requests.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Visual &amp; Audio Clues That Give AI Away</h3>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Check Fine Details in Photos &amp; Videos:</strong> Look closely at hands, fingers, jewelry symmetry, glasses frames, teeth alignment, and background text on signs or shirts. AI generators frequently blur or warp tiny background letters and reflections.</li>
+              <li><strong>Unnatural Skin &amp; Lighting:</strong> AI faces often look overly airbrushed or waxy, with lighting on the face that does not match the shadows in the background.</li>
+              <li><strong>Listen for Flat Rhythm in Voice Calls:</strong> Cloned voices often pause awkwardly between sentences, miss natural breathing sounds, or repeat phrases the exact same way when asked an unexpected question.</li>
+              <li><strong>Create a Family Safe Word:</strong> Agree on a private family code word offline. If someone calls claiming to be a relative in trouble needing urgent money, ask for the safe word—or hang up and call your relative back on their saved number.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- GUIDE 08 -->
+        <article id="guide-money" data-category="money" class="guide-article reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
+            <span>GUIDE 08 • BANKING &amp; FILE BACKUPS</span>
+            <span>6 MIN READ • UPDATED 2026</span>
+          </div>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl leading-snug">
+            Protecting Your Money Online &amp; Backing Up Irreplaceable Files (The 3-2-1 Rule)
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Imagine walking through a crowded market carrying all your life savings, your passport, and your spare house keys in a single unlocked backpack. If someone snatches that one bag, you lose everything at once.
+            </p>
+            <p>
+              Separating your digital money and keeping offline backups works just like leaving your savings in a vault while carrying only a small wallet for daily errands.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-white">Smart Habits for Online Money &amp; Files</h3>
+            <ul class="list-disc space-y-2 pl-5 text-slate-300">
+              <li><strong>Keep a Private Banking Email:</strong> Create one clean email address used exclusively for your banks and financial accounts—never enter it on social networks, shopping sites, or newsletters.</li>
+              <li><strong>Use Virtual Cards &amp; Instant Alerts:</strong> When buying online, use a virtual debit card with a spending limit rather than your primary savings card, and turn on instant SMS or app alerts for every transaction.</li>
+              <li><strong>Follow the 3-2-1 Backup Rule for Files:</strong> Keep <strong>3</strong> copies of important photos, documents, and business records across <strong>2</strong> different storage devices (such as your laptop plus an external hard drive), with at least <strong>1</strong> copy stored offsite or unplugged so ransomware or a broken phone can never wipe everything out.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div>
+        <span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="/#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy Policy</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Terms of Service</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">official@cybershieldcheck.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side Filtering & Scroll Animations -->
+  <script>
+    // Reading progress bar & scroll reveal
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('readProgressBar').style.width = `${pct}%`;
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+
+    let activeCategory = 'all';
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-600', 'text-white');
+        b.classList.add('border-slate-700', 'bg-slate-900', 'text-slate-300');
+      });
+      btn.classList.remove('border-slate-700', 'bg-slate-900', 'text-slate-300');
+      btn.classList.add('border-emerald-500', 'bg-emerald-600', 'text-white');
+      filterGuides();
+    }
+
+    function filterGuides() {
+      const term = document.getElementById('guideSearchInput').value.trim().toLowerCase();
+      const articles = document.querySelectorAll('.guide-article');
+      let visibleCount = 0;
+
+      articles.forEach(article => {
+        const cat = article.getAttribute('data-category');
+        const text = article.textContent.toLowerCase();
+        const matchesCat = activeCategory === 'all' || cat === activeCategory;
+        const matchesTerm = !term || text.includes(term);
+
+        if (matchesCat && matchesTerm) {
+          article.classList.remove('hidden');
+          article.classList.add('visible');
+          visibleCount++;
+        } else {
+          article.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('noResultsMsg').classList.toggle('hidden', visibleCount > 0);
+    }
+  </script>
+</body>
+</html>
