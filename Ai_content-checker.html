@@ -16,7 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI &amp; Deepfake Reality Checker — CyberShield Check</title>
   <meta name="description" content="Deep pixel, frame, and writing-pattern inspection for photos, WhatsApp downloads, screenshots, videos, and text—plus an in-depth guide and practical verification tips." />
-  <link rel="canonical" href="https://cybershieldcheck.com/ai-checker" />
+  <link rel="canonical" href="https://cybershieldcheck.com/ai_content-checker" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
@@ -111,7 +111,7 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="/#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
         <a href="/cipher-lab" class="hover:text-emerald-400 transition">Cipher Lab</a>
-        <a href="/ai-checker" class="text-emerald-400 font-semibold transition">AI Reality Check</a>
+        <a href="/ai_content-checker" class="text-emerald-400 font-semibold transition">AI Reality Check</a>
         <a href="/guides" class="hover:text-emerald-400 transition">Security Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
@@ -131,7 +131,7 @@
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
         <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Safety Tools</a>
         <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Cipher Lab</a>
-        <a href="/ai-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">AI Reality Check</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">AI Reality Check</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
         <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
@@ -446,7 +446,7 @@
       <div class="flex flex-wrap items-center gap-5">
         <a href="/#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
         <a href="/cipher-lab" class="hover:text-emerald-400 transition">Cipher Lab</a>
-        <a href="/ai-checker" class="hover:text-emerald-400 transition">AI Reality Check</a>
+        <a href="/ai_content-checker" class="hover:text-emerald-400 transition">AI Reality Check</a>
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
@@ -896,10 +896,8 @@
             ? Math.sqrt(motionDeltas.reduce((acc, d) => acc + Math.pow(d - avgMotion, 2), 0) / motionDeltas.length)
             : 0;
 
-          // Score calibrated to distinguish real handheld/WhatsApp phone videos from AI clips
           let aiPoints = 44;
 
-          // 1. Multi-frame sensor grain
           let vNoiseText = '';
           if (avgNoise >= 3.0) {
             aiPoints -= 16;
@@ -911,7 +909,6 @@
             vNoiseText = `Moderate compressed grain (${avgNoise.toFixed(2)} level) — typical of social media or mobile video encoding.`;
           }
 
-          // 2. Smoothness & saturation
           let vSmoothText = '';
           if (avgSmooth > 0.50) {
             aiPoints += 18;
@@ -925,7 +922,6 @@
 
           if (avgSat > 0.48) aiPoints += 10;
 
-          // 3. Motion & temporal stability
           let vMotionText = '';
           if (motionJitter > 9.5 || noiseSpread > 1.8) {
             aiPoints += 14;
@@ -937,7 +933,6 @@
             vMotionText = `Low/static frame change (delta ${avgMotion.toFixed(1)}, jitter ${motionJitter.toFixed(1)}).`;
           }
 
-          // 4. Geometry, duration & container clues
           const isStandardAiRes =
             (w === 1280 && h === 720) || (w === 720 && h === 1280) ||
             (w === 1024 && h === 1024) || (w === 768 && h === 1344) ||
@@ -968,7 +963,6 @@
 
           aiPoints = Math.max(8, Math.min(96, Math.round(aiPoints)));
 
-          // Decisive binary verdict (Real vs AI) — never leaves users stuck on "Unverified"
           const isLikelyAi = aiPoints >= 52;
           badgeEl.classList.remove('hidden');
 
