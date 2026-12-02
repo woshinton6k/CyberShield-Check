@@ -14,8 +14,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberShield Check — Easy Everyday Safety Tools &amp; Guides</title>
-  <meta name="description" content="Check if your passwords are strong, spot fake links and scam emails, and learn simple everyday ways to stay safe online—all inside your own browser." />
+  <title>CyberShield Check — Free Online Safety Tools &amp; Everyday Guides</title>
+  <meta name="description" content="Test your password strength, inspect suspicious links, check if an email sender is protected against spoofing, and protect your accounts right inside your browser." />
   <link rel="canonical" href="https://cybershieldcheck.com/" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
@@ -52,12 +52,53 @@
     body {
       background-color: #070b14;
       color: #e2e8f0;
+      overflow-x: hidden;
     }
+
+    /* Ambient Hero Glow */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 68%);
+    }
+
+    /* Interactive Glass Cards */
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.92) 0%, rgba(13, 19, 34, 0.96) 100%);
       border: 1px solid rgba(52, 211, 153, 0.16);
       box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.38);
+      box-shadow: 0 24px 50px -18px rgba(16, 185, 129, 0.16);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Floating Shield */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-badge {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Button Tactile Press */
+    button:active, a:active {
+      transform: scale(0.98);
+    }
+
+    /* Guide Expand / Collapse */
     .guide-collapsed {
       max-height: 11.5rem;
       overflow: hidden;
@@ -80,8 +121,8 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
@@ -91,14 +132,14 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
-        <a href="#guides" class="hover:text-emerald-400 transition">Easy Guides</a>
-        <a href="#about" class="hover:text-emerald-400 transition">About Us</a>
+        <a href="#guides" class="hover:text-emerald-400 transition">Security Guides</a>
+        <a href="#about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white" aria-label="Open Navigation Menu">
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -109,8 +150,8 @@
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
         <a href="#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Safety Tools</a>
-        <a href="#guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Easy Guides</a>
-        <a href="#about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About Us</a>
+        <a href="#guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
+        <a href="#about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
@@ -118,24 +159,24 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-slate-800/70 py-14 sm:py-20">
+  <section class="hero-glow relative overflow-hidden border-b border-slate-800/70 py-14 sm:py-20">
     <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
-      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
+      <div class="float-badge mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
         <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Stays Right Inside Your Phone or Computer
+        100% Private • Runs Inside Your Browser
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
-        Stay Safe Online in <span class="text-emerald-400">Plain, Simple Words</span>
+        Stay Safe Online <span class="text-emerald-400">Without the Stress</span>
       </h1>
       <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-        Think of your online accounts like your house. You lock the front door, check who is knocking, and never hand your keys to strangers. Try our 4 free tools and easy everyday guides to protect your passwords, phone, and money—without sending your private info anywhere.
+        Think of your online accounts like your home—you lock the doors, check who is knocking, and keep your keys out of the wrong hands. Test your passwords, inspect suspicious links, and protect your accounts in seconds without sending private info anywhere.
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a href="#tools" class="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500 transition">
-          Try the 4 Free Safety Tools
+        <a href="#tools" class="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500 hover:-translate-y-0.5 transition-all">
+          Launch 4 Free Safety Tools
         </a>
-        <a href="#guides" class="rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-white transition">
-          Read Easy Everyday Guides
+        <a href="#guides" class="rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-white hover:-translate-y-0.5 transition-all">
+          Explore Security Guides
         </a>
       </div>
     </div>
@@ -143,41 +184,49 @@
 
   <!-- Interactive Tools Section -->
   <main id="tools" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-    <div class="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <div class="reveal mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
       <div>
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Free Safety Checkers</span>
-        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">4 Simple Tools That Protect You</h2>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Interactive Safety Suite</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Check Your Digital Defenses</h2>
       </div>
-      <p class="text-xs font-mono text-slate-400">Your passwords and links stay on your own screen.</p>
+      <p class="text-xs font-mono text-slate-400">Zero passwords or keystrokes ever leave your device.</p>
     </div>
 
     <div class="grid gap-8 lg:grid-cols-2">
 
-      <!-- TOOL 01: Password Strength Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+      <!-- TOOL 01: Password Strength & Copy Tool -->
+      <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 01 • Front Door Lock</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 01 • Password Lock</span>
             <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
-              Runs Only on Your Device
+              Offline Only
             </span>
           </div>
           <h3 class="mt-3 text-xl font-bold text-white">Password Strength &amp; Guess-Time Checker</h3>
           <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            A weak password is like leaving a thin plastic lock on a bank vault. A long password made of random words is like a giant steel safe. Type any password below to see how fast a bad guy's computer could guess it.
+            A short password is like a cheap padlock anyone can snap open, while a long mix of random words works like a heavy steel vault door. Test any password below—or generate a strong one and copy it in one click.
           </p>
 
           <div class="mt-5">
-            <label for="pwInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Type a Password or Click Below to Make One</label>
+            <label for="pwInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Type a Password or Generate One Below</label>
             <div class="relative mt-2">
-              <input id="pwInput" type="password" autocomplete="off" spellcheck="false" placeholder="Type a password or tap the green button..." oninput="analyzePassword()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 pr-24 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
-              <button type="button" onclick="togglePwVisibility()" id="pwToggleBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white">
-                Show
-              </button>
+              <input id="pwInput" type="password" autocomplete="off" spellcheck="false" placeholder="Type or generate a password..." oninput="analyzePassword()" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 pr-36 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition" />
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                <button type="button" onclick="copyPassword()" id="pwCopyBtn" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition" title="Copy password to clipboard">
+                  Copy
+                </button>
+                <button type="button" onclick="togglePwVisibility()" id="pwToggleBtn" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">
+                  Show
+                </button>
+              </div>
             </div>
             <div class="mt-2.5 flex flex-wrap gap-2">
               <button type="button" onclick="generateStrongPassphrase()" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
-                Make a Strong 4-Word Password
+                Generate Strong 4-Word Password
+              </button>
+              <button type="button" onclick="copyPassword()" id="pwCopyBtnSecondary" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-white transition">
+                Copy Password
               </button>
               <button type="button" onclick="clearPassword()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition">
                 Clear
@@ -197,11 +246,11 @@
 
             <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
-                <div class="text-[11px] font-mono text-slate-400">Mix Score</div>
+                <div class="text-[11px] font-mono text-slate-400">Strength Score</div>
                 <div id="pwEntropy" class="mt-1 font-mono text-base font-bold text-white">0 bits</div>
               </div>
               <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
-                <div class="text-[11px] font-mono text-slate-400">Letter/Number Mix</div>
+                <div class="text-[11px] font-mono text-slate-400">Character Mix</div>
                 <div id="pwPool" class="mt-1 font-mono text-base font-bold text-white">0 chars</div>
               </div>
               <div class="col-span-2 sm:col-span-1 rounded-xl border border-slate-800 bg-slate-950/80 p-3">
@@ -213,30 +262,35 @@
         </div>
 
         <div id="pwAdvice" class="mt-5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs text-slate-300 leading-relaxed">
-          <strong class="text-emerald-400">Easy Tip:</strong> Putting 4 random words together (like <span class="text-white font-mono">harbor-falcon-anvil-24</span>) is much harder to guess than a short word like <span class="text-white font-mono">Cat123!</span>, and it is much easier for you to remember.
+          <strong class="text-emerald-400">Pro Tip:</strong> Combining 4 unrelated words (like <span class="text-white font-mono">harbor-falcon-anvil-24</span>) is far tougher for cracking software to guess than a short word like <span class="text-white font-mono">Cat123!</span>, and much easier for you to remember.
         </div>
       </article>
 
       <!-- TOOL 02: Personal Safety Quiz -->
-      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 02 • Home Safety Check</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 02 • Account Checkup</span>
             <span id="quizProgressBadge" class="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-mono text-slate-300">
               Question 1 of 5
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-white">Personal Online Safety Quiz</h3>
+          <h3 class="mt-3 text-xl font-bold text-white">Personal Cyber Safety Checkup</h3>
           <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            Just like checking if all your windows are latched at night, answer 5 quick questions to see if any of your online accounts or phone lines have an open window.
+            Just like checking that your doors and windows are latched before bed, answer 5 quick questions to spot any weak points in your online accounts or phone line.
           </p>
+
+          <!-- Quiz Progress Bar -->
+          <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="quizProgressBar" class="h-full w-1/5 rounded-full bg-emerald-500 transition-all duration-300"></div>
+          </div>
 
           <div id="quizContainer" class="mt-5">
             <h4 id="quizQuestion" class="text-base font-semibold text-white leading-snug"></h4>
             <div id="quizOptions" class="mt-4 space-y-2.5"></div>
           </div>
 
-          <div id="quizResult" class="hidden mt-5 rounded-xl border border-emerald-500/30 bg-slate-950/90 p-5">
+          <div id="quizResult" class="hidden mt-5 rounded-xl border border-emerald-500/30 bg-slate-950/90 p-5 transition-all">
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Your Safety Score</span>
               <span id="quizScoreBadge" class="font-mono text-xl font-extrabold text-emerald-400">0 / 100</span>
@@ -244,35 +298,35 @@
             <p id="quizSummary" class="mt-2.5 text-sm text-slate-300 leading-relaxed"></p>
             <ul id="quizActionList" class="mt-3 space-y-1.5 text-xs text-slate-300 list-disc pl-4"></ul>
             <button type="button" onclick="resetQuiz()" class="mt-4 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:border-emerald-500 transition">
-              Take Quiz Again
+              Retake Checkup
             </button>
           </div>
         </div>
 
         <div class="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-3.5 text-xs text-slate-400">
-          <span>Simple Everyday Habits</span>
+          <span>5-Step Everyday Security Check</span>
           <button type="button" onclick="resetQuiz()" class="font-mono text-emerald-400 hover:underline">Reset</button>
         </div>
       </article>
 
       <!-- TOOL 03: Fake Sender & Phone Forwarding Check -->
-      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 03 • ID Badge &amp; Call Guard</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 03 • Sender &amp; Call Guard</span>
             <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
               Domain + Phone Check
             </span>
           </div>
           <h3 class="mt-3 text-xl font-bold text-white">Fake Email Sender &amp; Phone Forwarding Check</h3>
           <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            Anyone can wear a fake uniform and pretend to work at a bank. Check an email address or website name to see if it has anti-fake-sender rules—and check your phone to make sure nobody is secretly rerouting your calls.
+            Anyone can put on a fake uniform and pretend to work at a bank. Check any email domain to see if it blocks impersonators—and use two built-in phone codes to make sure nobody is secretly rerouting your calls.
           </p>
 
           <div class="mt-5">
-            <label for="emailCheckInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Email Address or Website to Check</label>
+            <label for="emailCheckInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Email Address or Domain to Check</label>
             <div class="mt-2 flex gap-2">
-              <input id="emailCheckInput" type="text" placeholder="e.g. help@yourbank.com or example.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+              <input id="emailCheckInput" type="text" placeholder="e.g. help@yourbank.com or example.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition" />
               <button type="button" onclick="runEmailDomainCheck()" class="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">
                 Check Sender
               </button>
@@ -280,51 +334,51 @@
           </div>
 
           <div id="emailCheckOutput" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/85 p-4 text-xs text-slate-300 space-y-2">
-            <div class="font-mono text-slate-400">Type an email or website above to check if it has basic anti-impersonation protection.</div>
+            <div class="font-mono text-slate-400">Enter an email or domain above to check whether it publishes anti-spoofing rules.</div>
           </div>
 
           <!-- Phone Call-Forwarding / Tracking Self-Audit -->
           <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-900/70 p-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phone Call &amp; Message Reroute Check</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phone Call &amp; SMS Forwarding Check</div>
             <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-              Think of call forwarding like telling the post office to send your mail to someone else's house. Type these two codes on your phone dialer (just like making a call) to check or turn off unwanted forwarding:
+              Call forwarding works like telling the post office to redirect your letters to another address. Dial these codes on your phone keypad to check or cancel unwanted forwarding:
             </p>
             <div class="mt-2.5 grid grid-cols-2 gap-2 font-mono text-xs">
-              <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+              <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 hover:border-emerald-500/40 transition">
                 <span class="text-emerald-400 font-bold">*#21#</span>
-                <span class="block text-[11px] text-slate-400 mt-0.5">Check if calls/texts are forwarded</span>
+                <span class="block text-[11px] text-slate-400 mt-0.5">Check if calls/SMS are forwarded</span>
               </div>
-              <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+              <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 hover:border-emerald-500/40 transition">
                 <span class="text-emerald-400 font-bold">##002#</span>
-                <span class="block text-[11px] text-slate-400 mt-0.5">Turn off all call forwarding</span>
+                <span class="block text-[11px] text-slate-400 mt-0.5">Cancel all call forwarding</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="mt-4 text-[11px] font-mono text-slate-400">
-          Only checks public website records; your personal email name stays private.
+          Checks public domain records only; your username stays private on your device.
         </div>
       </article>
 
-      <!-- TOOL 04: Suspicious Link Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+      <!-- TOOL 04: Suspicious Link Spotter -->
+      <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 04 • Trap Link Spotter</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Tool 04 • Link Inspector</span>
             <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
-              Safe Without Opening
+              Safe Sandbox
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-white">Suspicious Link &amp; Fake Website Spotter</h3>
+          <h3 class="mt-3 text-xl font-bold text-white">Suspicious Link &amp; Phishing Spotter</h3>
           <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            Scammers often send a link in a text or WhatsApp message that looks like a real company on the outside, like a cardboard cutout of a real store. Paste a link here to look closely at the real web address before you tap it.
+            Scammers often send links in texts or WhatsApp messages that look like a real company from the outside, like a fake storefront built out of cardboard. Paste any link here to inspect its true destination without opening it.
           </p>
 
           <div class="mt-5">
             <label for="urlInspectInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Paste a Link to Inspect Safely</label>
             <div class="mt-2 flex gap-2">
-              <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+              <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition" />
               <button type="button" onclick="inspectSuspiciousUrl()" class="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">
                 Inspect Link
               </button>
@@ -332,205 +386,205 @@
           </div>
 
           <div id="urlInspectOutput" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/85 p-4 text-xs text-slate-300 space-y-2">
-            <div class="font-mono text-slate-400">Paste any link above. We only read the text of the link—we never visit the website for you.</div>
+            <div class="font-mono text-slate-400">Paste any link above. Your browser inspects the text only—no connection is made to the website.</div>
           </div>
         </div>
 
         <div class="mt-5 rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs text-slate-300 leading-relaxed">
-          <strong class="text-emerald-400">Easy Trick to Spot Fakes:</strong> If a link says <code class="text-slate-200">bank.com.scam-site.xyz</code>, the real website is <code class="text-slate-200">scam-site.xyz</code>—not the bank. Always look right before the first single slash <code class="text-slate-200">/</code>.
+          <strong class="text-emerald-400">Quick Rule:</strong> In a link like <code class="text-slate-200">bank.com.verify-login.xyz</code>, the actual website is <code class="text-slate-200">verify-login.xyz</code>—not the bank. Always read the last two parts right before the first single slash <code class="text-slate-200">/</code>.
         </div>
       </article>
 
     </div>
   </main>
 
-  <!-- Plain-English Cybersecurity Guides -->
+  <!-- Cybersecurity Guides -->
   <section id="guides" class="border-t border-slate-800/80 bg-slate-900/35 py-16">
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <div class="mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Simple Everyday Guides</span>
-        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">How Online Safety Works in Real Life</h2>
+      <div class="reveal mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Practical Security Guides</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">How Online Security Works in Everyday Life</h2>
         <p class="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-          No confusing computer words. Every guide uses everyday real-life examples so anyone can understand how to keep their family, phone, and money safe.
+          Real-world guides covering passwords, firewalls, home Wi-Fi, mobile numbers, and safe online habits for individuals, families, and small businesses.
         </p>
       </div>
 
       <div class="space-y-6">
 
         <!-- Guide 1 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
             <span>GUIDE 01 • PASSWORDS &amp; LOCKS</span>
-            <span>EASY READ • 2026</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Why Long Passwords Beat Tricky Short Ones (Like a Heavy Gate vs. a Tiny Latch)</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Why Long Passwords Beat Short Tricky Ones (Like a Heavy Estate Gate vs. a Tiny Latch)</h3>
           <div id="guide-1" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Imagine a neighborhood where every house has a tiny latch on the front door. Even if you put a fancy sticker on that tiny latch, a burglar can pop it open quickly. A short password like <code class="text-emerald-300">Pass!12</code> works the same way—fast computers can try millions of short guesses in seconds.
+              Imagine a house with a tiny latch on the front door. Even if you put a fancy sticker on that latch, a burglar can pop it open in seconds. A short password like <code class="text-emerald-300">Pass!12</code> works the exact same way—modern cracking computers can test billions of short combinations every second.
             </p>
             <p>
-              Now imagine a tall, sturdy estate gate with four separate locks in a row. Even if someone knows one trick, getting past four separate locks takes a massive amount of time. That is why a longer password—especially one made of four or five everyday words put together—is so much safer than a short, tricky one.
+              Now picture a tall, heavy estate gate secured with four separate locks in a row. Getting through four separate locks takes dramatically more time and effort. That is why a longer passphrase made of four or five everyday words is far stronger than a short password full of symbols.
             </p>
-            <h4 class="text-base font-bold text-white">A Simple Trick Anyone Can Use</h4>
+            <h4 class="text-base font-bold text-white">How to Build One Fast</h4>
             <p>
-              Pick four unrelated everyday words and join them with dashes or numbers, like <code class="text-emerald-300">mango-raincoat-bridge-84</code>. You can picture those four things in your head easily, so you won't forget them, while a guessing computer has to try trillions of combinations.
+              Pick four unrelated everyday words and connect them with dashes or numbers, such as <code class="text-emerald-300">mango-raincoat-bridge-84</code>. You can picture those four objects effortlessly, so you will remember them, while guessing software faces trillions of possibilities.
             </p>
             <p>
-              Also, never use the same key for your front door, your car, your safe, and your neighbor's house. Give each important account—especially your email and bank—its own different password.
+              Never reuse the same password across multiple accounts—just as you would never use the same key for your house, your car, and every shop in town.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-1', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-1', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 2 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 02 • EXTRA DOOR LOCKS</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 02 • TWO-STEP LOGIN</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Two-Step Login Explained: Like Needing Both a Key and a Secret Handshake</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Two-Factor Authentication &amp; Passkeys: Needing Both a Key and a Security Badge</h3>
           <div id="guide-2" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Two-step login (often called two-factor authentication) means that even if a thief steals your password, they still cannot walk inside your account without a second proof—like a code on your phone or a passkey on your device.
+              Two-step login (2FA) means that even if a thief steals your password, they still cannot enter your account without a second proof—such as a code from an authenticator app or a passkey stored on your phone.
             </p>
             <p>
-              Think of it like a bank vault that needs both a key and a special badge that only works inside the real bank building. If a scammer tricks you onto a fake copycat website, a passkey or authenticator app refuses to open the door on that fake site.
+              Think of a passkey like a smart security badge that only unlocks the real bank building. Even if a scammer builds an identical-looking fake website across the street, your device recognizes it is the wrong address and refuses to unlock the door.
             </p>
-            <h4 class="text-base font-bold text-white">Where to Turn It On First</h4>
+            <h4 class="text-base font-bold text-white">Start With Your Primary Email</h4>
             <p>
-              Turn on two-step login on your main email first. Your email is like the master key ring for your other accounts—if someone takes over your email, they can often ask other websites to reset your passwords there.
+              Turn on two-step login on your main email first. Your email acts like the master key ring for all your other accounts—anyone who controls your email can trigger password resets across your bank, shopping, and social apps.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-2', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-2', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 3 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 03 • PHONE SAFETY</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 03 • MOBILE &amp; SIM PROTECTION</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Keeping Your Phone Number Safe: Stopping Sneaky Call &amp; SIM Takeovers</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Protecting Your Phone Number From SIM-Swap &amp; Call-Forwarding Hijacks</h3>
           <div id="guide-3" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Your phone number is where banks and apps often send login codes. If a scammer convinces a phone company to move your number onto their SIM card—or secretly forwards your calls—they might try to grab codes meant for you.
+              Your mobile number receives verification codes for banks and apps. In a SIM-swap attack, criminals trick a mobile carrier into transferring your phone number onto a SIM card in their own phone—much like a fraudster walking into a post office and redirecting all of your mail to their house.
             </p>
             <p>
-              It is just like a scammer walking up to a mail clerk and saying, "Please send all of this person's letters to my address instead."
+              Attackers can also dial hidden call-forwarding codes if they briefly get hold of an unlocked phone, silently routing incoming bank calls to another line.
             </p>
-            <h4 class="text-base font-bold text-white">Easy Ways to Protect Your Line</h4>
+            <h4 class="text-base font-bold text-white">Lock Down Your Line</h4>
             <p>
-              Ask your mobile network to put a secret PIN or transfer lock on your phone number so nobody can move it without your permission. You can also dial <code class="text-emerald-300">*#21#</code> to check call forwarding and <code class="text-emerald-300">##002#</code> to clear unwanted forwarding rules.
+              Ask your mobile network to place a dedicated Number Transfer / Port-Out PIN on your account, dial <code class="text-emerald-300">*#21#</code> to check call forwarding, and dial <code class="text-emerald-300">##002#</code> to wipe any unauthorized forwarding rules.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-3', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-3', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 4 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 04 • FAKE EMAILS &amp; WEBSITES</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 04 • FIREWALLS &amp; SCAM MESSAGES</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">How a Firewall Works Like an Estate Gate—and How to Spot Scam Messages</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">How a Firewall Acts Like an Estate Gate—and How to Spot Phishing Traps</h3>
           <div id="guide-4" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Think of a <strong>firewall</strong> like a security gate at the entrance of a housing estate. Instead of letting just anyone walk straight up to every house and look inside, the gate checks traffic coming in and going out so unwanted trouble is stopped at the border.
+              A <strong>firewall</strong> works just like a guarded security gate at the entrance of a residential estate. Instead of letting strangers wander straight up to every house, the gate inspects traffic coming in and going out, blocking unauthorized visitors before they reach your devices.
             </p>
             <p>
-              Scammers also send urgent emails or texts pretending to be your bank, delivery company, or boss, telling you to "click here right now or your account will be closed." Panic makes people rush. When a message creates panic or asks for your password or PIN, slow down.
+              Phishing scams try to bypass your guard by creating false urgency—sending fake messages claiming your bank account is locked or a package failed delivery so you rush and tap a trap link.
             </p>
             <p>
-              Instead of tapping the link inside a surprise message, open your browser or official app yourself and check your account directly. That simple pause stops most scams cold.
+              Whenever a message demands urgent action or asks for a PIN or password, ignore the link inside the message and open the official app or website directly yourself.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-4', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-4', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 5 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
             <span>GUIDE 05 • HOME WI-FI &amp; ROUTERS</span>
-            <span>EASY READ • 2026</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Making Your Home Wi-Fi Safer: Keeping Work Laptops and Smart Gadgets Apart</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Securing Home Wi-Fi: Separating Work Devices From Smart Gadgets</h3>
           <div id="guide-5" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Your home Wi-Fi router is like the hallway connecting every room in your house. If a smart TV or cheap smart bulb has a weak spot, you don't necessarily want it sharing the exact same hallway as the computer you use for banking or work.
+              Your home Wi-Fi router is like the main hallway connecting every room in your house. If a budget smart TV or smart bulb has a security flaw, keeping it on the exact same network as your banking laptop gives intruders an easier path inside.
             </p>
             <p>
-              Many routers let you turn on a <strong>Guest Wi-Fi</strong> network. Putting smart-home gadgets or visitors on the guest network keeps your main devices in a cleaner, safer space. Also, keep your phone, laptop, and router updated—updates patch security holes the same way fixing a broken fence keeps stray animals out.
+              Enable your router's <strong>Guest Wi-Fi</strong> network for smart-home gadgets and visitors while keeping your primary phones and laptops on your main password-protected network, and install router updates regularly to patch known holes.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-5', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-5', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 6 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 06 • SAVING IMPORTANT FILES</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 06 • FILE &amp; PHOTO BACKUPS</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Backing Up Photos and Files: Why Having More Than One Copy Saves the Day</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">The 3-2-1 Backup Rule: Keeping Spare Keys to Your Important Files</h3>
           <div id="guide-6" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              If all your family photos, schoolwork, or business files only live on one phone or laptop, dropping that device in water, losing it, or getting hit by harmful software can wipe everything out at once.
+              Keeping your only copy of family photos, tax records, or business files on one phone or laptop is like having only one house key with no spare—one drop, theft, or ransomware attack can lock you out permanently.
             </p>
             <p>
-              A good backup habit is like keeping spare house keys in two safe spots instead of just one. Keep an extra copy of important files in trusted cloud storage or on an external drive that isn't plugged in all the time. If something happens to one copy, you still have a clean backup ready.
+              Follow the <strong>3-2-1 rule</strong>: keep <strong>3</strong> copies of important data on <strong>2</strong> different types of storage (such as your laptop plus an external drive), with at least <strong>1</strong> copy stored offsite or offline so malware cannot touch it.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-6', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-6', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 7 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 07 • APPS &amp; DOWNLOADS</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 07 • SAFE DOWNLOADS</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Watch Out for "Free" Cracked Apps and Fake Browser Pop-Ups</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Avoiding Hidden Malware in Cracked Apps &amp; Fake Browser Updates</h3>
           <div id="guide-7" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              When something expensive is offered for "free" through a random download link—like a cracked program or a too-good-to-be-true prize—it often comes with hidden baggage. Scammers love hiding sneaky programs inside free downloads.
+              Information-stealing malware is frequently hidden inside pirated software, "free" cracked utilities, and fake pop-up browser update prompts. Once run, these programs quietly copy saved browser passwords and active login sessions.
             </p>
             <p>
-              Stick to official app stores or the real website of the company that made the software. If a pop-up suddenly screams that your phone is infected and tells you to tap a button right now, close that browser tab instead of panicking.
+              Download apps exclusively from official app stores or verified vendor websites, close suspicious pop-up warnings rather than clicking inside them, and avoid storing sensitive banking passwords in browser autofill.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-7', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-7', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
 
         <!-- Guide 8 -->
-        <article class="glass-card rounded-2xl p-6 sm:p-8">
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 08 • MONEY &amp; SHOPPING HABITS</span>
-            <span>EASY READ • 2026</span>
+            <span>GUIDE 08 • FINANCIAL SAFETY</span>
+            <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Protecting Your Money Online: Separate Emails and Smart Spending Limits</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Separating Your Banking Email &amp; Using Virtual Cards Online</h3>
           <div id="guide-8" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Imagine carrying all your cash, your ID, and your house keys in one single pocket with a hole in it. If you use the exact same email everywhere and put your main card on every shopping site, one data leak at a small store can cause a bigger headache than necessary.
+              Using one email address for every online store, newsletter, and bank account is like carrying all your cash, ID cards, and house keys in a single unlocked bag. If one small shopping site gets breached, attackers immediately know where you bank.
             </p>
             <p>
-              Keep your banking email private rather than typing it into random websites, and turn on spending alerts with your bank so you get a ping right away if any payment goes through. Catching a problem early makes fixing it much easier.
+              Keep a dedicated email address strictly for banking and financial accounts, turn on instant transaction alerts, and use virtual cards with spending limits for everyday online purchases.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-8', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300">
+          <button type="button" onclick="toggleGuide('guide-8', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
             Read Full Guide ↓
           </button>
         </article>
@@ -539,22 +593,22 @@
     </div>
   </section>
 
-  <!-- About & Editorial Standards Section -->
+  <!-- About Section -->
   <section id="about" class="border-t border-slate-800/80 py-14">
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <div class="glass-card rounded-2xl p-6 sm:p-8">
+      <div class="reveal glass-card rounded-2xl p-6 sm:p-8">
         <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">About CyberShield Check</span>
-        <h2 class="mt-2 text-2xl font-bold text-white">Simple Online Safety Tools &amp; Easy Guides for Everyone</h2>
+        <h2 class="mt-2 text-2xl font-bold text-white">Practical Online Safety Tools &amp; Independent Guides</h2>
         <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-          <strong>CyberShield Check</strong> (<code class="text-emerald-400">cybershieldcheck.com</code>) was created by <strong>Mr. Soulwizard</strong> to help everyday people protect their accounts without needing a computer science degree. Everything is explained in plain, friendly language with real-life examples.
+          <strong>CyberShield Check</strong> (<code class="text-emerald-400">cybershieldcheck.com</code>) was created by <strong>Mr. Soulwizard</strong> to give everyday users, remote workers, and small business owners practical tools and clear guidance to protect their digital lives without handing sensitive data to external servers.
         </p>
         <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-          Our tools run right inside your browser so your private details stay where they belong—with you. Whenever you have a question or spot an issue, you can reach out directly to our official team.
+          Every password check, URL inspection, and risk score runs locally inside your browser's memory. For questions, feedback, or security inquiries, contact our official desk directly.
         </p>
         <div class="mt-5 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
-          <span>Official Contact Email: <a href="mailto:official@cybershieldcheck.com" class="text-emerald-400 underline">official@cybershieldcheck.com</a></span>
+          <span>Official Contact: <a href="mailto:official@cybershieldcheck.com" class="text-emerald-400 underline">official@cybershieldcheck.com</a></span>
           <span>•</span>
-          <span>Website: cybershieldcheck.com</span>
+          <span>Domain: cybershieldcheck.com</span>
         </div>
       </div>
     </div>
@@ -567,25 +621,39 @@
         <span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.
       </div>
       <div class="flex flex-wrap items-center gap-5">
-        <a href="#tools" class="hover:text-emerald-400">Safety Tools</a>
-        <a href="#guides" class="hover:text-emerald-400">Easy Guides</a>
-        <a href="#about" class="hover:text-emerald-400">About Us</a>
-        <a href="/privacy" class="hover:text-emerald-400">Privacy Policy</a>
-        <a href="/privacy" class="hover:text-emerald-400">Terms of Service</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400">official@cybershieldcheck.com</a>
+        <a href="#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
+        <a href="#guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="#about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy Policy</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Terms of Service</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">official@cybershieldcheck.com</a>
       </div>
     </div>
   </footer>
 
   <!-- Client-Side JavaScript Logic -->
   <script>
+    // Scroll Reveal Observer for Dynamic Feel
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+
     function toggleGuide(guideId, btn) {
       const box = document.getElementById(guideId);
       const collapsed = box.classList.toggle('guide-collapsed');
       btn.textContent = collapsed ? 'Read Full Guide ↓' : 'Collapse Guide ↑';
     }
 
-    // TOOL 01: Password Strength Checker
+    // TOOL 01: Password Strength & Copy Tool
     function togglePwVisibility() {
       const input = document.getElementById('pwInput');
       const btn = document.getElementById('pwToggleBtn');
@@ -596,6 +664,32 @@
         input.type = 'password';
         btn.textContent = 'Show';
       }
+    }
+
+    async function copyPassword() {
+      const input = document.getElementById('pwInput');
+      const btn1 = document.getElementById('pwCopyBtn');
+      const btn2 = document.getElementById('pwCopyBtnSecondary');
+      if (!input.value) {
+        btn1.textContent = 'Empty';
+        setTimeout(() => { btn1.textContent = 'Copy'; }, 1200);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch (e) {
+        const prevType = input.type;
+        input.type = 'text';
+        input.select();
+        document.execCommand('copy');
+        input.type = prevType;
+      }
+      btn1.textContent = 'Copied!';
+      btn2.textContent = 'Copied to Clipboard ✓';
+      setTimeout(() => {
+        btn1.textContent = 'Copy';
+        btn2.textContent = 'Copy Password';
+      }, 1800);
     }
 
     function clearPassword() {
@@ -653,7 +747,7 @@
         entropyEl.textContent = '0 bits';
         poolEl.textContent = '0 chars';
         crackEl.textContent = '—';
-        adviceEl.innerHTML = '<strong class="text-emerald-400">Easy Tip:</strong> Putting 4 random words together (like <span class="text-white font-mono">harbor-falcon-anvil-24</span>) is much harder to guess than a short word like <span class="text-white font-mono">Cat123!</span>, and it is much easier for you to remember.';
+        adviceEl.innerHTML = '<strong class="text-emerald-400">Pro Tip:</strong> Combining 4 unrelated words (like <span class="text-white font-mono">harbor-falcon-anvil-24</span>) is far tougher for cracking software to guess than a short word like <span class="text-white font-mono">Cat123!</span>, and much easier for you to remember.';
         return;
       }
 
@@ -678,62 +772,62 @@
         ratingEl.textContent = 'Weak — Easy to Guess';
         ratingEl.className = 'font-bold text-rose-400';
         barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
-        adviceEl.innerHTML = '<strong class="text-rose-400">Needs a Stronger Lock:</strong> A fast computer could guess this quickly. Try making it longer—at least 14–16 characters or 4 random words.';
+        adviceEl.innerHTML = '<strong class="text-rose-400">Needs a Stronger Lock:</strong> Fast cracking tools can guess this quickly. Extend it to at least 14–16 characters or 4 random words.';
       } else if (entropy < 65) {
-        ratingEl.textContent = 'Okay — Could Be Stronger';
+        ratingEl.textContent = 'Moderate — Could Be Stronger';
         ratingEl.className = 'font-bold text-amber-400';
         barEl.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
-        adviceEl.innerHTML = '<strong class="text-amber-400">Fair Lock:</strong> Fine for a small game or forum, but add 1 or 2 more words before using it on your email or bank.';
+        adviceEl.innerHTML = '<strong class="text-amber-400">Fair Lock:</strong> Fine for low-risk forums, but add 1 or 2 more words before using it on email or banking.';
       } else if (entropy < 85) {
-        ratingEl.textContent = 'Strong — Great for Email & Banking';
+        ratingEl.textContent = 'Strong — Banking & Email Ready';
         ratingEl.className = 'font-bold text-emerald-400';
         barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
-        adviceEl.innerHTML = '<strong class="text-emerald-400">Strong Lock:</strong> Very tough for guessing tools to break. Add two-step login for extra protection.';
+        adviceEl.innerHTML = '<strong class="text-emerald-400">Strong Lock:</strong> Tough against automated guessing. Pair with two-step login for extra protection.';
       } else {
-        ratingEl.textContent = 'Super Strong — Vault Grade';
+        ratingEl.textContent = 'Fortress — Vault Grade';
         ratingEl.className = 'font-bold text-emerald-300';
         barEl.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
-        adviceEl.innerHTML = '<strong class="text-emerald-300">Heavy-Duty Lock:</strong> Guessing this by trying combinations would take an absurdly long time.';
+        adviceEl.innerHTML = '<strong class="text-emerald-300">Heavy-Duty Lock:</strong> Practically impossible to brute-force with modern hardware.';
       }
     }
 
-    // TOOL 02: Personal Safety Quiz
+    // TOOL 02: Personal Safety Checkup
     const quizData = [
       {
-        q: '1. How do you handle passwords across your email, bank, and apps?',
+        q: '1. How do you manage passwords across your email, bank, and social accounts?',
         options: [
-          { text: 'I use the same 1 or 2 passwords on most sites', score: 0, tip: 'Give your email and bank their own unique passwords so one leak doesn\'t affect everything.' },
-          { text: 'I save them in my browser or write them in a notebook', score: 10, tip: 'Using different passwords is a great start—just keep your notebook or password vault somewhere safe.' },
-          { text: 'Each important account has its own different, strong password', score: 20, tip: '' }
+          { text: 'I reuse the same 1 or 2 passwords across most sites', score: 0, tip: 'Give your email and bank unique passwords so one leak never compromises everything.' },
+          { text: 'I save different passwords in my browser or a notebook', score: 10, tip: 'Using unique passwords is a strong start—keep your vault or notebook well protected.' },
+          { text: 'Every important account has its own unique, strong password', score: 20, tip: '' }
         ]
       },
       {
-        q: '2. Do you use two-step login (an extra code or passkey) on your main email?',
+        q: '2. What protects your main email account besides your password?',
         options: [
-          { text: 'No, I only type my password', score: 0, tip: 'Turn on two-step login on your main email—it adds a second lock on your front door.' },
-          { text: 'Yes, I get a text code on my phone', score: 10, tip: 'Text codes help, and an authenticator app or passkey is even safer when available.' },
-          { text: 'Yes, using an authenticator app, passkey, or security key', score: 20, tip: '' }
+          { text: 'Nothing—only my password', score: 0, tip: 'Enable two-step login on your primary email—it acts as the master key to all your other accounts.' },
+          { text: 'SMS text codes sent to my phone number', score: 10, tip: 'SMS codes help, and an authenticator app or passkey offers even stronger protection.' },
+          { text: 'An authenticator app, passkey, or physical security key', score: 20, tip: '' }
         ]
       },
       {
-        q: '3. Have you set a secret PIN or transfer lock with your phone company?',
+        q: '3. Have you added a Number Transfer / Port-Out PIN with your mobile carrier?',
         options: [
-          { text: 'No, or I haven\'t checked with my network yet', score: 0, tip: 'Ask your mobile carrier to add a security PIN so nobody can move your number without your say-so.' },
-          { text: 'Yes, my phone line has extra protection', score: 20, tip: '' }
+          { text: 'No, or I have not checked with my mobile provider yet', score: 0, tip: 'Ask your mobile carrier to set a Port-Out PIN so nobody can transfer your number without permission.' },
+          { text: 'Yes, my mobile line is locked with a carrier PIN', score: 20, tip: '' }
         ]
       },
       {
-        q: '4. What do you do when you get a scary or urgent link in a text, WhatsApp message, or email?',
+        q: '4. How do you react to urgent login links sent via SMS, WhatsApp, or email?',
         options: [
-          { text: 'I tap the link right away to see what\'s wrong', score: 0, tip: 'Take a breath before tapping surprise links—open the real app or website yourself instead.' },
-          { text: 'I don\'t tap surprise links; I open the real app or site myself', score: 20, tip: '' }
+          { text: 'I click the link right away to check what happened', score: 0, tip: 'Pause before tapping unexpected links—open the official app or website directly yourself.' },
+          { text: 'I ignore the link and open the official app or site myself', score: 20, tip: '' }
         ]
       },
       {
-        q: '5. Do you have an extra backup copy of important photos and files?',
+        q: '5. How are your important photos and documents backed up?',
         options: [
-          { text: 'No, they are only on one phone or computer', score: 0, tip: 'Make an extra backup copy of important files or photos so a lost or broken device doesn\'t wipe them out.' },
-          { text: 'Yes, I keep an extra backup copy safely', score: 20, tip: '' }
+          { text: 'They exist only on my main phone or laptop', score: 0, tip: 'Keep an extra backup copy on cloud storage or an offline drive so device loss never wipes your files.' },
+          { text: 'Backed up to cloud storage or an offline drive as well', score: 20, tip: '' }
         ]
       }
     ];
@@ -745,6 +839,7 @@
     function renderQuiz() {
       const qObj = quizData[currentStep];
       document.getElementById('quizProgressBadge').textContent = `Question ${currentStep + 1} of ${quizData.length}`;
+      document.getElementById('quizProgressBar').style.width = `${((currentStep + 1) / quizData.length) * 100}%`;
       document.getElementById('quizQuestion').textContent = qObj.q;
       const optionsBox = document.getElementById('quizOptions');
       optionsBox.innerHTML = '';
@@ -752,7 +847,7 @@
       qObj.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full rounded-xl border border-slate-700/90 bg-slate-950/90 px-4 py-3 text-left text-sm text-slate-200 hover:border-emerald-500 hover:bg-slate-900 transition';
+        btn.className = 'w-full rounded-xl border border-slate-700/90 bg-slate-950/90 px-4 py-3 text-left text-sm text-slate-200 hover:border-emerald-500 hover:bg-slate-900 hover:translate-x-1 transition-all';
         btn.textContent = opt.text;
         btn.onclick = () => selectQuizOption(opt.score, opt.tip);
         optionsBox.appendChild(btn);
@@ -774,22 +869,23 @@
       document.getElementById('quizContainer').classList.add('hidden');
       const resBox = document.getElementById('quizResult');
       resBox.classList.remove('hidden');
-      document.getElementById('quizProgressBadge').textContent = 'Check Complete';
+      document.getElementById('quizProgressBadge').textContent = 'Checkup Complete';
+      document.getElementById('quizProgressBar').style.width = '100%';
       document.getElementById('quizScoreBadge').textContent = `${totalScore} / 100`;
 
       const summary = document.getElementById('quizSummary');
       if (totalScore >= 80) {
-        summary.textContent = 'Great Job! Your doors and windows are well-latched against everyday online tricks.';
+        summary.textContent = 'Strong Defense: Your accounts and phone line are well protected against everyday scams and takeovers.';
       } else if (totalScore >= 50) {
-        summary.textContent = 'Good Start! You have some locks in place, and fixing just one or two habits will make you much safer.';
+        summary.textContent = 'Solid Foundation: You have good habits in place, and tightening one or two areas below will lock things down.';
       } else {
-        summary.textContent = 'A Few Open Windows: Scammers look for easy shortcuts, so fixing the steps below will give you big peace of mind.';
+        summary.textContent = 'Open Exposure: Scammers look for unlocked doors—completing the quick steps below will dramatically boost your safety.';
       }
 
       const list = document.getElementById('quizActionList');
       list.innerHTML = collectedTips.length
         ? collectedTips.map(t => `<li>${t}</li>`).join('')
-        : '<li>Keep your phone and computer updates turned on and stay alert to surprise messages.</li>';
+        : '<li>Keep your device updates turned on and stay alert to unexpected messages.</li>';
     }
 
     function resetQuiz() {
@@ -807,23 +903,23 @@
       const raw = document.getElementById('emailCheckInput').value.trim().toLowerCase();
       const out = document.getElementById('emailCheckOutput');
       if (!raw) {
-        out.innerHTML = '<span class="text-amber-400">Type an email address or website name first.</span>';
+        out.innerHTML = '<span class="text-amber-400">Enter an email address or domain name first.</span>';
         return;
       }
 
       const domain = raw.includes('@') ? raw.split('@').pop() : raw.replace(/^https?:\/\//, '').split('/')[0];
       if (!domain || !domain.includes('.')) {
-        out.innerHTML = '<span class="text-rose-400">That doesn\'t look like a valid website or email address. Try something like cybershieldcheck.com.</span>';
+        out.innerHTML = '<span class="text-rose-400">Please enter a valid domain or email address (e.g., cybershieldcheck.com).</span>';
         return;
       }
 
       const disposableList = ['mailinator.com','tempmail.com','10minutemail.com','guerrillamail.com','yopmail.com','throwawaymail.com'];
       if (disposableList.includes(domain)) {
-        out.innerHTML = `<div class="text-rose-400 font-bold">Heads Up: Throwaway Inbox Address (${domain})</div><p class="mt-1">This is a temporary throwaway email address that spammers and scammers often use to hide.</p>`;
+        out.innerHTML = `<div class="text-rose-400 font-bold">Warning: Disposable Burner Domain (${domain})</div><p class="mt-1">This belongs to a temporary throwaway email service frequently used in spam and scam registrations.</p>`;
         return;
       }
 
-      out.innerHTML = `<div class="font-mono text-emerald-400">Checking sender rules for <strong>${domain}</strong>...</div>`;
+      out.innerHTML = `<div class="font-mono text-emerald-400">Checking anti-spoofing records for <strong>${domain}</strong>...</div>`;
 
       try {
         const [spfRes, dmarcRes] = await Promise.all([
@@ -842,16 +938,16 @@
           <div class="flex items-center justify-between border-b border-slate-800 pb-2">
             <span class="font-mono font-bold text-white">Domain: ${domain}</span>
             <span class="font-mono font-bold ${hasSpf && strictDmarc ? 'text-emerald-400' : 'text-amber-400'}">
-              ${hasSpf && strictDmarc ? 'Strong Fake-Sender Rules' : 'Basic / Weaker Fake-Sender Rules'}
+              ${hasSpf && strictDmarc ? 'Protected Against Spoofing' : 'Partial / Weak Spoof Defense'}
             </span>
           </div>
           <div class="space-y-1.5 pt-1 font-mono text-xs">
-            <div><span class="text-slate-400">Approved Sender List (SPF):</span> ${hasSpf ? '<span class="text-emerald-400">Found ✓</span>' : '<span class="text-rose-400">Not Found ✕</span>'}</div>
-            <div><span class="text-slate-400">Fake-Email Rule (DMARC):</span> ${hasDmarc ? `<span class="text-emerald-400">Found ✓</span> (${strictDmarc ? 'Blocks/Quarantines Fakes' : 'Watch-Only Mode'})` : '<span class="text-rose-400">Not Found ✕</span>'}</div>
+            <div><span class="text-slate-400">Approved Sender List (SPF):</span> ${hasSpf ? '<span class="text-emerald-400">Active ✓</span>' : '<span class="text-rose-400">Missing ✕</span>'}</div>
+            <div><span class="text-slate-400">Impersonation Block (DMARC):</span> ${hasDmarc ? `<span class="text-emerald-400">Active ✓</span> (${strictDmarc ? 'Rejects/Quarantines Fakes' : 'Monitoring Only'})` : '<span class="text-rose-400">Missing ✕</span>'}</div>
           </div>
         `;
       } catch (err) {
-        out.innerHTML = '<span class="text-rose-400">Couldn\'t check right now. Please check your internet connection and try again.</span>';
+        out.innerHTML = '<span class="text-rose-400">Unable to reach DNS lookup right now. Check your internet connection and try again.</span>';
       }
     }
 
@@ -860,7 +956,7 @@
       let raw = document.getElementById('urlInspectInput').value.trim();
       const out = document.getElementById('urlInspectOutput');
       if (!raw) {
-        out.innerHTML = '<span class="text-amber-400">Paste a link above so we can take a safe look at it.</span>';
+        out.innerHTML = '<span class="text-amber-400">Paste a link above to inspect its true destination safely.</span>';
         return;
       }
       if (!/^https?:\/\//i.test(raw)) raw = 'http://' + raw;
@@ -869,36 +965,36 @@
       try {
         parsed = new URL(raw);
       } catch (e) {
-        out.innerHTML = '<span class="text-rose-400">That doesn\'t look like a complete web link.</span>';
+        out.innerHTML = '<span class="text-rose-400">Malformed URL. Please paste a valid web link.</span>';
         return;
       }
 
       const host = parsed.hostname.toLowerCase();
       const flags = [];
 
-      if (parsed.protocol === 'http:') flags.push('Uses plain HTTP instead of locked HTTPS.');
-      if (host.startsWith('xn--') || host.includes('.xn--')) flags.push('Uses special lookalike characters that can trick your eyes into seeing a familiar brand.');
-      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Uses raw numbers instead of a normal website name—be extra careful.');
-      if (raw.includes('@')) flags.push('Contains an "@" sign inside the link, which tricky links sometimes use to hide the real destination.');
-      if (host.split('.').length >= 4) flags.push('Has lots of dots and extra words in the address—check the main name near the end.');
+      if (parsed.protocol === 'http:') flags.push('Uses unencrypted HTTP instead of locked HTTPS.');
+      if (host.startsWith('xn--') || host.includes('.xn--')) flags.push('Uses lookalike international characters designed to imitate a familiar brand name.');
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Uses a raw IP address instead of a registered domain name.');
+      if (raw.includes('@')) flags.push('Contains an "@" symbol inside the URL—browsers ignore everything before "@" to hide the real site.');
+      if (host.split('.').length >= 4) flags.push('Deeply nested subdomains—inspect the last two domain segments carefully for brand spoofing.');
 
       const shorteners = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','cutt.ly','rb.gy'];
-      if (shorteners.includes(host)) flags.push('Uses a shortener link that hides where it takes you until you open it.');
+      if (shorteners.includes(host)) flags.push('Uses a link shortener that conceals the real destination until opened.');
 
       const riskyTlds = ['.xyz','.top','.click','.gq','.tk','.ml','.zip','.mov','.work'];
-      if (riskyTlds.some(tld => host.endsWith(tld))) flags.push(`Ends in (${host.slice(host.lastIndexOf('.'))}), an ending scammers often pick because it\'s cheap or free.`);
+      if (riskyTlds.some(tld => host.endsWith(tld))) flags.push(`Uses (${host.slice(host.lastIndexOf('.'))}), a domain ending frequently seen in disposable scam links.`);
 
       const statusColor = flags.length === 0 ? 'text-emerald-400' : (flags.length === 1 ? 'text-amber-400' : 'text-rose-400');
-      const statusText = flags.length === 0 ? 'No Obvious Link Tricks Spotted' : `${flags.length} Warning Sign${flags.length > 1 ? 's' : ''} Spotted`;
+      const statusText = flags.length === 0 ? 'No Structural Red Flags Found' : `${flags.length} Warning Signal${flags.length > 1 ? 's' : ''} Detected`;
 
       out.innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span class="font-mono font-bold text-white truncate max-w-[60%]">Site: ${host}</span>
+          <span class="font-mono font-bold text-white truncate max-w-[60%]">Host: ${host}</span>
           <span class="font-mono font-bold ${statusColor}">${statusText}</span>
         </div>
         ${flags.length
           ? `<ul class="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-200">${flags.map(f => `<li>${f}</li>`).join('')}</ul>`
-          : '<p class="mt-2 text-xs text-slate-300">No common link tricks jumped out in the address itself. Still make sure you trust who sent it before typing any login or payment info.</p>'}
+          : '<p class="mt-2 text-xs text-slate-300">No common structural tricks detected in the link itself. Always verify the sender before signing in.</p>'}
       `;
     }
   </script>
