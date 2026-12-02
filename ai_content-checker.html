@@ -14,8 +14,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Reality Check — Inspect Photos, Videos &amp; Text Locally | CyberShield Check</title>
-  <meta name="description" content="Inspect uploaded photos, videos, audio files, or text passages locally inside your browser for metadata tags, AI generator signatures, and synthetic writing patterns." />
+  <title>AI Content Checker — Verify Media &amp; Text | CyberShield Check</title>
+  <meta name="description" content="Check photos, videos, audio, or text locally in your browser for AI generation clues, metadata signatures, and writing patterns." />
   <link rel="canonical" href="https://cybershieldcheck.com/ai_content-checker" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
@@ -47,21 +47,14 @@
     }
     .hero-glow {
       background:
-        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.22) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.15) 0%, rgba(7, 11, 20, 0) 50%),
+        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
         radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
     }
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.28);
+      border: 1px solid rgba(168, 85, 247, 0.25);
       box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
     }
     button:active, a:active {
       transform: scale(0.98);
@@ -74,7 +67,7 @@
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
@@ -85,15 +78,14 @@
       <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
         <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
         <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="text-violet-400 font-semibold transition">AI Reality Check</a>
+        <a href="/ai_content-checker" class="text-violet-400 font-semibold transition">AI Content Checker</a>
         <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
-      <!-- Mobile Menu Button -->
       <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -101,12 +93,11 @@
       </button>
     </div>
 
-    <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
         <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
         <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-violet-400 font-semibold">AI Reality Check</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-violet-400 font-semibold">AI Content Checker</a>
         <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-fuchsia-400">Sci-Fi Lab</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
         <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
@@ -116,97 +107,401 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+  <!-- Header -->
+  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-14">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-violet-300">
-        <span class="h-2 w-2 rounded-full bg-violet-400 animate-pulse"></span>
-        100% Local Browser Inspection • Zero Files Uploaded
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-violet-300">
+        <span class="h-2 w-2 rounded-full bg-violet-400"></span>
+        Local Browser Inspection • Media &amp; Text Checker
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        AI Reality Check: <span class="text-violet-400">Photos, Videos</span> &amp; <span class="text-cyan-400">Text</span>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        AI <span class="text-violet-400">Content</span> Checker
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-        Not sure whether a photo, video clip, or long write-up was created by a human or an AI tool? Inspect file metadata, embedded AI software signatures, and repetitive writing patterns right inside your browser—nothing ever leaves your phone or computer.
+        Check photos, videos, audio clips, or written text right inside your browser to spot AI metadata tags, C2PA credentials, device markers, and repetitive synthetic writing patterns.
       </p>
     </div>
   </section>
 
-  <!-- Main Tool Container -->
-  <main class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-8">
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
 
-    <!-- Mode Switcher Tabs -->
+    <!-- Mode Switcher -->
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <button id="tabMediaBtn" type="button" onclick="switchTab('media')" class="rounded-xl bg-violet-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-violet-950/50 transition">
-        1. Inspect Photo / Video / Audio File
+      <button id="btnModeMedia" type="button" onclick="setMode('media')" class="rounded-xl bg-violet-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">
+        Media Checker (Photo / Video / Audio)
       </button>
-      <button id="tabTextBtn" type="button" onclick="switchTab('text')" class="rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-cyan-400/50 transition">
-        2. Inspect Text / Write-Up
+      <button id="btnModeText" type="button" onclick="setMode('text')" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-cyan-400/50 transition">
+        Text Checker (Articles &amp; Write-Ups)
       </button>
     </div>
 
-    <!-- PANEL 1: MEDIA FILE INSPECTOR -->
-    <section id="mediaPanel" class="glass-card rounded-2xl p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Local File &amp; Metadata Forensics</span>
-          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white">Drop or Choose a Photo, Video, or Audio Clip</h2>
-        </div>
-        <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-          Private • Stays on Your Device
-        </span>
-      </div>
+    <!-- MEDIA CHECKER -->
+    <section id="sectionMedia" class="glass-card rounded-2xl p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-white">Inspect Media File for AI &amp; Device Clues</h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-400">
+        Select or drop an image, video, or audio file. Processing happens locally in your browser.
+      </p>
 
-      <!-- Drop Zone -->
-      <label for="mediaFileInput" id="dropZone" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-8 text-center hover:border-violet-400 hover:bg-slate-900/80 transition">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 border border-violet-500/35 text-violet-300">
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-        </div>
-        <p class="mt-3 text-sm font-semibold text-white">Click to select a file or drag &amp; drop here</p>
-        <p class="mt-1 text-xs text-slate-400">Supports JPG, PNG, WEBP, MP4, MOV, WEBM, MP3, WAV (processed locally in browser memory)</p>
-        <input id="mediaFileInput" type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleMediaFile(this.files[0])" />
+      <label for="fileInput" id="dropArea" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-8 text-center hover:border-violet-400 transition">
+        <span class="text-sm font-semibold text-white">Choose a file or drag and drop here</span>
+        <span class="mt-1 text-xs text-slate-400">JPG, PNG, WEBP, MP4, MOV, WEBM, MP3, WAV</span>
+        <input id="fileInput" type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="runMediaCheck(this.files[0])" />
       </label>
 
-      <!-- Media Analysis Result -->
-      <div id="mediaResultBox" class="hidden mt-6 space-y-5">
+      <div id="mediaOutput" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">File Name &amp; Type</div>
-            <div id="resFileName" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white break-all">—</div>
-            <div id="resFileSize" class="mt-1 font-mono text-[11px] text-slate-400">—</div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">File</div>
+            <div id="outFileName" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white break-all">-</div>
+            <div id="outFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">Dimensions / Duration</div>
-            <div id="resDimensions" class="mt-1 font-mono text-xs sm:text-sm font-bold text-cyan-300">Checking...</div>
-            <div id="resModified" class="mt-1 font-mono text-[11px] text-slate-400">—</div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Dimensions / Length</div>
+            <div id="outFileSpecs" class="mt-1 font-mono text-xs sm:text-sm font-bold text-cyan-300">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">Forensic Signal</div>
-            <div id="resSignalBadge" class="mt-1 font-mono text-xs sm:text-sm font-bold text-violet-300">—</div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Detection Result</div>
+            <div id="outVerdict" class="mt-1 font-mono text-xs sm:text-sm font-bold text-violet-300">-</div>
           </div>
         </div>
 
-        <!-- Preview + Findings -->
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div id="previewContainer" class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950/90 p-3 flex items-center justify-center min-h-[180px]">
-            <span class="text-xs text-slate-500">Preview area</span>
-          </div>
-
-          <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950/90 p-5 space-y-3">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Clues Found Inside File Header &amp; Structure</div>
-            <ul id="mediaCluesList" class="list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+          <div id="mediaPreview" class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[160px]"></div>
+          <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <div class="font-mono text-xs font-bold uppercase text-violet-400">Findings &amp; Notes</div>
+            <ul id="outFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 2: TEXT / WRITE-UP INSPECTOR -->
-    <section id="textPanel" class="hidden glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25">
+    <!-- TEXT CHECKER -->
+    <section id="sectionText" class="hidden glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Writing Rhythm &amp; Phrase Analysis</span>
-          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white">Paste Any Article, Email, or Essay to Check Patterns</h2>
+          <h2 class="text-xl font-bold text-white">Analyze Text for AI Writing Patterns</h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            Paste a passage to evaluate sentence consistency, vocabulary diversity, and common AI phrasing.
+          </p>
         </div>
-        <button type="button" onclick="loadSampleAiText()" class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan
+        <button type="button" onclick="fillSampleText()" class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition">
+          Sample Text
+        </button>
+      </div>
+
+      <textarea id="aiTextInput" rows="7" placeholder="Paste text here to check..." oninput="updateWordCount()" class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span id="wordCounter" class="font-mono text-xs text-slate-400">0 words</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="resetTextChecker()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition">
+            Clear
+          </button>
+          <button type="button" onclick="runTextCheck()" class="rounded-xl bg-cyan-600 px-5 py-2 text-xs font-bold text-white hover:bg-cyan-500 transition">
+            Check Text
+          </button>
+        </div>
+      </div>
+
+      <div id="textOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <div class="font-mono text-xs uppercase text-slate-400">Summary</div>
+            <div id="textSummaryTitle" class="mt-1 text-lg font-bold text-white">-</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono text-xs uppercase text-slate-400">AI Pattern Indicator</div>
+            <div id="textIndicator" class="mt-1 font-mono text-xl font-extrabold text-cyan-400">0%</div>
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3 text-xs">
+          <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+            <span class="font-mono text-slate-400">Sentence Length Spread:</span>
+            <div id="metricSpread" class="mt-1 font-bold text-slate-200">-</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+            <span class="font-mono text-slate-400">Unique Word Ratio:</span>
+            <div id="metricUnique" class="mt-1 font-bold text-slate-200">-</div>
+          </div>
+          <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+            <span class="font-mono text-slate-400">Overused AI Terms:</span>
+            <div id="metricTerms" class="mt-1 font-bold text-slate-200">-</div>
+          </div>
+        </div>
+
+        <ul id="textNotesList" class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="text-violet-400 font-semibold transition">AI Content Checker</a>
+        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="/contact" class="hover:text-emerald-400 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setMode(mode) {
+      const mediaSec = document.getElementById('sectionMedia');
+      const textSec = document.getElementById('sectionText');
+      const btnMedia = document.getElementById('btnModeMedia');
+      const btnText = document.getElementById('btnModeText');
+
+      if (mode === 'media') {
+        mediaSec.classList.remove('hidden');
+        textSec.classList.add('hidden');
+        btnMedia.className = 'rounded-xl bg-violet-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition';
+        btnText.className = 'rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-cyan-400/50 transition';
+      } else {
+        textSec.classList.remove('hidden');
+        mediaSec.classList.add('hidden');
+        btnText.className = 'rounded-xl bg-cyan-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition';
+        btnMedia.className = 'rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-violet-400/50 transition';
+      }
+    }
+
+    const dropArea = document.getElementById('dropArea');
+    dropArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropArea.classList.add('border-violet-400', 'bg-slate-900');
+    });
+    dropArea.addEventListener('dragleave', () => {
+      dropArea.classList.remove('border-violet-400', 'bg-slate-900');
+    });
+    dropArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropArea.classList.remove('border-violet-400', 'bg-slate-900');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        runMediaCheck(e.dataTransfer.files[0]);
+      }
+    });
+
+    function formatSize(bytes) {
+      if (!bytes && bytes !== 0) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    async function runMediaCheck(file) {
+      if (!file) return;
+
+      const outputBox = document.getElementById('mediaOutput');
+      const previewBox = document.getElementById('mediaPreview');
+      const findingsEl = document.getElementById('outFindings');
+      const verdictEl = document.getElementById('outVerdict');
+      const specsEl = document.getElementById('outFileSpecs');
+
+      outputBox.classList.remove('hidden');
+      document.getElementById('outFileName').textContent = file.name;
+      document.getElementById('outFileMeta').textContent = `${file.type || 'file'} • ${formatSize(file.size)}`;
+      specsEl.textContent = 'Reading...';
+      previewBox.innerHTML = '';
+      findingsEl.innerHTML = '';
+
+      let rawHeader = '';
+      try {
+        const chunk = await file.slice(0, 524288).arrayBuffer();
+        rawHeader = new TextDecoder('latin1').decode(chunk);
+      } catch (err) {
+        rawHeader = '';
+      }
+
+      const aiMarkers = [
+        'midjourney', 'dall-e', 'dalle', 'stable diffusion', 'comfyui', 'automatic1111',
+        'firefly', 'runway', 'sora', 'kling', 'elevenlabs', 'synthesia', 'heygen',
+        'c2pa', 'trainedalgorithmicmedia', 'ideogram', 'leonardo.ai'
+      ];
+      const deviceMarkers = [
+        'Canon', 'Nikon', 'SONY', 'FUJIFILM', 'Apple', 'iPhone', 'Samsung',
+        'Pixel', 'Xiaomi', 'TECNO', 'Infinix', 'Exif', 'GPSLatitude'
+      ];
+
+      const foundAi = [...new Set(aiMarkers.filter(m => rawHeader.toLowerCase().includes(m)))];
+      const foundDevice = [...new Set(deviceMarkers.filter(m => rawHeader.includes(m)))];
+      const notes = [];
+
+      const blobUrl = URL.createObjectURL(file);
+
+      const finishRender = () => {
+        if (foundAi.length > 0) {
+          verdictEl.textContent = 'AI Marker Detected';
+          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-rose-400';
+          notes.unshift('Metadata/header markers matching AI or synthetic tools were found: ' + foundAi.join(', ') + '.');
+        } else if (foundDevice.length > 0) {
+          verdictEl.textContent = 'Camera / Device Markers Found';
+          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-emerald-400';
+          notes.unshift('Camera/device metadata markers were found: ' + foundDevice.slice(0, 4).join(', ') + '.');
+        } else {
+          verdictEl.textContent = 'No AI or Camera Tags Found';
+          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-amber-400';
+          notes.unshift('No AI generator tags or camera EXIF markers were detected (apps like WhatsApp or social media often strip metadata).');
+        }
+
+        notes.push('Always inspect visual details (hands, text, reflections, lip sync) and verify sources before trusting claims.');
+        findingsEl.innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+      };
+
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = blobUrl;
+        img.alt = file.name;
+        img.className = 'max-h-52 rounded-lg object-contain';
+        img.onload = () => {
+          specsEl.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+          const aiPresets = ['512x512', '768x768', '1024x1024', '1024x1792', '1792x1024'];
+          if (aiPresets.includes(`${img.naturalWidth}x${img.naturalHeight}`)) {
+            notes.push(`Resolution (${img.naturalWidth}×${img.naturalHeight}) matches a common AI image preset.`);
+          }
+          finishRender();
+        };
+        img.onerror = () => {
+          specsEl.textContent = 'Image';
+          finishRender();
+        };
+        previewBox.appendChild(img);
+      } else if (file.type.startsWith('video/')) {
+        const vid = document.createElement('video');
+        vid.src = blobUrl;
+        vid.controls = true;
+        vid.className = 'max-h-52 w-full rounded-lg';
+        vid.onloadedmetadata = () => {
+          const dur = isFinite(vid.duration) ? `${vid.duration.toFixed(1)}s` : 'Video';
+          specsEl.textContent = `${vid.videoWidth} × ${vid.videoHeight} • ${dur}`;
+          if (isFinite(vid.duration) && vid.duration <= 10) {
+            notes.push(`Short duration (${vid.duration.toFixed(1)}s) is common in short AI video clips.`);
+          }
+          finishRender();
+        };
+        vid.onerror = () => {
+          specsEl.textContent = 'Video';
+          finishRender();
+        };
+        previewBox.appendChild(vid);
+      } else if (file.type.startsWith('audio/')) {
+        const aud = document.createElement('audio');
+        aud.src = blobUrl;
+        aud.controls = true;
+        aud.className = 'w-full';
+        aud.onloadedmetadata = () => {
+          const dur = isFinite(aud.duration) ? `${aud.duration.toFixed(1)}s` : 'Audio';
+          specsEl.textContent = `Audio • ${dur}`;
+          finishRender();
+        };
+        aud.onerror = () => {
+          specsEl.textContent = 'Audio';
+          finishRender();
+        };
+        previewBox.appendChild(aud);
+      } else {
+        specsEl.textContent = 'File';
+        finishRender();
+      }
+    }
+
+    function updateWordCount() {
+      const val = document.getElementById('aiTextInput').value.trim();
+      const count = val ? val.split(/\s+/).length : 0;
+      document.getElementById('wordCounter').textContent = `${count} word${count === 1 ? '' : 's'}`;
+    }
+
+    function fillSampleText() {
+      const el = document.getElementById('aiTextInput');
+      el.value = "In today's fast-paced digital landscape, protecting your accounts is more crucial than ever. Furthermore, using strong passphrases and two-step login creates a seamless and robust layer of protection. By delving into everyday safety habits, anyone can foster safer online routines.";
+      updateWordCount();
+    }
+
+    function resetTextChecker() {
+      document.getElementById('aiTextInput').value = '';
+      updateWordCount();
+      document.getElementById('textOutput').classList.add('hidden');
+    }
+
+    function runTextCheck() {
+      const raw = document.getElementById('aiTextInput').value.trim();
+      const words = raw ? raw.split(/\s+/) : [];
+
+      if (words.length < 20) {
+        alert('Please enter at least 20 words to check writing patterns.');
+        return;
+      }
+
+      const sentences = raw.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const lengths = sentences.map(s => s.split(/\s+/).length);
+      const mean = lengths.reduce((a, b) => a + b, 0) / Math.max(1, lengths.length);
+      const variance = lengths.reduce((sum, n) => sum + Math.pow(n - mean, 2), 0) / Math.max(1, lengths.length);
+      const spread = Math.sqrt(variance);
+
+      const cleaned = words.map(w => w.toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean);
+      const uniqueRatio = new Set(cleaned).size / Math.max(1, cleaned.length);
+
+      const commonAiWords = [
+        'delve', 'delving', 'crucial', 'landscape', 'furthermore', 'moreover',
+        'comprehensive', 'seamless', 'robust', 'foster', 'tapestry', 'pivotal',
+        'testament', 'evolving', 'navigate'
+      ];
+      const matched = commonAiWords.filter(w => cleaned.includes(w));
+
+      let score = 18;
+      const notes = [];
+
+      if (spread < 4.2 && sentences.length >= 3) {
+        score += 28;
+        document.getElementById('metricSpread').textContent = 'Low (Very Even)';
+        notes.push('Sentences have a fairly even length pattern rather than mixing short and long lines.');
+      } else {
+        document.getElementById('metricSpread').textContent = 'Varied';
+        notes.push('Sentence lengths show natural variation.');
+      }
+
+      const pctUnique = Math.round(uniqueRatio * 100);
+      document.getElementById('metricUnique').textContent = `${pctUnique}%`;
+      if (pctUnique > 72 && words.length > 50) {
+        score += 10;
+      }
+
+      if (matched.length >= 2) {
+        score += Math.min(34, matched.length * 10);
+        document.getElementById('metricTerms').textContent = `${matched.length} (${matched.join(', ')})`;
+        notes.push(`Found recurring AI-associated terms: ${matched.join(', ')}.`);
+      } else {
+        document.getElementById('metricTerms').textContent = matched.length === 1 ? matched[0] : '0';
+        notes.push('Few or no common AI transition buzzwords detected.');
+      }
+
+      score = Math.min(90, Math.max(10, score));
+      document.getElementById('textIndicator').textContent = `${score}%`;
+
+      const titleEl = document.getElementById('textSummaryTitle');
+      if (score >= 60) {
+        titleEl.textContent = 'High Synthetic Pattern Match';
+      } else if (score >= 38) {
+        titleEl.textContent = 'Moderate / Mixed Signals';
+      } else {
+        titleEl.textContent = 'Mostly Natural Writing Signals';
+      }
+
+      notes.push('Text pattern scores are helpful indicators, not proof—always verify facts and context.');
+      document.getElementById('textNotesList').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+      document.getElementById('textOutput').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
