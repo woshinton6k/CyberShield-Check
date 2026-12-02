@@ -738,7 +738,19 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // 2. Multi-Frame Video Inspector
+    function measureFrameDifference(imgA, imgB) {
+      let diffSum = 0;
+      const len = Math.min(imgA.length, imgB.length);
+      let count = 0;
+      for (let i = 0; i < len; i += 16) {
+        const lumA = 0.299 * imgA[i] + 0.587 * imgA[i + 1] + 0.114 * imgA[i + 2];
+        const lumB = 0.299 * imgB[i] + 0.587 * imgB[i + 1] + 0.114 * imgB[i + 2];
+        diffSum += Math.abs(lumA - lumB);
+        count++;
+      }
+      return count > 0 ? diffSum / count : 0;
+    }
+
     function runDeepVideoScan(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -751,19 +763,23 @@
       const url = URL.createObjectURL(file);
       videoEl.src = url;
       previewWrap.classList.remove('hidden');
-      reportBox.innerHTML = '<div class="font-mono text-cyan-300">Sampling video frames across timeline...</div>';
+      reportBox.innerHTML = '<div class="font-mono text-cyan-300">Scanning multiple frames, motion jumps, and file markers...</div>';
 
       const reader = new FileReader();
       reader.onload = function(e) {
         const buffer = new Uint8Array(e.target.result);
-        const sliceLen = Math.min(buffer.length, 131072);
+        const sliceLen = Math.min(buffer.length, 262144);
         let ascii = '';
         for (let i = 0; i < sliceLen; i++) {
           const c = buffer[i];
           ascii += (c >= 32 && c <= 126) ? String.fromCharCode(c) : ' ';
         }
-        const lowerAscii = ascii.toLowerCase();
-        const foundAiTags = ['sora', 'runway', 'pika', 'kling', 'luma', 'heygen', 'synthesia', 'c2pa', 'ai generated'].filter(t => lowerAscii.includes(t));
+        const combinedMeta = `${ascii} ${file.name}`.toLowerCase();
+
+        const aiVideoTags = [
+          'sora', 'runway', 'pika', 'kling', 'luma', 'heygen', 'synthesia',
+          'veo', 'minimax', 'hailuo', 'wan', 'cogvideo', 'c2pa', 'synthid', 'ai-generated', 'ai_generated'
+        ].filter(t => combinedMeta.includes(t));
 
         videoEl.onloadedmetadata = async function() {
           const w = videoEl.videoWidth || 640;
@@ -771,75 +787,128 @@
           const dur = videoEl.duration || 0;
 
           const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 320 / Math.max(w, h));
+          const scale = Math.min(1, 240 / Math.max(w, h));
           canvas.width = Math.max(32, Math.round(w * scale));
           canvas.height = Math.max(32, Math.round(h * scale));
           const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-          const sampleTimes = dur > 0.5 ? [dur * 0.2, dur * 0.5, dur * 0.8] : [0];
+          const fractions = [0.15, 0.35, 0.5, 0.7, 0.85];
+          const sampleTimes = dur > 0.4
+            ? fractions.map(f => Math.min(Math.max(0.05, dur * f), Math.max(0.05, dur - 0.1)))
+            : [0];
+
           const frameStats = [];
+          const frameBuffers = [];
 
           for (const t of sampleTimes) {
             await new Promise(resolve => {
-              const onSeek = () => {
+              let done = false;
+              const finish = () => {
+                if (done) return;
+                done = true;
                 videoEl.removeEventListener('seeked', onSeek);
-                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-                frameStats.push(analyzeCanvasPixels(ctx, canvas.width, canvas.height));
+                try {
+                  ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                  frameStats.push(analyzeCanvasPixels(ctx, canvas.width, canvas.height));
+                  frameBuffers.push(ctx.getImageData(0, 0, canvas.width, canvas.height).data);
+                } catch (err) {}
                 resolve();
               };
+              const onSeek = () => setTimeout(finish, 60);
               videoEl.addEventListener('seeked', onSeek);
+              setTimeout(finish, 450);
               try {
-                videoEl.currentTime = Math.min(Math.max(0, t), Math.max(0, dur - 0.05));
+                videoEl.currentTime = t;
               } catch (err) {
-                resolve();
+                finish();
               }
             });
           }
 
-          const avgNoise = frameStats.reduce((s, f) => s + f.avgMicroNoise, 0) / (frameStats.length || 1);
-          const avgSmooth = frameStats.reduce((s, f) => s + f.smoothRatio, 0) / (frameStats.length || 1);
-          const noiseDrift = frameStats.length > 1
-            ? Math.abs(frameStats[0].avgMicroNoise - frameStats[frameStats.length - 1].avgMicroNoise)
+          const avgNoise = frameStats.length
+            ? frameStats.reduce((s, f) => s + f.avgMicroNoise, 0) / frameStats.length
+            : 0;
+          const avgSmooth = frameStats.length
+            ? frameStats.reduce((s, f) => s + f.smoothRatio, 0) / frameStats.length
             : 0;
 
-          let aiVideoScore = 30;
-          if (foundAiTags.length > 0) aiVideoScore = 92;
-          if (avgNoise < 1.6) aiVideoScore += 22;
-          if (avgSmooth > 0.55) aiVideoScore += 18;
-          if (noiseDrift > 1.4) aiVideoScore += 14;
-          if (avgNoise >= 3.0 && avgSmooth < 0.32) aiVideoScore -= 18;
-          aiVideoScore = Math.max(8, Math.min(96, Math.round(aiVideoScore)));
+          let motionDeltas = [];
+          for (let i = 1; i < frameBuffers.length; i++) {
+            motionDeltas.push(measureFrameDifference(frameBuffers[i - 1], frameBuffers[i]));
+          }
+          const avgMotionDelta = motionDeltas.length
+            ? motionDeltas.reduce((a, b) => a + b, 0) / motionDeltas.length
+            : 0;
 
-          const likelyFake = aiVideoScore >= 60;
-          playScanComplete(likelyFake);
+          let deltaJitter = 0;
+          if (motionDeltas.length > 1) {
+            const meanD = avgMotionDelta;
+            deltaJitter = Math.sqrt(
+              motionDeltas.reduce((acc, d) => acc + Math.pow(d - meanD, 2), 0) / motionDeltas.length
+            );
+          }
+
+          // Start from an even 50% baseline instead of assuming real camera footage
+          let aiVideoScore = 50;
+
+          if (aiVideoTags.length > 0) aiVideoScore += 32;
+          if (avgSmooth > 0.52) aiVideoScore += 16;
+          if (avgMotionDelta > 24 || deltaJitter > 10) aiVideoScore += 14;
+          if (avgNoise < 1.8) aiVideoScore += 10;
+
+          // Only slightly lower score if smooth patches are low and motion is steady
+          if (avgSmooth < 0.25 && deltaJitter < 4 && aiVideoTags.length === 0) {
+            aiVideoScore -= 14;
+          }
+
+          aiVideoScore = Math.max(10, Math.min(96, Math.round(aiVideoScore)));
+
+          const isLikelyAi = aiVideoScore >= 58;
+          const isBorderline = aiVideoScore >= 42 && aiVideoScore < 58;
+          playScanComplete(isLikelyAi);
+
+          let verdictHeadline = 'Consistent With Real Camera Footage';
+          let verdictColor = 'text-emerald-400';
+          let badgeText = `${100 - aiVideoScore}% Real Signal`;
+          let badgeClasses = 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300';
+
+          if (isLikelyAi) {
+            verdictHeadline = 'Likely AI-Generated Video';
+            verdictColor = 'text-rose-400';
+            badgeText = `${aiVideoScore}% AI Signal`;
+            badgeClasses = 'border-rose-500/40 bg-rose-500/20 text-rose-300';
+          } else if (isBorderline) {
+            verdictHeadline = 'Unclear / Possible AI or Heavy Compression';
+            verdictColor = 'text-amber-300';
+            badgeText = `${aiVideoScore}% AI Signal`;
+            badgeClasses = 'border-amber-500/40 bg-amber-500/20 text-amber-200';
+          }
 
           reportBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
               <div>
                 <div class="font-mono text-[11px] text-slate-400">Multi-Frame Video Verdict</div>
-                <div class="font-mono text-base font-extrabold ${likelyFake ? 'text-rose-400' : (aiVideoScore <= 38 ? 'text-emerald-400' : 'text-amber-300')}">
-                  ${likelyFake ? 'Elevated AI / Face-Swap Signal' : (aiVideoScore <= 38 ? 'Consistent With Real Camera Video' : 'Compressed / Edited Video — Verify Visual Cues')}
-                </div>
+                <div class="font-mono text-base font-extrabold ${verdictColor}">${verdictHeadline}</div>
               </div>
-              <span class="rounded-lg border ${likelyFake ? 'border-rose-500/40 bg-rose-500/20 text-rose-300' : 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300'} px-3 py-1 font-mono text-xs font-bold">
-                ${likelyFake ? `${aiVideoScore}% AI Signal` : `${100 - aiVideoScore}% Real Signal`}
+              <span class="rounded-lg border ${badgeClasses} px-3 py-1 font-mono text-xs font-bold">
+                ${badgeText}
               </span>
             </div>
             <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <div><span class="text-slate-400">Resolution:</span> <span class="text-white">${w} × ${h}</span></div>
-              <div><span class="text-slate-400">Duration:</span> <span class="text-white">${dur.toFixed(1)} sec (${frameStats.length} frames sampled)</span></div>
-              <div><span class="text-slate-400">Frame Grain:</span> <span class="text-white">${avgNoise.toFixed(2)}</span></div>
-              <div><span class="text-slate-400">Timeline Drift:</span> <span class="text-white">${noiseDrift.toFixed(2)}</span></div>
+              <div><span class="text-slate-400">Frames Sampled:</span> <span class="text-white">${frameStats.length} (${dur.toFixed(1)}s)</span></div>
+              <div><span class="text-slate-400">Motion Delta:</span> <span class="text-white">${avgMotionDelta.toFixed(1)} (jitter ${deltaJitter.toFixed(1)})</span></div>
+              <div><span class="text-slate-400">Flat Smoothness:</span> <span class="text-white">${Math.round(avgSmooth * 100)}%</span></div>
             </div>
             <div class="text-xs text-slate-300">
-              <strong>Header Tags:</strong> ${foundAiTags.length ? `<span class="text-rose-400">${foundAiTags.join(', ')}</span>` : 'No direct AI software tag in file header.'}
+              <strong>Generator / File Clues:</strong> ${aiVideoTags.length ? `<span class="text-rose-400">${aiVideoTags.join(', ')}</span>` : 'No AI tag in filename or header (browsers cannot read deep AI watermarks inside MP4 streams alone, so always check hands, faces, and physics).'}
             </div>
           `;
         };
       };
-      reader.readAsArrayBuffer(file.slice(0, 131072));
+      reader.readAsArrayBuffer(file.slice(0, 262144));
     }
-
+   
     // 3. 5-Instrument AI Text Analyzer
     function analyzeTextPatterns() {
       const text = document.getElementById('aiTextInput').value.trim();
