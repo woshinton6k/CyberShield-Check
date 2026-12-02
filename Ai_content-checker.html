@@ -272,7 +272,7 @@
           </div>
           <h2 class="text-2xl font-bold text-white">Scan a Video Clip Across Multiple Frames</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Deepfake face-swaps and AI videos often show subtle frame-to-frame texture flicker, overly smooth skin patches, or synthetic dimensions. Select a video clip to sample frames at 20%, 50%, and 80% of the timeline locally.
+            Deepfake face-swaps and AI videos often show subtle frame-to-frame texture flicker, overly smooth skin patches, or synthetic dimensions. Select a video clip to sample frames across the timeline locally.
           </p>
 
           <label class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/45 bg-slate-950/85 p-6 text-center hover:border-cyan-400 hover:bg-slate-950 transition cursor-pointer">
@@ -738,6 +738,7 @@
       reader.readAsArrayBuffer(file);
     }
 
+    // 2. Multi-Frame Video Inspector
     function measureFrameDifference(imgA, imgB) {
       let diffSum = 0;
       const len = Math.min(imgA.length, imgB.length);
@@ -848,26 +849,27 @@
             );
           }
 
-          // Start from an even 50% baseline instead of assuming real camera footage
-          let aiVideoScore = 50;
+          // Calibrated scoring for real WhatsApp phone videos vs AI-generated clips
+          let aiVideoScore = 42;
 
-          if (aiVideoTags.length > 0) aiVideoScore += 32;
-          if (avgSmooth > 0.52) aiVideoScore += 16;
-          if (avgMotionDelta > 24 || deltaJitter > 10) aiVideoScore += 14;
-          if (avgNoise < 1.8) aiVideoScore += 10;
+          if (aiVideoTags.length > 0) aiVideoScore += 40;
+          if (avgSmooth > 0.56) aiVideoScore += 18;
+          if (deltaJitter > 11) aiVideoScore += 14;
+          if (avgNoise < 1.35 && avgSmooth > 0.48) aiVideoScore += 12;
 
-          // Only slightly lower score if smooth patches are low and motion is steady
-          if (avgSmooth < 0.25 && deltaJitter < 4 && aiVideoTags.length === 0) {
-            aiVideoScore -= 14;
+          // Reward real camera stability: steady motion jitter + non-waxy smoothness + no AI tags
+          if (aiVideoTags.length === 0) {
+            if (avgSmooth < 0.46 && deltaJitter < 6) aiVideoScore -= 22;
+            if (dur >= 12 && deltaJitter < 7) aiVideoScore -= 8;
           }
 
-          aiVideoScore = Math.max(10, Math.min(96, Math.round(aiVideoScore)));
+          aiVideoScore = Math.max(12, Math.min(96, Math.round(aiVideoScore)));
 
-          const isLikelyAi = aiVideoScore >= 58;
-          const isBorderline = aiVideoScore >= 42 && aiVideoScore < 58;
+          const isLikelyAi = aiVideoScore >= 60;
+          const isBorderline = aiVideoScore >= 45 && aiVideoScore < 60;
           playScanComplete(isLikelyAi);
 
-          let verdictHeadline = 'Consistent With Real Camera Footage';
+          let verdictHeadline = 'Consistent With Real Camera Video';
           let verdictColor = 'text-emerald-400';
           let badgeText = `${100 - aiVideoScore}% Real Signal`;
           let badgeClasses = 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300';
@@ -878,9 +880,9 @@
             badgeText = `${aiVideoScore}% AI Signal`;
             badgeClasses = 'border-rose-500/40 bg-rose-500/20 text-rose-300';
           } else if (isBorderline) {
-            verdictHeadline = 'Unclear / Possible AI or Heavy Compression';
+            verdictHeadline = 'Likely Real / Compressed Video — Check Visuals';
             verdictColor = 'text-amber-300';
-            badgeText = `${aiVideoScore}% AI Signal`;
+            badgeText = `${100 - aiVideoScore}% Real Signal`;
             badgeClasses = 'border-amber-500/40 bg-amber-500/20 text-amber-200';
           }
 
@@ -901,14 +903,14 @@
               <div><span class="text-slate-400">Flat Smoothness:</span> <span class="text-white">${Math.round(avgSmooth * 100)}%</span></div>
             </div>
             <div class="text-xs text-slate-300">
-              <strong>Generator / File Clues:</strong> ${aiVideoTags.length ? `<span class="text-rose-400">${aiVideoTags.join(', ')}</span>` : 'No AI tag in filename or header (browsers cannot read deep AI watermarks inside MP4 streams alone, so always check hands, faces, and physics).'}
+              <strong>Generator / File Clues:</strong> ${aiVideoTags.length ? `<span class="text-rose-400">${aiVideoTags.join(', ')}</span>` : 'No AI tag in filename or header. Because browsers cannot read deep AI watermarks inside MP4 streams alone, always verify hands, faces, lip-sync, and context.'}
             </div>
           `;
         };
       };
       reader.readAsArrayBuffer(file.slice(0, 262144));
     }
-   
+
     // 3. 5-Instrument AI Text Analyzer
     function analyzeTextPatterns() {
       const text = document.getElementById('aiTextInput').value.trim();
