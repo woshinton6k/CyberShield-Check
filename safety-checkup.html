@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5540405724745707"
+     crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YW01VN0L2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6YW01VN0L2');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Cyber Safety Checkup — CyberShield Check</title>
+  <meta name="description" content="Take a 5-step interactive safety checkup to spot weak spots in your email, phone line, passwords, and file backups." />
+  <link rel="canonical" href="https://cybershieldcheck.com/safety-checkup" />
+  <link rel="icon" type="image/gif" href="/favicon.gif" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
+            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 50%);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-badge {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    button:active, a:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </span>
+        <span>CyberShield <span class="text-emerald-400">Check</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
+        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        Tool 02 • 5-Step Account Checkup
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Personal Cyber <span class="text-cyan-400">Safety Checkup</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Just like checking that your front door, back gate, and windows are latched before going to sleep, answer 5 quick everyday questions to spot any weak points in your online accounts or phone line.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Tool Workspace -->
+  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+    <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Interactive Account Audit</span>
+        <span id="quizProgressBadge" class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-300">
+          Question 1 of 5
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+        <div id="quizProgressBar" class="h-full w-1/5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"></div>
+      </div>
+
+      <div id="quizContainer" class="mt-6">
+        <h2 id="quizQuestion" class="text-lg sm:text-xl font-bold text-white leading-snug"></h2>
+        <div id="quizOptions" class="mt-5 space-y-3"></div>
+      </div>
+
+      <div id="quizResult" class="hidden mt-6 rounded-2xl border border-cyan-500/35 bg-slate-950/90 p-6 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Your Personal Safety Score</span>
+          <span id="quizScoreBadge" class="font-mono text-2xl font-extrabold text-cyan-400">0 / 100</span>
+        </div>
+        <p id="quizSummary" class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+        <div class="mt-4">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Recommended Next Steps:</div>
+          <ul id="quizActionList" class="mt-2 space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+        <button type="button" onclick="resetQuiz()" class="mt-6 rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-cyan-500 transition">
+          Retake Checkup
+        </button>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs text-slate-400">
+        <span>Your answers stay 100% private in your browser</span>
+        <button type="button" onclick="resetQuiz()" class="font-mono text-cyan-400 hover:underline">Reset Quiz</button>
+      </div>
+    </article>
+
+    <!-- Bottom Navigation Card -->
+    <section class="reveal glass-card rounded-2xl p-6 border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <a href="/password-checker" class="text-emerald-400 hover:underline">← Previous: Password Strength Checker</a>
+      <a href="/sender-check" class="text-amber-400 hover:underline">Next Tool: Fake Email Sender &amp; Call Guard →</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
+        <a href="/safety-checkup" class="text-cyan-400 font-semibold transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+
+    const quizData = [
+      {
+        q: '1. How do you manage passwords across your email, bank, and social accounts?',
+        options: [
+          { text: 'I reuse the same 1 or 2 passwords across most sites', score: 0, tip: 'Give your email and bank unique passwords so one leak never compromises everything.' },
+          { text: 'I save different passwords in my browser or a notebook', score: 10, tip: 'Using unique passwords is a strong start—keep your vault or notebook well protected.' },
+          { text: 'Every important account has its own unique, strong password', score: 20, tip: '' }
+        ]
+      },
+      {
+        q: '2. What protects your main email account besides your password?',
+        options: [
+          { text: 'Nothing—only my password', score: 0, tip: 'Enable two-step login on your primary email—it acts as the master key to all your other accounts.' },
+          { text: 'SMS text codes sent to my phone number', score: 10, tip: 'SMS codes help, and an authenticator app or passkey offers even stronger protection.' },
+          { text: 'An authenticator app, passkey, or physical security key', score: 20, tip: '' }
+        ]
+      },
+      {
+        q: '3. Have you added a Number Transfer / Port-Out PIN with your mobile carrier?',
+        options: [
+          { text: 'No, or I have not checked with my mobile provider yet', score: 0, tip: 'Ask your mobile carrier to set a Port-Out PIN so nobody can transfer your number without permission.' },
+          { text: 'Yes, my mobile line is locked with a carrier PIN', score: 20, tip: '' }
+        ]
+      },
+      {
+        q: '4. How do you react to urgent login links sent via SMS, WhatsApp, or email?',
+        options: [
+          { text: 'I click the link right away to check what happened', score: 0, tip: 'Pause before tapping unexpected links—open the official app or website directly yourself.' },
+          { text: 'I ignore the link and open the official app or site myself', score: 20, tip: '' }
+        ]
+      },
+      {
+        q: '5. How are your important photos and documents backed up?',
+        options: [
+          { text: 'They exist only on my main phone or laptop', score: 0, tip: 'Keep an extra backup copy on cloud storage or an offline drive so device loss never wipes your files.' },
+          { text: 'Backed up to cloud storage or an offline drive as well', score: 20, tip: '' }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let totalScore = 0;
+    let collectedTips = [];
+
+    function renderQuiz() {
+      const qObj = quizData[currentStep];
+      document.getElementById('quizProgressBadge').textContent = `Question ${currentStep + 1} of ${quizData.length}`;
+      document.getElementById('quizProgressBar').style.width = `${((currentStep + 1) / quizData.length) * 100}%`;
+      document.getElementById('quizQuestion').textContent = qObj.q;
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = '';
+
+      qObj.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full rounded-xl border border-slate-700/90 bg-slate-950/90 px-4 py-3.5 text-left text-sm text-slate-200 hover:border-cyan-400 hover:bg-slate-900 hover:translate-x-1 transition-all';
+        btn.textContent = opt.text;
+        btn.onclick = () => selectQuizOption(opt.score, opt.tip);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(score, tip) {
+      totalScore += score;
+      if (tip) collectedTips.push(tip);
+      currentStep++;
+      if (currentStep < quizData.length) {
+        renderQuiz();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizContainer').classList.add('hidden');
+      const resBox = document.getElementById('quizResult');
+      resBox.classList.remove('hidden');
+      document.getElementById('quizProgressBadge').textContent = 'Checkup Complete';
+      document.getElementById('quizProgressBar').style.width = '100%';
+      document.getElementById('quizScoreBadge').textContent = `${totalScore} / 100`;
+
+      const summary = document.getElementById('quizSummary');
+      if (totalScore >= 80) {
+        summary.textContent = 'Strong Defense: Your accounts and phone line are well protected against everyday scams and takeovers.';
+      } else if (totalScore >= 50) {
+        summary.textContent = 'Solid Foundation: You have good habits in place, and tightening one or two areas below will lock things down.';
+      } else {
+        summary.textContent = 'Open Exposure: Scammers look for unlocked doors—completing the quick steps below will dramatically boost your safety.';
+      }
+
+      const list = document.getElementById('quizActionList');
+      list.innerHTML = collectedTips.length
+        ? collectedTips.map(t => `<li>${t}</li>`).join('')
+        : '<li>Keep your device updates turned on and stay alert to unexpected messages.</li>';
+    }
+
+    function resetQuiz() {
+      currentStep = 0;
+      totalScore = 0;
+      collectedTips = [];
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      renderQuiz();
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
