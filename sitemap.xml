@@ -1,107 +1,117 @@
-<!-- Everyday Online Safety Guides Preview -->
-  <section id="guides" class="border-t border-slate-800/80 bg-slate-900/35 py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
-        <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Free Plain-English Learning</span>
-          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">8-Topic Everyday Safety Library</h2>
-          <p class="mt-2 max-w-2xl text-sm text-slate-300">
-            Jump straight into any dedicated masterclass guide below—written in clear everyday language with real-life examples, comparison tables, and practical checklists.
-          </p>
-        </div>
-        <a href="/guides" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500 transition shrink-0">
-          Open Full Guides Library →
-        </a>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <a href="/guide-passwords" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-emerald-500/25 hover:border-emerald-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-emerald-400">GUIDE 01 • PASSWORDS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-300 transition">Estate Gates vs. Tiny Latches</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Why 4-word passphrases defeat guessing software and how to manage 50+ accounts safely.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 01 →</span>
-        </a>
-
-        <a href="/guide-2fa" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-cyan-500/25 hover:border-cyan-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-cyan-400">GUIDE 02 • 2FA &amp; PASSKEYS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-300 transition">Key + Security Badge Logins</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Compare SMS codes, authenticator apps, and passkeys—and store recovery codes safely.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-cyan-400 group-hover:translate-x-1 transition-transform">Read Guide 02 →</span>
-        </a>
-
-        <a href="/guide-firewall" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-sky-500/25 hover:border-sky-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-sky-400">GUIDE 03 • FIREWALLS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-sky-300 transition">Your Estate Security Gate</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              How router, device, and web firewalls filter traffic—and what a firewall cannot stop alone.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-sky-400 group-hover:translate-x-1 transition-transform">Read Guide 03 →</span>
-        </a>
-
-        <a href="/guide-phishing" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-amber-500/25 hover:border-amber-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-amber-400">GUIDE 04 • FAKE LINKS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-amber-300 transition">Cardboard Bank Branches</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Read real web domains before the first slash and spot urgent bank or WhatsApp traps.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-amber-400 group-hover:translate-x-1 transition-transform">Read Guide 04 →</span>
-        </a>
-
-        <a href="/guide-sim" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-emerald-500/25 hover:border-emerald-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-emerald-400">GUIDE 05 • PHONE &amp; SIM</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-300 transition">SIM-Swap &amp; Call Defense</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Audit call forwarding with <code class="text-emerald-300">*#21#</code> and lock down carrier number transfers.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 05 →</span>
-        </a>
-
-        <a href="/guide-wifi" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-cyan-500/25 hover:border-cyan-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-cyan-400">GUIDE 06 • WI-FI SAFETY</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-cyan-300 transition">Home &amp; Public Hotspots</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Harden your home router, set up a Guest Wi-Fi network, and avoid fake public hotspots.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-cyan-400 group-hover:translate-x-1 transition-transform">Read Guide 06 →</span>
-        </a>
-
-        <a href="/guide-deepfakes" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-violet-500/25 hover:border-violet-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-violet-400">GUIDE 07 • AI &amp; VOICE</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-violet-300 transition">Deepfakes &amp; Voice Clones</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Spot synthetic photos and videos and use a family safe word against cloned-voice calls.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-violet-400 group-hover:translate-x-1 transition-transform">Read Guide 07 →</span>
-        </a>
-
-        <a href="/guide-money" class="reveal group glass-card rounded-2xl p-5 flex flex-col justify-between border-rose-500/25 hover:border-rose-400">
-          <div>
-            <span class="font-mono text-xs font-bold text-rose-400">GUIDE 08 • MONEY &amp; BACKUPS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-rose-300 transition">Banking &amp; 3-2-1 Backups</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Separate spending wallets from savings and back up irreplaceable files with the 3-2-1 rule.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-rose-400 group-hover:translate-x-1 transition-transform">Read Guide 08 →</span>
-        </a>
-      </div>
-    </div>
-  </section>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://cybershieldcheck.com/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/password-checker</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/safety-checkup</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/sender-check</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/link-checker</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/cipher-lab</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/ai_content-checker</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/sci-fi-lab</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guides</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-passwords</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-2fa</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-firewall</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-phishing</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-sim</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-wifi</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-deepfakes</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/guide-money</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/about</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cybershieldcheck.com/privacy</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
