@@ -132,8 +132,8 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
-        <a href="#guides" class="hover:text-emerald-400 transition">Security Guides</a>
-        <a href="#about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Security Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
       </nav>
@@ -150,8 +150,8 @@
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
         <a href="#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Safety Tools</a>
-        <a href="#guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
-        <a href="#about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
@@ -175,7 +175,7 @@
         <a href="#tools" class="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500 hover:-translate-y-0.5 transition-all">
           Launch 4 Free Safety Tools
         </a>
-        <a href="#guides" class="rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-white hover:-translate-y-0.5 transition-all">
+        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-white hover:-translate-y-0.5 transition-all">
           Explore Security Guides
         </a>
       </div>
@@ -398,15 +398,20 @@
     </div>
   </main>
 
-  <!-- Cybersecurity Guides -->
+  <!-- Cybersecurity Guides Preview -->
   <section id="guides" class="border-t border-slate-800/80 bg-slate-900/35 py-16">
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <div class="reveal mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Practical Security Guides</span>
-        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">How Online Security Works in Everyday Life</h2>
-        <p class="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-          Real-world guides covering passwords, firewalls, home Wi-Fi, mobile numbers, and safe online habits for individuals, families, and small businesses.
-        </p>
+      <div class="reveal mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Practical Security Guides</span>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">How Online Security Works in Everyday Life</h2>
+          <p class="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
+            Real-world guides covering passwords, two-step login, firewalls, scam links, phone lines, home Wi-Fi, AI media, and online money. Read the full articles in our <a href="/guides" class="text-emerald-400 underline hover:text-emerald-300">Security Guides Library</a>.
+          </p>
+        </div>
+        <a href="/guides" class="shrink-0 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+          Open Full Guides Library &rarr;
+        </a>
       </div>
 
       <div class="space-y-6">
@@ -433,9 +438,14 @@
               Never reuse the same password across multiple accounts—just as you would never use the same key for your house, your car, and every shop in town.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-1', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-1', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-passwords" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 2 -->
@@ -457,46 +467,49 @@
               Turn on two-step login on your main email first. Your email acts like the master key ring for all your other accounts—anyone who controls your email can trigger password resets across your bank, shopping, and social apps.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-2', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-2', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-2fa" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 3 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 03 • MOBILE &amp; SIM PROTECTION</span>
+            <span>GUIDE 03 • FIREWALLS &amp; NETWORK PROTECTION</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Protecting Your Phone Number From SIM-Swap &amp; Call-Forwarding Hijacks</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">How a Firewall Works Like an Estate Security Gate</h3>
           <div id="guide-3" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Your mobile number receives verification codes for banks and apps. In a SIM-swap attack, criminals trick a mobile carrier into transferring your phone number onto a SIM card in their own phone—much like a fraudster walking into a post office and redirecting all of your mail to their house.
+              A <strong>firewall</strong> works just like a guarded security gate at the entrance of a residential estate. Instead of letting strangers wander straight up to every house, the gate inspects traffic coming in and going out, blocking unauthorized visitors before they reach your devices.
             </p>
             <p>
-              Attackers can also dial hidden call-forwarding codes if they briefly get hold of an unlocked phone, silently routing incoming bank calls to another line.
-            </p>
-            <h4 class="text-base font-bold text-white">Lock Down Your Line</h4>
-            <p>
-              Ask your mobile network to place a dedicated Number Transfer / Port-Out PIN on your account, dial <code class="text-emerald-300">*#21#</code> to check call forwarding, and dial <code class="text-emerald-300">##002#</code> to wipe any unauthorized forwarding rules.
+              When your computer firewall and router firewall are active, invited replies from websites you visit come through while uninvited outside scans are turned away at the gate.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-3', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-3', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-firewall" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 4 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 04 • FIREWALLS &amp; SCAM MESSAGES</span>
+            <span>GUIDE 04 • SCAMS &amp; FAKE LINKS</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">How a Firewall Acts Like an Estate Gate—and How to Spot Phishing Traps</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Spotting Fake Bank Alerts, WhatsApp Traps, and Lookalike Links Before You Click</h3>
           <div id="guide-4" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-            <p>
-              A <strong>firewall</strong> works just like a guarded security gate at the entrance of a residential estate. Instead of letting strangers wander straight up to every house, the gate inspects traffic coming in and going out, blocking unauthorized visitors before they reach your devices.
-            </p>
             <p>
               Phishing scams try to bypass your guard by creating false urgency—sending fake messages claiming your bank account is locked or a package failed delivery so you rush and tap a trap link.
             </p>
@@ -504,89 +517,114 @@
               Whenever a message demands urgent action or asks for a PIN or password, ignore the link inside the message and open the official app or website directly yourself.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-4', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-4', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-phishing" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 5 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 05 • HOME WI-FI &amp; ROUTERS</span>
+            <span>GUIDE 05 • MOBILE &amp; SIM PROTECTION</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Securing Home Wi-Fi: Separating Work Devices From Smart Gadgets</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Protecting Your Phone Number From SIM-Swap &amp; Call-Forwarding Hijacks</h3>
           <div id="guide-5" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Your home Wi-Fi router is like the main hallway connecting every room in your house. If a budget smart TV or smart bulb has a security flaw, keeping it on the exact same network as your banking laptop gives intruders an easier path inside.
+              Your mobile number receives verification codes for banks and apps. In a SIM-swap attack, criminals trick a mobile carrier into transferring your phone number onto a SIM card in their own phone—much like a fraudster walking into a post office and redirecting all of your mail to their house.
             </p>
             <p>
-              Enable your router's <strong>Guest Wi-Fi</strong> network for smart-home gadgets and visitors while keeping your primary phones and laptops on your main password-protected network, and install router updates regularly to patch known holes.
+              Ask your mobile network to place a dedicated Number Transfer / Port-Out PIN on your account, dial <code class="text-emerald-300">*#21#</code> to check call forwarding, and dial <code class="text-emerald-300">##002#</code> to wipe any unauthorized forwarding rules.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-5', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-5', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-sim" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 6 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 06 • FILE &amp; PHOTO BACKUPS</span>
+            <span>GUIDE 06 • HOME WI-FI &amp; ROUTERS</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">The 3-2-1 Backup Rule: Keeping Spare Keys to Your Important Files</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Securing Home Wi-Fi &amp; Staying Safe on Public Airport or Cafe Networks</h3>
           <div id="guide-6" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Keeping your only copy of family photos, tax records, or business files on one phone or laptop is like having only one house key with no spare—one drop, theft, or ransomware attack can lock you out permanently.
+              Your home Wi-Fi router is like the main hallway connecting every room in your house. If a budget smart TV or smart bulb has a security flaw, keeping it on the exact same network as your banking laptop gives intruders an easier path inside.
             </p>
             <p>
-              Follow the <strong>3-2-1 rule</strong>: keep <strong>3</strong> copies of important data on <strong>2</strong> different types of storage (such as your laptop plus an external drive), with at least <strong>1</strong> copy stored offsite or offline so malware cannot touch it.
+              Enable your router's <strong>Guest Wi-Fi</strong> network for smart-home gadgets and visitors while keeping your primary phones and laptops on your main password-protected network, and install router updates regularly.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-6', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-6', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-wifi" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 7 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 07 • SAFE DOWNLOADS</span>
+            <span>GUIDE 07 • AI &amp; DEEPFAKE AWARENESS</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Avoiding Hidden Malware in Cracked Apps &amp; Fake Browser Updates</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">How to Spot AI-Generated Photos, Fake Videos, and Cloned Voice Scams</h3>
           <div id="guide-7" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
-              Information-stealing malware is frequently hidden inside pirated software, "free" cracked utilities, and fake pop-up browser update prompts. Once run, these programs quietly copy saved browser passwords and active login sessions.
+              Artificial intelligence tools can generate realistic profile photos, fake videos, and cloned voice clips that sound like a relative or coworker asking for urgent help or money.
             </p>
             <p>
-              Download apps exclusively from official app stores or verified vendor websites, close suspicious pop-up warnings rather than clicking inside them, and avoid storing sensitive banking passwords in browser autofill.
+              Always verify urgent money or favor requests by calling the person back on a number you already have saved rather than relying on a hurried call or message.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-7', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-7', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-deepfakes" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
         <!-- Guide 8 -->
         <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
-            <span>GUIDE 08 • FINANCIAL SAFETY</span>
+            <span>GUIDE 08 • BANKING &amp; BACKUPS</span>
             <span>UPDATED 2026</span>
           </div>
-          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Separating Your Banking Email &amp; Using Virtual Cards Online</h3>
+          <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">Protecting Your Money Online &amp; Backing Up Irreplaceable Files (The 3-2-1 Rule)</h3>
           <div id="guide-8" class="guide-collapsed mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
             <p>
               Using one email address for every online store, newsletter, and bank account is like carrying all your cash, ID cards, and house keys in a single unlocked bag. If one small shopping site gets breached, attackers immediately know where you bank.
             </p>
             <p>
-              Keep a dedicated email address strictly for banking and financial accounts, turn on instant transaction alerts, and use virtual cards with spending limits for everyday online purchases.
+              Keep a dedicated email address strictly for banking and financial accounts, turn on instant transaction alerts, and follow the 3-2-1 backup rule for important files.
             </p>
           </div>
-          <button type="button" onclick="toggleGuide('guide-8', this)" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
-            Read Full Guide ↓
-          </button>
+          <div class="mt-4 flex flex-wrap items-center gap-5">
+            <button type="button" onclick="toggleGuide('guide-8', this)" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition">
+              Read Preview ↓
+            </button>
+            <a href="/guides#guide-money" class="text-xs font-mono text-slate-300 underline hover:text-emerald-400 transition">
+              Read Full Article on /guides &rarr;
+            </a>
+          </div>
         </article>
 
       </div>
@@ -622,8 +660,8 @@
       </div>
       <div class="flex flex-wrap items-center gap-5">
         <a href="#tools" class="hover:text-emerald-400 transition">Safety Tools</a>
-        <a href="#guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="#about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy Policy</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Terms of Service</a>
         <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">official@cybershieldcheck.com</a>
@@ -650,7 +688,7 @@
     function toggleGuide(guideId, btn) {
       const box = document.getElementById(guideId);
       const collapsed = box.classList.toggle('guide-collapsed');
-      btn.textContent = collapsed ? 'Read Full Guide ↓' : 'Collapse Guide ↑';
+      btn.textContent = collapsed ? 'Read Preview ↓' : 'Collapse Preview ↑';
     }
 
     // TOOL 01: Password Strength & Copy Tool
