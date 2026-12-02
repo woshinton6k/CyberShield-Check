@@ -14,8 +14,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Content Checker — Verify Media &amp; Text | CyberShield Check</title>
-  <meta name="description" content="Check photos, videos, audio, or text locally in your browser for AI generation clues, metadata signatures, and writing patterns." />
+  <title>AI Content Checker — Photo, Audio, Video &amp; Text/PDF Inspector | CyberShield Check</title>
+  <meta name="description" content="Inspect photos, audio clips, videos, and text or PDF files locally in your browser for AI generation clues, metadata signatures, and authenticity indicators." />
   <link rel="canonical" href="https://cybershieldcheck.com/ai_content-checker" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
@@ -23,7 +23,11 @@
   <link rel="apple-touch-icon" href="/favicon.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
     tailwind.config = {
       theme: {
         extend: {
@@ -47,13 +51,13 @@
     }
     .hero-glow {
       background:
-        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
+        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.22) 0%, rgba(7, 11, 20, 0) 52%),
+        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.16) 0%, rgba(7, 11, 20, 0) 50%),
         radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
     }
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
     }
     button:active, a:active {
@@ -107,132 +111,310 @@
     </div>
   </header>
 
-  <!-- Header -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-14">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+  <!-- Hero -->
+  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
       <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-violet-300">
-        <span class="h-2 w-2 rounded-full bg-violet-400"></span>
-        Local Browser Inspection • Media &amp; Text Checker
+        <span class="h-2 w-2 rounded-full bg-violet-400 animate-pulse"></span>
+        4 Dedicated Inspectors • 100% Local Browser Processing
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        AI <span class="text-violet-400">Content</span> Checker
+        AI Content Checker: <span class="text-violet-400">Photo</span>, <span class="text-cyan-400">Audio</span>, <span class="text-fuchsia-400">Video</span> &amp; <span class="text-emerald-400">Text/PDF</span>
       </h1>
-      <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-        Check photos, videos, audio clips, or written text right inside your browser to spot AI metadata tags, C2PA credentials, device markers, and repetitive synthetic writing patterns.
+      <p class="mx-auto mt-4 max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Upload a photo, audio clip, video, or text/PDF right below. Each station inspects file headers, metadata tags, pixel/frame/audio patterns, or writing rhythm locally in your browser and highlights clues pointing toward <strong>AI-generated</strong> or <strong>original/camera-captured</strong> content.
       </p>
+
+      <!-- Quick Jump Bar to All 4 Stations -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono font-semibold">
+        <a href="#station-photo" class="rounded-xl border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-violet-300 hover:bg-violet-500/20 transition">1. Photo Checker</a>
+        <a href="#station-audio" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-cyan-300 hover:bg-cyan-500/20 transition">2. Audio Checker</a>
+        <a href="#station-video" class="rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/10 px-4 py-2 text-fuchsia-300 hover:bg-fuchsia-500/20 transition">3. Video Checker</a>
+        <a href="#station-text-pdf" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-emerald-300 hover:bg-emerald-500/20 transition">4. Text &amp; PDF Checker</a>
+        <a href="#guides-section" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-amber-300 hover:bg-amber-500/20 transition">Step-by-Step Guides ↓</a>
+      </div>
     </div>
   </section>
 
-  <!-- Main Workspace -->
-  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+  <!-- 4 DEDICATED CHECKER STATIONS -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
 
-    <!-- Mode Switcher -->
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button id="btnModeMedia" type="button" onclick="setMode('media')" class="rounded-xl bg-violet-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">
-        Media Checker (Photo / Video / Audio)
-      </button>
-      <button id="btnModeText" type="button" onclick="setMode('text')" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-cyan-400/50 transition">
-        Text Checker (Articles &amp; Write-Ups)
-      </button>
-    </div>
+    <!-- ==================== 1. PHOTO CHECKER ==================== -->
+    <section id="station-photo" class="glass-card rounded-2xl p-6 sm:p-8 border-violet-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Station 01 • Image Forensics</span>
+          <h2 class="mt-1 text-2xl font-bold text-white">Photo AI &amp; Originality Checker</h2>
+        </div>
+        <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
+          Metadata + Pixel &amp; Noise Scan
+        </span>
+      </div>
 
-    <!-- MEDIA CHECKER -->
-    <section id="sectionMedia" class="glass-card rounded-2xl p-6 sm:p-8">
-      <h2 class="text-xl font-bold text-white">Inspect Media File for AI &amp; Device Clues</h2>
-      <p class="mt-1 text-xs sm:text-sm text-slate-400">
-        Select or drop an image, video, or audio file. Processing happens locally in your browser.
-      </p>
-
-      <label for="fileInput" id="dropArea" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-8 text-center hover:border-violet-400 transition">
-        <span class="text-sm font-semibold text-white">Choose a file or drag and drop here</span>
-        <span class="mt-1 text-xs text-slate-400">JPG, PNG, WEBP, MP4, MOV, WEBM, MP3, WAV</span>
-        <input id="fileInput" type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="runMediaCheck(this.files[0])" />
+      <label for="photoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-7 text-center hover:border-violet-400 transition">
+        <span class="text-sm font-bold text-white">Upload or Drop a Photo Here</span>
+        <span class="mt-1 text-xs text-slate-400">JPG, JPEG, PNG, WEBP, GIF • Analyzed locally in your browser</span>
+        <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="analyzePhoto(this.files[0])" />
       </label>
 
-      <div id="mediaOutput" class="hidden mt-6 space-y-5">
+      <div id="photoResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
           <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">File</div>
-            <div id="outFileName" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white break-all">-</div>
-            <div id="outFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+            <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
+            <div id="photoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-violet-300">-</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">Dimensions / Length</div>
-            <div id="outFileSpecs" class="mt-1 font-mono text-xs sm:text-sm font-bold text-cyan-300">-</div>
+            <div class="font-mono text-[11px] uppercase text-slate-400">Image Dimensions</div>
+            <div id="photoDims" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
+            <div id="photoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
-            <div class="font-mono text-[11px] uppercase text-slate-400">Detection Result</div>
-            <div id="outVerdict" class="mt-1 font-mono text-xs sm:text-sm font-bold text-violet-300">-</div>
+            <div class="font-mono text-[11px] uppercase text-slate-400">AI vs. Original Signal</div>
+            <div id="photoScoreBarText" class="mt-1 font-mono text-sm font-bold text-white">-</div>
           </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div id="mediaPreview" class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[160px]"></div>
+          <div class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[200px]">
+            <img id="photoPreviewImg" src="" alt="Uploaded photo preview" class="max-h-60 rounded-lg object-contain" />
+          </div>
           <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950 p-5">
-            <div class="font-mono text-xs font-bold uppercase text-violet-400">Findings &amp; Notes</div>
-            <ul id="outFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+            <div class="font-mono text-xs font-bold uppercase text-violet-400">Detailed Photo Clues</div>
+            <ul id="photoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TEXT CHECKER -->
-    <section id="sectionText" class="hidden glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- ==================== 2. AUDIO CHECKER ==================== -->
+    <section id="station-audio" class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="text-xl font-bold text-white">Analyze Text for AI Writing Patterns</h2>
-          <p class="mt-1 text-xs sm:text-sm text-slate-400">
-            Paste a passage to evaluate sentence consistency, vocabulary diversity, and common AI phrasing.
-          </p>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Station 02 • Voice &amp; Sound Forensics</span>
+          <h2 class="mt-1 text-2xl font-bold text-white">Audio AI Voice &amp; Originality Checker</h2>
         </div>
-        <button type="button" onclick="fillSampleText()" class="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition">
-          Sample Text
-        </button>
+        <span class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] text-cyan-300">
+          Header + Waveform &amp; Silence Scan
+        </span>
       </div>
 
-      <textarea id="aiTextInput" rows="7" placeholder="Paste text here to check..." oninput="updateWordCount()" class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
+      <label for="audioInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/40 bg-slate-950/80 p-7 text-center hover:border-cyan-400 transition">
+        <span class="text-sm font-bold text-white">Upload or Drop an Audio File Here</span>
+        <span class="mt-1 text-xs text-slate-400">MP3, WAV, OGG, M4A, WEBM • Analyzed locally via Web Audio API</span>
+        <input id="audioInput" type="file" accept="audio/*" class="hidden" onchange="analyzeAudio(this.files[0])" />
+      </label>
+
+      <div id="audioResult" class="hidden mt-6 space-y-5">
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
+            <div id="audioVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-cyan-300">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Duration &amp; Sample Rate</div>
+            <div id="audioSpecs" class="mt-1 font-mono text-sm font-bold text-emerald-300">-</div>
+            <div id="audioFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Silence / Floor Profile</div>
+            <div id="audioFloorText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <audio id="audioPlayer" controls class="w-full"></audio>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-5">
+          <div class="font-mono text-xs font-bold uppercase text-cyan-400">Detailed Audio Clues</div>
+          <ul id="audioFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VIDEO CHECKER ==================== -->
+    <section id="station-video" class="glass-card rounded-2xl p-6 sm:p-8 border-fuchsia-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-400">Station 03 • Motion &amp; Frame Forensics</span>
+          <h2 class="mt-1 text-2xl font-bold text-white">Video AI &amp; Originality Checker</h2>
+        </div>
+        <span class="rounded-full border border-fuchsia-500/35 bg-fuchsia-500/10 px-3 py-1 font-mono text-[11px] text-fuchsia-300">
+          Metadata + Multi-Frame Snapshot Scan
+        </span>
+      </div>
+
+      <label for="videoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-fuchsia-500/40 bg-slate-950/80 p-7 text-center hover:border-fuchsia-400 transition">
+        <span class="text-sm font-bold text-white">Upload or Drop a Video File Here</span>
+        <span class="mt-1 text-xs text-slate-400">MP4, WEBM, MOV • Samples frames locally in your browser</span>
+        <input id="videoInput" type="file" accept="video/*" class="hidden" onchange="analyzeVideo(this.files[0])" />
+      </label>
+
+      <div id="videoResult" class="hidden mt-6 space-y-5">
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
+            <div id="videoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-fuchsia-300">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Resolution &amp; Length</div>
+            <div id="videoSpecs" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
+            <div id="videoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <div class="font-mono text-[11px] uppercase text-slate-400">Frame Transition Check</div>
+            <div id="videoMotionText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
+          </div>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-12 items-start">
+          <div class="md:col-span-6 rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-3">
+            <video id="videoPlayer" controls class="w-full max-h-56 rounded-lg bg-black"></video>
+            <div id="videoFramesStrip" class="grid grid-cols-3 gap-2"></div>
+          </div>
+          <div class="md:col-span-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <div class="font-mono text-xs font-bold uppercase text-fuchsia-400">Detailed Video Clues</div>
+            <ul id="videoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TEXT & PDF CHECKER ==================== -->
+    <section id="station-text-pdf" class="glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Station 04 • Text &amp; Document Forensics</span>
+          <h2 class="mt-1 text-2xl font-bold text-white">Text &amp; PDF AI Writing Checker</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="docFileInput" class="cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+            Upload PDF / TXT
+            <input id="docFileInput" type="file" accept=".pdf,.txt,application/pdf,text/plain" class="hidden" onchange="handleDocUpload(this.files[0])" />
+          </label>
+          <button type="button" onclick="loadSampleText()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 hover:text-white transition">
+            Sample Text
+          </button>
+        </div>
+      </div>
+
+      <div id="docUploadStatus" class="mt-3 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-200"></div>
+
+      <textarea id="textCheckerInput" rows="7" placeholder="Paste text here OR click 'Upload PDF / TXT' above to extract text from a document and check writing patterns..." oninput="updateTextStats()" class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span id="wordCounter" class="font-mono text-xs text-slate-400">0 words</span>
+        <span id="textWordInfo" class="font-mono text-xs text-slate-400">0 words • 0 sentences</span>
         <div class="flex gap-2">
-          <button type="button" onclick="resetTextChecker()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition">
+          <button type="button" onclick="clearTextSection()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition">
             Clear
           </button>
-          <button type="button" onclick="runTextCheck()" class="rounded-xl bg-cyan-600 px-5 py-2 text-xs font-bold text-white hover:bg-cyan-500 transition">
-            Check Text
+          <button type="button" onclick="analyzeTextOrPdf()" class="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+            Check Text / Document
           </button>
         </div>
       </div>
 
-      <div id="textOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4">
+      <div id="textCheckerOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <div class="font-mono text-xs uppercase text-slate-400">Summary</div>
-            <div id="textSummaryTitle" class="mt-1 text-lg font-bold text-white">-</div>
+            <div class="font-mono text-xs uppercase text-slate-400">Verdict Indicator</div>
+            <div id="textVerdict" class="mt-1 text-lg font-extrabold text-white">-</div>
           </div>
           <div class="text-right">
-            <div class="font-mono text-xs uppercase text-slate-400">AI Pattern Indicator</div>
-            <div id="textIndicator" class="mt-1 font-mono text-xl font-extrabold text-cyan-400">0%</div>
+            <div class="font-mono text-xs uppercase text-slate-400">Synthetic Pattern Score</div>
+            <div id="textScore" class="mt-1 font-mono text-2xl font-extrabold text-emerald-400">0%</div>
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-3 text-xs">
           <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-            <span class="font-mono text-slate-400">Sentence Length Spread:</span>
-            <div id="metricSpread" class="mt-1 font-bold text-slate-200">-</div>
+            <span class="font-mono text-slate-400">Sentence Rhythm:</span>
+            <div id="textRhythm" class="mt-1 font-bold text-slate-200">-</div>
           </div>
           <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-            <span class="font-mono text-slate-400">Unique Word Ratio:</span>
-            <div id="metricUnique" class="mt-1 font-bold text-slate-200">-</div>
+            <span class="font-mono text-slate-400">Word Variety:</span>
+            <div id="textVariety" class="mt-1 font-bold text-slate-200">-</div>
           </div>
           <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-            <span class="font-mono text-slate-400">Overused AI Terms:</span>
-            <div id="metricTerms" class="mt-1 font-bold text-slate-200">-</div>
+            <span class="font-mono text-slate-400">AI Phrasing Markers:</span>
+            <div id="textMarkers" class="mt-1 font-bold text-slate-200">-</div>
           </div>
         </div>
 
-        <ul id="textNotesList" class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
+        <ul id="textFindings" class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
       </div>
+    </section>
+
+    <!-- ==================== LAYMAN'S GUIDES (PART 1: GUIDES 1 & 2) ==================== -->
+    <section id="guides-section" class="space-y-8 pt-4">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Plain-English Step-by-Step Manual</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">How Each Checker Works &amp; How to Spot Fake Content Yourself</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">
+          Written in simple everyday language so anyone can understand what the tool checks and what to look for with your own eyes and ears.
+        </p>
+      </div>
+
+      <!-- Guide 1: Photo Checker -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 border-violet-500/25 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-xl font-bold text-violet-300">Guide 1: How to Use the Photo Checker &amp; Spot AI Pictures</h3>
+          <span class="font-mono text-xs text-slate-400">PHOTO GUIDE</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          When you take a normal picture with a phone camera or digital camera, the file usually records hidden background notes (called <strong>EXIF metadata</strong>) such as the phone model, date, or camera settings, along with natural tiny grain from the camera sensor. Many AI image generators either leave software clues in the file, create images at exact square/preset sizes, or produce unusually smooth skin and backgrounds with too little natural grain.
+        </p>
+        <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check a Photo</div>
+            <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
+              <li>Go to <strong>Station 01 (Photo AI &amp; Originality Checker)</strong> above.</li>
+              <li>Click the upload box or drag your image file (original file works best before WhatsApp compresses it).</li>
+              <li>Read the <strong>Verdict Indicator</strong> and <strong>Detailed Photo Clues</strong> to see whether camera markers, AI tool tags, or smooth/preset patterns show up.</li>
+              <li>Zoom in on hands, fingers, teeth, earrings, glasses, and small background signs or text.</li>
+            </ol>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs an Image May Be AI</div>
+            <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
+              <li>Hands with 4 or 6 fingers, merged knuckles, or utensils/phones bending strangely.</li>
+              <li>Background shop signs, license plates, or book titles that look like garbled letters.</li>
+              <li>Plastic-smooth skin or overly dramatic "movie lighting" on a casual everyday scene.</li>
+              <li><em>Note:</em> WhatsApp and social apps strip metadata, so "No Tags Found" simply means the clues were removed—check visual details too.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Guide 2: Audio Checker -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-xl font-bold text-cyan-300">Guide 2: How to Use the Audio Checker &amp; Spot Cloned Voices</h3>
+          <span class="font-mono text-xs text-slate-400">AUDIO GUIDE</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          AI voice generators can copy how someone sounds from a short clip and read out almost any script. Our <strong>Audio Checker</strong> checks the audio file's format, duration, and sample rate, and uses your browser's audio analyzer to inspect quiet gaps and volume steadiness. Real room recordings usually have subtle room tone or natural breathing shifts, whereas synthetic speech can sometimes sound overly flat, robotically even, or abruptly cut off between sentences.
+        </p>
+        <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check an Audio Clip</div>
+            <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
+              <li>Open <strong>Station 02 (Audio AI Voice &amp; Originality Checker)</strong>.</li>
+              <li>Upload the voice note or audio recording (MP3, WAV, OGG, M4A, or WEBM).</li>
+              <li>Play the audio preview while reading the <strong>Silence / Floor Profile</strong> and <strong>Detailed Audio Clues</strong>.</li>
+              <li>If someone asks for money, a PIN, or urgent action in the audio, verify through a separate phone call first.</li>
+            </ol>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs Audio May Be AI-Generated</div>
+            <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
+              <li>Emotion does not match the urgency of the message (for example, calm monotone during an "emergency").</li>
+              <li>Unnatural pauses, clipped word endings, or strange metallic ringing around consonants like "s" and "t".</li>
+              <li>A relative or boss calls from an unfamiliar number and pushes you not to tell anyone or to act immediately.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
     </section>
 
   </main>
@@ -258,249 +440,463 @@
   </footer>
 
   <script>
-    function setMode(mode) {
-      const mediaSec = document.getElementById('sectionMedia');
-      const textSec = document.getElementById('sectionText');
-      const btnMedia = document.getElementById('btnModeMedia');
-      const btnText = document.getElementById('btnModeText');
+    const AI_KEYWORDS = [
+      'midjourney', 'dall-e', 'dall·e', 'dalle', 'stable diffusion', 'comfyui',
+      'automatic1111', 'firefly', 'runway', 'sora', 'kling', 'pika', 'luma',
+      'elevenlabs', 'synthesia', 'heygen', 'c2pa', 'trainedalgorithmicmedia',
+      'ideogram', 'leonardo.ai', 'flux'
+    ];
 
-      if (mode === 'media') {
-        mediaSec.classList.remove('hidden');
-        textSec.classList.add('hidden');
-        btnMedia.className = 'rounded-xl bg-violet-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition';
-        btnText.className = 'rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-cyan-400/50 transition';
-      } else {
-        textSec.classList.remove('hidden');
-        mediaSec.classList.add('hidden');
-        btnText.className = 'rounded-xl bg-cyan-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition';
-        btnMedia.className = 'rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:border-violet-400/50 transition';
+    const CAMERA_KEYWORDS = [
+      'Canon', 'Nikon', 'SONY', 'FUJIFILM', 'Apple', 'iPhone', 'Samsung',
+      'Pixel', 'Xiaomi', 'TECNO', 'Infinix', 'Exif', 'GPSLatitude', 'Make', 'Model'
+    ];
+
+    function formatBytes(b) {
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      return (b / 1048576).toFixed(2) + ' MB';
+    }
+
+    async function readHeaderSnippet(file, maxBytes = 524288) {
+      try {
+        const buf = await file.slice(0, maxBytes).arrayBuffer();
+        return new TextDecoder('latin1').decode(buf);
+      } catch (_) {
+        return '';
       }
     }
 
-    const dropArea = document.getElementById('dropArea');
-    dropArea.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropArea.classList.add('border-violet-400', 'bg-slate-900');
-    });
-    dropArea.addEventListener('dragleave', () => {
-      dropArea.classList.remove('border-violet-400', 'bg-slate-900');
-    });
-    dropArea.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropArea.classList.remove('border-violet-400', 'bg-slate-900');
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-        runMediaCheck(e.dataTransfer.files[0]);
-      }
-    });
-
-    function formatSize(bytes) {
-      if (!bytes && bytes !== 0) return '';
-      if (bytes < 1024) return bytes + ' B';
-      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / 1048576).toFixed(2) + ' MB';
-    }
-
-    async function runMediaCheck(file) {
+    // 1. PHOTO ANALYZER
+    async function analyzePhoto(file) {
       if (!file) return;
+      const box = document.getElementById('photoResult');
+      const verdictEl = document.getElementById('photoVerdict');
+      const dimsEl = document.getElementById('photoDims');
+      const metaEl = document.getElementById('photoFileMeta');
+      const barTextEl = document.getElementById('photoScoreBarText');
+      const imgEl = document.getElementById('photoPreviewImg');
+      const findingsEl = document.getElementById('photoFindings');
 
-      const outputBox = document.getElementById('mediaOutput');
-      const previewBox = document.getElementById('mediaPreview');
-      const findingsEl = document.getElementById('outFindings');
-      const verdictEl = document.getElementById('outVerdict');
-      const specsEl = document.getElementById('outFileSpecs');
-
-      outputBox.classList.remove('hidden');
-      document.getElementById('outFileName').textContent = file.name;
-      document.getElementById('outFileMeta').textContent = `${file.type || 'file'} • ${formatSize(file.size)}`;
-      specsEl.textContent = 'Reading...';
-      previewBox.innerHTML = '';
+      box.classList.remove('hidden');
+      metaEl.textContent = `${file.type || 'image'} • ${formatBytes(file.size)}`;
+      dimsEl.textContent = 'Scanning...';
       findingsEl.innerHTML = '';
 
-      let rawHeader = '';
-      try {
-        const chunk = await file.slice(0, 524288).arrayBuffer();
-        rawHeader = new TextDecoder('latin1').decode(chunk);
-      } catch (err) {
-        rawHeader = '';
-      }
+      const snippet = await readHeaderSnippet(file);
+      const aiHits = [...new Set(AI_KEYWORDS.filter(k => snippet.toLowerCase().includes(k)))];
+      const camHits = [...new Set(CAMERA_KEYWORDS.filter(k => snippet.includes(k)))];
 
-      const aiMarkers = [
-        'midjourney', 'dall-e', 'dalle', 'stable diffusion', 'comfyui', 'automatic1111',
-        'firefly', 'runway', 'sora', 'kling', 'elevenlabs', 'synthesia', 'heygen',
-        'c2pa', 'trainedalgorithmicmedia', 'ideogram', 'leonardo.ai'
-      ];
-      const deviceMarkers = [
-        'Canon', 'Nikon', 'SONY', 'FUJIFILM', 'Apple', 'iPhone', 'Samsung',
-        'Pixel', 'Xiaomi', 'TECNO', 'Infinix', 'Exif', 'GPSLatitude'
-      ];
+      const url = URL.createObjectURL(file);
+      imgEl.src = url;
 
-      const foundAi = [...new Set(aiMarkers.filter(m => rawHeader.toLowerCase().includes(m)))];
-      const foundDevice = [...new Set(deviceMarkers.filter(m => rawHeader.includes(m)))];
-      const notes = [];
+      imgEl.onload = () => {
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        dimsEl.textContent = `${w} × ${h} px`;
 
-      const blobUrl = URL.createObjectURL(file);
+        // Sample pixel variance & edge smoothness via offscreen canvas
+        let aiPoints = 15;
+        let origPoints = 15;
+        const clues = [];
 
-      const finishRender = () => {
-        if (foundAi.length > 0) {
-          verdictEl.textContent = 'AI Marker Detected';
-          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-rose-400';
-          notes.unshift('Metadata/header markers matching AI or synthetic tools were found: ' + foundAi.join(', ') + '.');
-        } else if (foundDevice.length > 0) {
-          verdictEl.textContent = 'Camera / Device Markers Found';
-          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-emerald-400';
-          notes.unshift('Camera/device metadata markers were found: ' + foundDevice.slice(0, 4).join(', ') + '.');
-        } else {
-          verdictEl.textContent = 'No AI or Camera Tags Found';
-          verdictEl.className = 'mt-1 font-mono text-xs sm:text-sm font-bold text-amber-400';
-          notes.unshift('No AI generator tags or camera EXIF markers were detected (apps like WhatsApp or social media often strip metadata).');
+        if (aiHits.length > 0) {
+          aiPoints += 55;
+          clues.push(`AI/synthetic signature found in file header: ${aiHits.join(', ')}.`);
+        }
+        if (camHits.length > 0) {
+          origPoints += 45;
+          clues.push(`Camera/device metadata found in file header (${camHits.slice(0, 4).join(', ')}).`);
         }
 
-        notes.push('Always inspect visual details (hands, text, reflections, lip sync) and verify sources before trusting claims.');
-        findingsEl.innerHTML = notes.map(n => `<li>${n}</li>`).join('');
-      };
+        const aiPresets = ['512x512', '768x768', '1024x1024', '1024x1792', '1792x1024', '896x1152', '1152x896'];
+        if (aiPresets.includes(`${w}x${h}`)) {
+          aiPoints += 20;
+          clues.push(`Exact ${w}×${h} resolution matches a standard AI generator output preset.`);
+        } else if (w > 1200 && h > 1200 && camHits.length > 0) {
+          origPoints += 15;
+          clues.push(`High-resolution (${w}×${h}) image paired with device/camera markers.`);
+        }
 
-      if (file.type.startsWith('image/')) {
-        const img = document.createElement('img');
-        img.src = blobUrl;
-        img.alt = file.name;
-        img.className = 'max-h-52 rounded-lg object-contain';
-        img.onload = () => {
-          specsEl.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-          const aiPresets = ['512x512', '768x768', '1024x1024', '1024x1792', '1792x1024'];
-          if (aiPresets.includes(`${img.naturalWidth}x${img.naturalHeight}`)) {
-            notes.push(`Resolution (${img.naturalWidth}×${img.naturalHeight}) matches a common AI image preset.`);
+        try {
+          const c = document.createElement('canvas');
+          const sw = Math.min(w, 160);
+          const sh = Math.max(1, Math.round((h / w) * sw));
+          c.width = sw;
+          c.height = sh;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(imgEl, 0, 0, sw, sh);
+          const data = ctx.getImageData(0, 0, sw, sh).data;
+
+          let diffSum = 0;
+          let count = 0;
+          for (let i = 0; i < data.length - 8; i += 16) {
+            const d = Math.abs(data[i] - data[i + 4]) + Math.abs(data[i + 1] - data[i + 5]) + Math.abs(data[i + 2] - data[i + 6]);
+            diffSum += d;
+            count++;
           }
-          finishRender();
-        };
-        img.onerror = () => {
-          specsEl.textContent = 'Image';
-          finishRender();
-        };
-        previewBox.appendChild(img);
-      } else if (file.type.startsWith('video/')) {
-        const vid = document.createElement('video');
-        vid.src = blobUrl;
-        vid.controls = true;
-        vid.className = 'max-h-52 w-full rounded-lg';
-        vid.onloadedmetadata = () => {
-          const dur = isFinite(vid.duration) ? `${vid.duration.toFixed(1)}s` : 'Video';
-          specsEl.textContent = `${vid.videoWidth} × ${vid.videoHeight} • ${dur}`;
-          if (isFinite(vid.duration) && vid.duration <= 10) {
-            notes.push(`Short duration (${vid.duration.toFixed(1)}s) is common in short AI video clips.`);
+          const avgNeighborDiff = diffSum / Math.max(1, count);
+          if (avgNeighborDiff < 8.5) {
+            aiPoints += 12;
+            clues.push('Low adjacent-pixel variation suggests smooth or filtered shading (common in AI or heavy retouching).');
+          } else {
+            origPoints += 12;
+            clues.push('Healthy micro-detail/grain variation across neighboring pixels.');
           }
-          finishRender();
-        };
-        vid.onerror = () => {
-          specsEl.textContent = 'Video';
-          finishRender();
-        };
-        previewBox.appendChild(vid);
-      } else if (file.type.startsWith('audio/')) {
-        const aud = document.createElement('audio');
-        aud.src = blobUrl;
-        aud.controls = true;
-        aud.className = 'w-full';
-        aud.onloadedmetadata = () => {
-          const dur = isFinite(aud.duration) ? `${aud.duration.toFixed(1)}s` : 'Audio';
-          specsEl.textContent = `Audio • ${dur}`;
-          finishRender();
-        };
-        aud.onerror = () => {
-          specsEl.textContent = 'Audio';
-          finishRender();
-        };
-        previewBox.appendChild(aud);
+        } catch (_) {}
+
+        if (aiHits.length === 0 && camHits.length === 0) {
+          clues.push('No camera EXIF or AI tool tags found—messaging apps and screenshots often strip metadata.');
+        }
+        clues.push('Always inspect hands, faces, background text, and original sources before deciding.');
+
+        const total = Math.max(1, aiPoints + origPoints);
+        const aiPct = Math.min(95, Math.round((aiPoints / total) * 100));
+        const origPct = 100 - aiPct;
+
+        barTextEl.textContent = `AI Clues: ${aiPct}% • Original/Cam Clues: ${origPct}%`;
+        if (aiPct >= 60) {
+          verdictEl.textContent = 'AI-Generated Clues Detected';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
+        } else if (origPct >= 60) {
+          verdictEl.textContent = 'Original / Camera Clues Strong';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
+        } else {
+          verdictEl.textContent = 'Mixed / Stripped Metadata';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
+        }
+
+        findingsEl.innerHTML = clues.map(item => `<li>${item}</li>`).join('');
+      };
+    }
+
+    // 2. AUDIO ANALYZER
+    async function analyzeAudio(file) {
+      if (!file) return;
+      const box = document.getElementById('audioResult');
+      const verdictEl = document.getElementById('audioVerdict');
+      const specsEl = document.getElementById('audioSpecs');
+      const metaEl = document.getElementById('audioFileMeta');
+      const floorEl = document.getElementById('audioFloorText');
+      const playerEl = document.getElementById('audioPlayer');
+      const findingsEl = document.getElementById('audioFindings');
+
+      box.classList.remove('hidden');
+      metaEl.textContent = `${file.type || 'audio'} • ${formatBytes(file.size)}`;
+      specsEl.textContent = 'Analyzing waveform...';
+      findingsEl.innerHTML = '';
+
+      const url = URL.createObjectURL(file);
+      playerEl.src = url;
+
+      const snippet = await readHeaderSnippet(file);
+      const aiHits = [...new Set(AI_KEYWORDS.filter(k => snippet.toLowerCase().includes(k)))];
+      const clues = [];
+      let aiScore = aiHits.length > 0 ? 75 : 22;
+
+      if (aiHits.length > 0) {
+        clues.push(`Synthetic/AI voice tool marker detected in file header: ${aiHits.join(', ')}.`);
+      }
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const arrBuf = await file.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrBuf);
+        const dur = decoded.duration || 0;
+        const rate = decoded.sampleRate || 0;
+        specsEl.textContent = `${dur.toFixed(1)}s • ${rate} Hz`;
+
+        const ch0 = decoded.getChannelData(0);
+        let quietSamples = 0;
+        let maxAmp = 0;
+        const step = Math.max(1, Math.floor(ch0.length / 40000));
+        let sampled = 0;
+
+        for (let i = 0; i < ch0.length; i += step) {
+          const amp = Math.abs(ch0[i]);
+          if (amp > maxAmp) maxAmp = amp;
+          if (amp < 0.003) quietSamples++;
+          sampled++;
+        }
+
+        const quietRatio = quietSamples / Math.max(1, sampled);
+        if (quietRatio > 0.35) {
+          aiScore += 15;
+          floorEl.textContent = `${Math.round(quietRatio * 100)}% Near-Silent Gaps`;
+          clues.push('High share of near-silent gaps—check whether unnatural pauses or spliced speech appear.');
+        } else {
+          floorEl.textContent = `${Math.round(quietRatio * 100)}% Continuous Room Signal`;
+          clues.push('Continuous sound floor rather than abrupt zero-silence cuts.');
+        }
+        clues.push(`Peak amplitude level: ${(maxAmp * 100).toFixed(0)}%.`);
+        ctx.close();
+      } catch (_) {
+        specsEl.textContent = 'Audio Stream';
+        floorEl.textContent = 'Standard Check';
+        clues.push('Browser decoded audio stream for playback; listen closely for robotic cadence or unnatural tone shifts.');
+      }
+
+      clues.push('If a voice message asks for money or urgent action, verify with the person via a known phone line.');
+
+      if (aiScore >= 60) {
+        verdictEl.textContent = 'AI / Synthetic Voice Clues';
+        verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
       } else {
-        specsEl.textContent = 'File';
-        finishRender();
+        verdictEl.textContent = 'No Strong AI Tag • Verify Tone';
+        verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
+      }
+
+      findingsEl.innerHTML = clues.map(item => `<li>${item}</li>`).join('');
+    }
+
+    // 3. VIDEO ANALYZER + MULTI-FRAME SNAPSHOTS
+    async function analyzeVideo(file) {
+      if (!file) return;
+      const box = document.getElementById('videoResult');
+      const verdictEl = document.getElementById('videoVerdict');
+      const specsEl = document.getElementById('videoSpecs');
+      const metaEl = document.getElementById('videoFileMeta');
+      const motionEl = document.getElementById('videoMotionText');
+      const playerEl = document.getElementById('videoPlayer');
+      const stripEl = document.getElementById('videoFramesStrip');
+      const findingsEl = document.getElementById('videoFindings');
+
+      box.classList.remove('hidden');
+      metaEl.textContent = `${file.type || 'video'} • ${formatBytes(file.size)}`;
+      specsEl.textContent = 'Inspecting...';
+      motionEl.textContent = 'Sampling frames...';
+      stripEl.innerHTML = '';
+      findingsEl.innerHTML = '';
+
+      const snippet = await readHeaderSnippet(file);
+      const aiHits = [...new Set(AI_KEYWORDS.filter(k => snippet.toLowerCase().includes(k)))];
+      const camHits = [...new Set(CAMERA_KEYWORDS.filter(k => snippet.includes(k)))];
+
+      const url = URL.createObjectURL(file);
+      playerEl.src = url;
+
+      const clues = [];
+      let aiPoints = aiHits.length > 0 ? 65 : 20;
+
+      if (aiHits.length > 0) {
+        clues.push(`AI/synthetic tool keyword detected in file metadata: ${aiHits.join(', ')}.`);
+      } else if (camHits.length > 0) {
+        clues.push(`Device/camera header tags detected (${camHits.slice(0, 3).join(', ')}).`);
+      }
+
+      playerEl.onloadedmetadata = async () => {
+        const w = playerEl.videoWidth || 0;
+        const h = playerEl.videoHeight || 0;
+        const dur = isFinite(playerEl.duration) ? playerEl.duration : 0;
+        specsEl.textContent = `${w}×${h} • ${dur ? dur.toFixed(1) + 's' : 'Stream'}`;
+
+        if (dur > 0 && dur <= 10) {
+          aiPoints += 15;
+          clues.push(`Short runtime (${dur.toFixed(1)}s) matches common short AI video clip lengths.`);
+        }
+
+        // Capture up to 3 frames at 20%, 50%, 80% of duration
+        const probeVid = document.createElement('video');
+        probeVid.src = url;
+        probeVid.muted = true;
+        probeVid.playsInline = true;
+
+        const seekTo = (t) => new Promise((resolve) => {
+          probeVid.currentTime = Math.min(Math.max(0.05, t), Math.max(0.1, dur - 0.05));
+          probeVid.onseeked = () => resolve();
+          probeVid.onerror = () => resolve();
+        });
+
+        await new Promise((res) => {
+          probeVid.onloadeddata = res;
+          probeVid.onerror = res;
+        });
+
+        const frameDiffs = [];
+        let prevData = null;
+        const times = dur > 0.4 ? [dur * 0.2, dur * 0.5, dur * 0.8] : [0.05];
+
+        for (const t of times) {
+          await seekTo(t);
+          const canvas = document.createElement('canvas');
+          canvas.width = 120;
+          canvas.height = 68;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(probeVid, 0, 0, canvas.width, canvas.height);
+
+          const thumb = document.createElement('img');
+          thumb.src = canvas.toDataURL('image/jpeg', 0.75);
+          thumb.alt = `Frame at ${t.toFixed(1)}s`;
+          thumb.className = 'w-full h-16 object-cover rounded border border-slate-700';
+          stripEl.appendChild(thumb);
+
+          const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          if (prevData) {
+            let sumDiff = 0;
+            let n = 0;
+            for (let i = 0; i < px.length; i += 16) {
+              sumDiff += (Math.abs(px[i] - prevData[i]) + Math.abs(px[i + 1] - prevData[i + 1]) + Math.abs(px[i + 2] - prevData[i + 2])) / 3;
+              n++;
+            }
+            frameDiffs.push(sumDiff / Math.max(1, n));
+          }
+          prevData = px;
+        }
+
+        if (frameDiffs.length > 0) {
+          const avgShift = frameDiffs.reduce((a, b) => a + b, 0) / frameDiffs.length;
+          motionEl.textContent = avgShift < 6 ? 'Low Frame Shift' : 'Active Scene Shift';
+          clues.push(`Sampled ${stripEl.children.length} video frame(s); average pixel shift between snapshots is ${avgShift.toFixed(1)}.`);
+        } else {
+          motionEl.textContent = 'Frame Check Done';
+        }
+
+        clues.push('Check hands, background text, shadows, and lip movement across the captured frames.');
+
+        if (aiPoints >= 55) {
+          verdictEl.textContent = 'AI Video Clues Present';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
+        } else if (camHits.length > 0) {
+          verdictEl.textContent = 'Camera / Standard Clues';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
+        } else {
+          verdictEl.textContent = 'No Strong AI Tag • Inspect Frames';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
+        }
+
+        findingsEl.innerHTML = clues.map(c => `<li>${c}</li>`).join('');
+      };
+    }
+
+    // 4. TEXT & PDF CHECKER
+    async function handleDocUpload(file) {
+      if (!file) return;
+      const statusEl = document.getElementById('docUploadStatus');
+      const areaEl = document.getElementById('textCheckerInput');
+      statusEl.classList.remove('hidden');
+      statusEl.textContent = `Reading ${file.name} locally...`;
+
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
+          if (!window.pdfjsLib) {
+            statusEl.textContent = 'PDF reader library did not load—please paste the text manually into the box.';
+            return;
+          }
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = '';
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const pageStr = content.items.map(item => item.str || '').join(' ');
+            fullText += pageStr + '\n\n';
+          }
+          areaEl.value = fullText.trim();
+          statusEl.textContent = `Extracted text from ${file.name} (${pdf.numPages} page${pdf.numPages === 1 ? '' : 's'}).`;
+        } else {
+          const txt = await file.text();
+          areaEl.value = txt.trim();
+          statusEl.textContent = `Loaded text from ${file.name}.`;
+        }
+        updateTextStats();
+      } catch (err) {
+        statusEl.textContent = `Could not read ${file.name} (scanned image PDFs need OCR first). You can paste text directly.`;
       }
     }
 
-    function updateWordCount() {
-      const val = document.getElementById('aiTextInput').value.trim();
-      const count = val ? val.split(/\s+/).length : 0;
-      document.getElementById('wordCounter').textContent = `${count} word${count === 1 ? '' : 's'}`;
+    function updateTextStats() {
+      const val = document.getElementById('textCheckerInput').value.trim();
+      const words = val ? val.split(/\s+/).filter(Boolean).length : 0;
+      const sentences = val ? val.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length : 0;
+      document.getElementById('textWordInfo').textContent = `${words} word${words === 1 ? '' : 's'} • ${sentences} sentence${sentences === 1 ? '' : 's'}`;
     }
 
-    function fillSampleText() {
-      const el = document.getElementById('aiTextInput');
-      el.value = "In today's fast-paced digital landscape, protecting your accounts is more crucial than ever. Furthermore, using strong passphrases and two-step login creates a seamless and robust layer of protection. By delving into everyday safety habits, anyone can foster safer online routines.";
-      updateWordCount();
+    function loadSampleText() {
+      const el = document.getElementById('textCheckerInput');
+      el.value = "In today's fast-paced digital landscape, protecting personal accounts is more crucial than ever. Furthermore, combining strong passphrases with two-step verification creates a seamless and robust security habit. By delving into everyday online safety practices, anyone can foster safer digital routines and navigate modern platforms with greater confidence.";
+      document.getElementById('docUploadStatus').classList.add('hidden');
+      updateTextStats();
     }
 
-    function resetTextChecker() {
-      document.getElementById('aiTextInput').value = '';
-      updateWordCount();
-      document.getElementById('textOutput').classList.add('hidden');
+    function clearTextSection() {
+      document.getElementById('textCheckerInput').value = '';
+      document.getElementById('docUploadStatus').classList.add('hidden');
+      document.getElementById('textCheckerOutput').classList.add('hidden');
+      updateTextStats();
     }
 
-    function runTextCheck() {
-      const raw = document.getElementById('aiTextInput').value.trim();
-      const words = raw ? raw.split(/\s+/) : [];
+    function analyzeTextOrPdf() {
+      const raw = document.getElementById('textCheckerInput').value.trim();
+      const words = raw ? raw.split(/\s+/).filter(Boolean) : [];
 
       if (words.length < 20) {
-        alert('Please enter at least 20 words to check writing patterns.');
+        alert('Please enter or upload at least 20 words so we can check writing patterns.');
         return;
       }
 
       const sentences = raw.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
-      const lengths = sentences.map(s => s.split(/\s+/).length);
+      const lengths = sentences.map(s => s.split(/\s+/).filter(Boolean).length);
       const mean = lengths.reduce((a, b) => a + b, 0) / Math.max(1, lengths.length);
-      const variance = lengths.reduce((sum, n) => sum + Math.pow(n - mean, 2), 0) / Math.max(1, lengths.length);
-      const spread = Math.sqrt(variance);
+      const variance = lengths.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / Math.max(1, lengths.length);
+      const stdDev = Math.sqrt(variance);
 
       const cleaned = words.map(w => w.toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean);
       const uniqueRatio = new Set(cleaned).size / Math.max(1, cleaned.length);
 
-      const commonAiWords = [
+      const aiPhrases = [
         'delve', 'delving', 'crucial', 'landscape', 'furthermore', 'moreover',
         'comprehensive', 'seamless', 'robust', 'foster', 'tapestry', 'pivotal',
-        'testament', 'evolving', 'navigate'
+        'testament', 'evolving', 'navigate', 'in conclusion', 'it is important to note'
       ];
-      const matched = commonAiWords.filter(w => cleaned.includes(w));
+      const lowerAll = raw.toLowerCase();
+      const matched = aiPhrases.filter(p => p.includes(' ') ? lowerAll.includes(p) : cleaned.includes(p));
 
       let score = 18;
       const notes = [];
 
-      if (spread < 4.2 && sentences.length >= 3) {
+      if (stdDev < 4.0 && sentences.length >= 3) {
         score += 28;
-        document.getElementById('metricSpread').textContent = 'Low (Very Even)';
-        notes.push('Sentences have a fairly even length pattern rather than mixing short and long lines.');
+        document.getElementById('textRhythm').textContent = 'Very Even (Low Spread)';
+        notes.push('Sentences have a fairly uniform length—human writing often mixes short and long sentences more unevenly.');
       } else {
-        document.getElementById('metricSpread').textContent = 'Varied';
-        notes.push('Sentence lengths show natural variation.');
+        document.getElementById('textRhythm').textContent = 'Varied Rhythm';
+        notes.push('Sentence lengths vary across the text.');
       }
 
       const pctUnique = Math.round(uniqueRatio * 100);
-      document.getElementById('metricUnique').textContent = `${pctUnique}%`;
+      document.getElementById('textVariety').textContent = `${pctUnique}% unique words`;
       if (pctUnique > 72 && words.length > 50) {
         score += 10;
       }
 
       if (matched.length >= 2) {
         score += Math.min(34, matched.length * 10);
-        document.getElementById('metricTerms').textContent = `${matched.length} (${matched.join(', ')})`;
-        notes.push(`Found recurring AI-associated terms: ${matched.join(', ')}.`);
+        document.getElementById('textMarkers').textContent = `${matched.length} (${matched.join(', ')})`;
+        notes.push(`Found common AI-style transition/filler words or phrases: ${matched.join(', ')}.`);
       } else {
-        document.getElementById('metricTerms').textContent = matched.length === 1 ? matched[0] : '0';
-        notes.push('Few or no common AI transition buzzwords detected.');
+        document.getElementById('textMarkers').textContent = matched.length === 1 ? matched[0] : 'None found';
+        notes.push('Few or no common AI filler phrases detected.');
       }
 
-      score = Math.min(90, Math.max(10, score));
-      document.getElementById('textIndicator').textContent = `${score}%`;
+      score = Math.min(92, Math.max(10, score));
+      document.getElementById('textScore').textContent = `${score}%`;
 
-      const titleEl = document.getElementById('textSummaryTitle');
+      const verdictEl = document.getElementById('textVerdict');
       if (score >= 60) {
-        titleEl.textContent = 'High Synthetic Pattern Match';
+        verdictEl.textContent = 'AI Writing Pattern Clues High';
+        verdictEl.className = 'mt-1 text-lg font-extrabold text-amber-400';
       } else if (score >= 38) {
-        titleEl.textContent = 'Moderate / Mixed Signals';
+        verdictEl.textContent = 'Mixed / Edited Writing Clues';
+        verdictEl.className = 'mt-1 text-lg font-extrabold text-cyan-400';
       } else {
-        titleEl.textContent = 'Mostly Natural Writing Signals';
+        verdictEl.textContent = 'Natural / Original Writing Clues';
+        verdictEl.className = 'mt-1 text-lg font-extrabold text-emerald-400';
       }
 
-      notes.push('Text pattern scores are helpful indicators, not proof—always verify facts and context.');
-      document.getElementById('textNotesList').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
-      document.getElementById('textOutput').classList.remove('hidden');
+      notes.push('Remember: Pattern scores are helpful indicators—always verify facts, quotes, and sources yourself.');
+      document.getElementById('textFindings').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+      document.getElementById('textCheckerOutput').classList.remove('hidden');
     }
   </script>
 </body>
