@@ -385,4 +385,88 @@
         <!-- Chapter 8 -->
         <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/30">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 08 • Priority Rollout Checklist</span>
-          <h2 class="mt-1.5 text-2xl
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Your 15-Minute Two-Step Login Rollout Checklist</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              You do not need to overhaul every account in a single evening. Work through your accounts in order of impact:
+            </p>
+            <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+              <li><strong>Primary Email First:</strong> Enable an authenticator app or passkey on your main email inbox and save your backup recovery codes.</li>
+              <li><strong>Banking &amp; Payment Apps:</strong> Turn on every available login alert, biometric/passkey check, and transfer confirmation prompt.</li>
+              <li><strong>Messaging &amp; Social Accounts:</strong> Enable two-step verification on WhatsApp, social profiles, and cloud photo/file storage.</li>
+              <li><strong>Practice Calm Habits:</strong> Never share a 6-digit code, always deny unexpected login prompts, and verify urgent requests out-of-band.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Suggested Pages Strip -->
+        <section class="reveal glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/25">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Suggested Pages Next</div>
+          <h2 class="mt-1 text-xl font-bold text-white">Continue Learning &amp; Testing</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href="/guide-passwords" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-emerald-400/50 transition">
+              <div class="font-mono text-[11px] text-emerald-400">GUIDE 01</div>
+              <div class="mt-1 text-sm font-bold text-white">Strong Passwords &amp; Passphrases →</div>
+            </a>
+            <a href="/guide-phishing" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-amber-400/50 transition">
+              <div class="font-mono text-[11px] text-amber-400">GUIDE 04</div>
+              <div class="mt-1 text-sm font-bold text-white">Spotting Fake Links &amp; Alerts →</div>
+            </a>
+            <a href="/cipher-lab" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-cyan-400/50 transition">
+              <div class="font-mono text-[11px] text-cyan-400">INTERACTIVE LAB</div>
+              <div class="mt-1 text-sm font-bold text-white">Cipher Lab &amp; Password Ideas →</div>
+            </a>
+            <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 hover:border-violet-400/50 transition">
+              <div class="font-mono text-[11px] text-violet-400">ALL GUIDES</div>
+              <div class="mt-1 text-sm font-bold text-white">Browse All 8 Safety Guides →</div>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-emerald-400 transition">About</a>
+        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('readProgressBar');
+      window.addEventListener('scroll', () => {
+        if (!bar) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
