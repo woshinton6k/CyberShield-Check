@@ -144,8 +144,8 @@
   </section>
 
   <!-- Main Tool Workspace -->
-  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
-    <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
+  <main class="mx-auto max-w-4xl px-4 py-10 sm:py-12 sm:px-6 space-y-8">
+    <article class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Anti-Spoofing Domain Check</span>
         <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300">Username Stays Private</span>
@@ -154,14 +154,14 @@
       <div class="mt-6">
         <label for="emailCheckInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Email Address or Website Domain to Check</label>
         <div class="mt-2 flex flex-col sm:flex-row gap-2.5">
-          <input id="emailCheckInput" type="text" placeholder="e.g. help@yourbank.com or cybershieldcheck.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none transition" />
+          <input id="emailCheckInput" type="text" placeholder="e.g. help@yourbank.com or cybershieldcheck.com" onkeydown="if(event.key==='Enter'){runEmailDomainCheck();}" class="w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none transition" />
           <button type="button" onclick="runEmailDomainCheck()" class="shrink-0 rounded-xl bg-amber-500 px-6 py-3 text-xs font-bold text-slate-950 hover:bg-amber-400 transition shadow-md shadow-amber-950/40">
             Check Sender
           </button>
         </div>
       </div>
 
-      <div id="emailCheckOutput" class="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-5 text-xs sm:text-sm text-slate-300 space-y-2">
+      <div id="emailCheckOutput" class="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-5 text-xs sm:text-sm text-slate-300 space-y-2 break-words">
         <div class="font-mono text-slate-400">Enter an email or domain above to check whether it publishes anti-spoofing rules (SPF &amp; DMARC).</div>
       </div>
 
@@ -174,12 +174,12 @@
           Call forwarding works like telling the post office to redirect your letters to another address. Dial these universal codes on your phone keypad to check or cancel any hidden forwarding rules:
         </p>
         <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 font-mono">
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4 hover:border-amber-400/50 transition">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 hover:border-amber-400/50 transition">
             <div class="text-lg font-extrabold text-amber-400">*#21#</div>
             <div class="mt-1 text-xs font-semibold text-white">Check Forwarding Status</div>
             <div class="mt-0.5 text-[11px] text-slate-400">Shows if calls, texts, or data are being redirected to another number.</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4 hover:border-emerald-400/50 transition">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 hover:border-emerald-400/50 transition">
             <div class="text-lg font-extrabold text-emerald-400">##002#</div>
             <div class="mt-1 text-xs font-semibold text-white">Cancel All Call Forwarding</div>
             <div class="mt-0.5 text-[11px] text-slate-400">Immediately wipes all conditional and unconditional call forwarding rules.</div>
@@ -189,7 +189,7 @@
     </article>
 
     <!-- Plain-English Guide Card -->
-    <section class="reveal glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/20">
+    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/20">
       <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">How Sender Checks Work</span>
       <h2 class="mt-1.5 text-xl font-bold text-white">What SPF &amp; DMARC Mean in Plain English</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2 text-xs text-slate-300 leading-relaxed">
@@ -202,9 +202,38 @@
           <p class="mt-1.5">Tells receiving inboxes (like Gmail or Outlook) to block or quarantine fake emails that fail the company's ID check.</p>
         </div>
       </div>
+
+      <div class="mt-5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-4 text-xs text-slate-300 leading-relaxed break-words">
+        <strong class="text-amber-400">Good to Know:</strong> Even when a real company has strong SPF and DMARC records, scammers often register lookalike domains (like swapping one letter) or send urgent requests from compromised accounts. Carrier support for keypad codes can also vary by mobile operator, and clearing forwarding does not undo a carrier-level SIM swap.
+      </div>
+
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs font-mono">
         <a href="/safety-checkup" class="text-cyan-400 hover:underline">← Previous: Personal Safety Checkup</a>
         <a href="/link-checker" class="text-rose-400 hover:underline">Next Tool: Suspicious Link &amp; Phishing Spotter →</a>
+      </div>
+    </section>
+
+    <!-- Suggested Pages Next -->
+    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-amber-500/25">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">Suggested Pages Next</span>
+      <h2 class="mt-1.5 text-xl font-bold text-white">Related Guides &amp; Safety Tools</h2>
+      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+        <a href="/guide-sim" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-emerald-400">GUIDE 05</div>
+          <div class="mt-1 text-sm font-bold text-white">Stopping SIM-Swap &amp; Call-Forwarding Hijacks →</div>
+        </a>
+        <a href="/link-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-rose-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-rose-400">TOOL 04</div>
+          <div class="mt-1 text-sm font-bold text-white">Link Spotter: Inspect Suspicious URLs Safely →</div>
+        </a>
+        <a href="/guide-phishing" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-amber-400">GUIDE 04</div>
+          <div class="mt-1 text-sm font-bold text-white">Spotting Fake Links, Phishing &amp; Scams →</div>
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-cyan-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        </a>
       </div>
     </section>
   </main>
@@ -224,6 +253,7 @@
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -241,6 +271,22 @@
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeTxtData(answerList) {
+      return (answerList || []).map(a => {
+        const val = Array.isArray(a.data) ? a.data.join('') : String(a.data || '');
+        return val.replace(/^"+|"+$/g, '').replace(/"\s*"/g, '');
+      });
+    }
+
     async function runEmailDomainCheck() {
       const raw = document.getElementById('emailCheckInput').value.trim().toLowerCase();
       const out = document.getElementById('emailCheckOutput');
@@ -250,18 +296,18 @@
       }
 
       const domain = raw.includes('@') ? raw.split('@').pop() : raw.replace(/^https?:\/\//, '').split('/')[0];
-      if (!domain || !domain.includes('.')) {
+      if (!domain || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) {
         out.innerHTML = '<span class="text-rose-400">Please enter a valid domain or email address (e.g., cybershieldcheck.com).</span>';
         return;
       }
 
       const disposableList = ['mailinator.com','tempmail.com','10minutemail.com','guerrillamail.com','yopmail.com','throwawaymail.com'];
       if (disposableList.includes(domain)) {
-        out.innerHTML = `<div class="text-rose-400 font-bold">Warning: Disposable Burner Domain (${domain})</div><p class="mt-1">This belongs to a temporary throwaway email service frequently used in spam and scam registrations.</p>`;
+        out.innerHTML = `<div class="text-rose-400 font-bold">Warning: Disposable Burner Domain (${escapeHtml(domain)})</div><p class="mt-1">This belongs to a temporary throwaway email service frequently used in spam and scam registrations.</p>`;
         return;
       }
 
-      out.innerHTML = `<div class="font-mono text-amber-400">Checking anti-spoofing records for <strong>${domain}</strong>...</div>`;
+      out.innerHTML = `<div class="font-mono text-amber-400">Checking anti-spoofing records for <strong>${escapeHtml(domain)}</strong>...</div>`;
 
       try {
         const [spfRes, dmarcRes] = await Promise.all([
@@ -269,16 +315,17 @@
           fetch(`https://cloudflare-dns.com/dns-query?name=_dmarc.${encodeURIComponent(domain)}&type=TXT`, { headers: { 'Accept': 'application/dns-json' } }).then(r => r.json())
         ]);
 
-        const spfRecords = (spfRes.Answer || []).map(a => a.data).filter(d => d.toLowerCase().includes('v=spf1'));
-        const dmarcRecords = (dmarcRes.Answer || []).map(a => a.data).filter(d => d.toLowerCase().includes('v=dmarc1'));
+        const spfTexts = normalizeTxtData(spfRes.Answer);
+        const dmarcTexts = normalizeTxtData(dmarcRes.Answer);
 
-        const hasSpf = spfRecords.length > 0;
-        const hasDmarc = dmarcRecords.length > 0;
-        const strictDmarc = dmarcRecords.some(r => r.includes('p=reject') || r.includes('p=quarantine'));
+        const hasSpf = spfTexts.some(d => d.toLowerCase().includes('v=spf1'));
+        const dmarcMatches = dmarcTexts.filter(d => d.toLowerCase().includes('v=dmarc1'));
+        const hasDmarc = dmarcMatches.length > 0;
+        const strictDmarc = dmarcMatches.some(r => /p\s*=\s*(reject|quarantine)/i.test(r));
 
         out.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-            <span class="font-mono font-bold text-white">Domain: ${domain}</span>
+            <span class="font-mono font-bold text-white break-all">Domain: ${escapeHtml(domain)}</span>
             <span class="font-mono font-bold ${hasSpf && strictDmarc ? 'text-emerald-400' : 'text-amber-400'}">
               ${hasSpf && strictDmarc ? 'Protected Against Spoofing' : 'Partial / Weak Spoof Defense'}
             </span>
