@@ -144,8 +144,8 @@
   </section>
 
   <!-- Main Tool Workspace -->
-  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
-    <article class="reveal glass-card rounded-2xl p-6 sm:p-8">
+  <main class="mx-auto max-w-4xl px-4 py-10 sm:py-12 sm:px-6 space-y-8">
+    <article class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Safe Text-Only URL Inspector</span>
         <span class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-mono text-rose-300">Zero Connections Made</span>
@@ -154,26 +154,69 @@
       <div class="mt-6">
         <label for="urlInspectInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Paste a Suspicious Link Below</label>
         <div class="mt-2 flex flex-col sm:flex-row gap-2.5">
-          <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none transition" />
+          <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" onkeydown="if(event.key==='Enter'){inspectSuspiciousUrl();}" class="w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none transition" />
           <button type="button" onclick="inspectSuspiciousUrl()" class="shrink-0 rounded-xl bg-rose-600 px-6 py-3 text-xs font-bold text-white hover:bg-rose-500 transition shadow-md shadow-rose-950/40">
             Inspect Link
           </button>
         </div>
       </div>
 
-      <div id="urlInspectOutput" class="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-5 text-xs sm:text-sm text-slate-300 space-y-2">
+      <div id="urlInspectOutput" class="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-5 text-xs sm:text-sm text-slate-300 space-y-2 break-words">
         <div class="font-mono text-slate-400">Paste any link above. Your browser inspects the text only—no connection is made to the website.</div>
       </div>
 
-      <div class="mt-6 rounded-xl border border-slate-800/90 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <div class="mt-6 rounded-xl border border-slate-800/90 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed break-words">
         <strong class="text-rose-400">Quick Rule:</strong> In a link like <code class="text-white">bank.com.verify-login.xyz</code>, the actual website is <code class="text-white">verify-login.xyz</code>—not the bank. Always read the last two parts right before the first single slash <code class="text-white">/</code>.
       </div>
     </article>
 
-    <!-- Bottom Navigation Card -->
-    <section class="reveal glass-card rounded-2xl p-6 border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-      <a href="/sender-check" class="text-amber-400 hover:underline">← Previous: Fake Email Sender &amp; Call Guard</a>
-      <a href="/cipher-lab" class="text-sky-400 hover:underline">Next Tool: Cipher Lab &amp; Secret Encoder →</a>
+    <!-- How Phishing Links Trick People -->
+    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-amber-500/20">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">What to Watch For</span>
+      <h2 class="mt-1.5 text-xl font-bold text-white">3 Classic Link Tricks Used in Scams</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3 text-xs text-slate-300 leading-relaxed">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <div class="font-mono font-bold text-rose-400">1. Subdomain Masking</div>
+          <p class="mt-1.5">Attackers put a trusted brand name at the front of a long address (<code class="text-slate-200">support-login.scam-site.com</code>) so rushed readers stop looking before the real domain.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <div class="font-mono font-bold text-amber-400">2. Urgent "Account Locked" Bait</div>
+          <p class="mt-1.5">Fake delivery, bank, or social-media alerts push you to act fast before checking whether the message came from an official channel.</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <div class="font-mono font-bold text-cyan-400">3. Open the App Directly Instead</div>
+          <p class="mt-1.5">When in doubt, ignore the link in a text or email and open the official banking or shopping app yourself.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs font-mono">
+        <a href="/sender-check" class="text-amber-400 hover:underline">← Previous: Fake Email Sender &amp; Call Guard</a>
+        <a href="/cipher-lab" class="text-sky-400 hover:underline">Next Tool: Cipher Lab &amp; Secret Encoder →</a>
+      </div>
+    </section>
+
+    <!-- Suggested Pages Next -->
+    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-rose-500/25">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-400">Suggested Pages Next</span>
+      <h2 class="mt-1.5 text-xl font-bold text-white">Related Guides &amp; Safety Tools</h2>
+      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+        <a href="/guide-phishing" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-amber-400">GUIDE 04</div>
+          <div class="mt-1 text-sm font-bold text-white">Spotting Fake Links, Phishing &amp; Scams →</div>
+        </a>
+        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-cyan-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Emails &amp; Calls →</div>
+        </a>
+        <a href="/guide-money" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-emerald-400">GUIDE 08</div>
+          <div class="mt-1 text-sm font-bold text-white">Protecting Bank Transfers &amp; Payments →</div>
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-violet-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -192,6 +235,7 @@
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -209,18 +253,28 @@
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function inspectSuspiciousUrl() {
-      let raw = document.getElementById('urlInspectInput').value.trim();
+      const rawInput = document.getElementById('urlInspectInput').value.trim();
+      let candidate = rawInput;
       const out = document.getElementById('urlInspectOutput');
-      if (!raw) {
+      if (!candidate) {
         out.innerHTML = '<span class="text-amber-400">Paste a link above to inspect its true destination safely.</span>';
         return;
       }
-      if (!/^https?:\/\//i.test(raw)) raw = 'http://' + raw;
+      if (!/^https?:\/\//i.test(candidate)) candidate = 'http://' + candidate;
 
       let parsed;
       try {
-        parsed = new URL(raw);
+        parsed = new URL(candidate);
       } catch (e) {
         out.innerHTML = '<span class="text-rose-400">Malformed URL. Please paste a valid web link.</span>';
         return;
@@ -230,23 +284,26 @@
       const flags = [];
 
       if (parsed.protocol === 'http:') flags.push('Uses unencrypted HTTP instead of locked HTTPS.');
-      if (host.startsWith('xn--') || host.includes('.xn--')) flags.push('Uses lookalike international characters designed to imitate a familiar brand name.');
+      if (host.startsWith('xn--') || host.includes('.xn--')) flags.push('Uses lookalike international characters (Punycode) designed to imitate a familiar brand name.');
       if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Uses a raw IP address instead of a registered domain name.');
-      if (raw.includes('@')) flags.push('Contains an "@" symbol inside the URL—browsers ignore everything before "@" to hide the real site.');
+      if (parsed.username || rawInput.includes('@')) {
+        const prefixNote = parsed.username ? ` (text before "@" reads "${escapeHtml(parsed.username)}")` : '';
+        flags.push(`Contains an "@" symbol inside the link${prefixNote}—browsers ignore everything before "@" to hide the real destination host.`);
+      }
       if (host.split('.').length >= 4) flags.push('Deeply nested subdomains—inspect the last two domain segments carefully for brand spoofing.');
 
       const shorteners = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','cutt.ly','rb.gy'];
       if (shorteners.includes(host)) flags.push('Uses a link shortener that conceals the real destination until opened.');
 
       const riskyTlds = ['.xyz','.top','.click','.gq','.tk','.ml','.zip','.mov','.work'];
-      if (riskyTlds.some(tld => host.endsWith(tld))) flags.push(`Uses (${host.slice(host.lastIndexOf('.'))}), a domain ending frequently seen in disposable scam links.`);
+      if (riskyTlds.some(tld => host.endsWith(tld))) flags.push(`Uses (${escapeHtml(host.slice(host.lastIndexOf('.')))}), a domain ending frequently seen in disposable scam links.`);
 
       const statusColor = flags.length === 0 ? 'text-emerald-400' : (flags.length === 1 ? 'text-amber-400' : 'text-rose-400');
       const statusText = flags.length === 0 ? 'No Structural Red Flags Found' : `${flags.length} Warning Signal${flags.length > 1 ? 's' : ''} Detected`;
 
       out.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-          <span class="font-mono font-bold text-white truncate max-w-[65%]">Host: ${host}</span>
+          <span class="font-mono font-bold text-white break-all">Destination Host: ${escapeHtml(host)}</span>
           <span class="font-mono font-bold ${statusColor}">${statusText}</span>
         </div>
         ${flags.length
