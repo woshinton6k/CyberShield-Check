@@ -163,9 +163,9 @@
     <div class="grid gap-8 lg:grid-cols-12">
 
       <!-- Sticky Sidebar -->
-      <aside class="lg:col-span-4">
-        <div class="sticky top-24 space-y-6">
-          <div class="glass-card rounded-2xl p-5">
+      <aside class="lg:col-span-4 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="glass-card min-w-0 rounded-2xl p-5 break-words">
             <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapters in This Guide</div>
             <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
               <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">1. Key + Security Badge Mental Model</a>
@@ -179,7 +179,7 @@
             </nav>
           </div>
 
-          <div class="glass-card rounded-2xl p-5 border-emerald-500/25">
+          <div class="glass-card min-w-0 rounded-2xl p-5 border-emerald-500/25 break-words">
             <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Audit Your Accounts</div>
             <p class="mt-2 text-xs text-slate-300 leading-relaxed">
               Take our 60-second Personal Cyber Safety Checkup to see how well your email, mobile number, and backups are guarded.
@@ -197,10 +197,10 @@
       </aside>
 
       <!-- Long-Form Masterclass Content -->
-      <article class="lg:col-span-8 space-y-8">
+      <article class="lg:col-span-8 min-w-0 space-y-8 break-words">
 
         <!-- Chapter 1 -->
-        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+        <section id="ch-1" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 01 • The Core Mental Model</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Needing Both a Key and a Security Badge</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -224,7 +224,7 @@
         </section>
 
         <!-- Chapter 2 -->
-        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+        <section id="ch-2" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 02 • How Authentication Works</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">The Three Ways a Website Proves You Are Really You</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -243,7 +243,7 @@
         </section>
 
         <!-- Chapter 3 -->
-        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+        <section id="ch-3" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 03 • Comparing Your Choices</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Five Types of Two-Step Login: From Good to Unbeatable</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -297,7 +297,7 @@
         </section>
 
         <!-- Chapter 4 -->
-        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-violet-500/25">
+        <section id="ch-4" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-violet-500/25">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 04 • Modern Defense</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Why Passkeys Are Changing Online Login Forever</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -308,15 +308,14 @@
               <strong>Passkeys</strong> solve that problem completely. When you set up a passkey on your phone or computer (supported by Google, Apple, Microsoft, PayPal, WhatsApp, GitHub, and many banks), your device creates a mathematical pair of keys: a public key stored by the real website, and a private key locked inside your device's security chip behind your fingerprint or screen PIN.
             </p>
             <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
-              <li><strong>Domain-Bound Protection:</strong> Your phone checks the exact official web address automatically. If you accidentally click a lookalike link such as <code class="text-rose-300">g00gle-verify.com</code>, your passkey simply refuses to appear—making phishing pages powerless.</li>
+              <li><strong>Domain-Bound Protection:</strong> Your phone checks the exact official web address automatically. If you accidentally click a lookalike link such as <code class="text-rose-300 break-all">g00gle-verify.com</code>, your passkey simply refuses to appear—making phishing pages powerless.</li>
               <li><strong>No Codes to Type or Steal:</strong> Because there is no password or 6-digit number typed onto the screen, there is nothing for a fake form to capture or a data breach to leak.</li>
               <li><strong>Fast Everyday Sign-In:</strong> You touch your fingerprint sensor or unlock your screen, and you are signed in within two seconds.</li>
             </ul>
           </div>
         </section>
-
         <!-- Chapter 5 -->
-        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
+        <section id="ch-5" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 05 • Real-Life Scenario</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Why Your Primary Email Inbox Is the Master Key Ring</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -339,7 +338,7 @@
         </section>
 
         <!-- Chapter 6 -->
-        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
+        <section id="ch-6" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 06 • Scam Watch</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Three Two-Step Login Traps Scammers Use</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -364,7 +363,7 @@
         </section>
 
         <!-- Chapter 7 -->
-        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+        <section id="ch-7" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 07 • Disaster Prevention</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">How to Make Sure You Never Lock Yourself Out</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -383,7 +382,7 @@
         </section>
 
         <!-- Chapter 8 -->
-        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/30">
+        <section id="ch-8" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/30">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 08 • Priority Rollout Checklist</span>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Your 15-Minute Two-Step Login Rollout Checklist</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -400,7 +399,7 @@
         </section>
 
         <!-- Suggested Pages Strip -->
-        <section class="reveal glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/25">
+        <section class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 border-emerald-500/25">
           <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Suggested Pages Next</div>
           <h2 class="mt-1 text-xl font-bold text-white">Continue Learning &amp; Testing</h2>
           <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -450,11 +449,23 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const bar = document.getElementById('readProgressBar');
+      const revealEls = document.querySelectorAll('.reveal');
+
+      const showVisible = () => {
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+            el.classList.add('visible');
+          }
+        });
+      };
+
       window.addEventListener('scroll', () => {
-        if (!bar) return;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-        bar.style.width = pct + '%';
+        if (bar) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          bar.style.width = pct + '%';
+        }
+        showVisible();
       }, { passive: true });
 
       const observer = new IntersectionObserver((entries) => {
@@ -464,8 +475,10 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      }, { threshold: 0.05 });
+
+      revealEls.forEach(el => observer.observe(el));
+      showVisible();
     });
   </script>
 </body>
