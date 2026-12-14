@@ -292,4 +292,316 @@
           }
         ],
         guideUrl: "/guide-phishing",
-        guideLabel: "
+        guideLabel: "Read Guide 04: Fake Links & Alerts →"
+      },
+      {
+        category: "Topic: Two-Step Login & Codes (Guide 02)",
+        title: "Friend's Account Asks for a 6-Digit Login Code",
+        signal: "CHAT SIGNAL: Hey! Sorry to bother you—I got locked out of my account and my reset code went to your phone by mistake. Please send the 6-digit code right away!",
+        choices: [
+          {
+            text: "Send the 6-digit code quickly to help them get back in.",
+            correct: false,
+            explanation: "Breach! When someone triggers a login or password reset using your phone number or email, that 6-digit code is the key to YOUR account—even if the message looks like a friend."
+          },
+          {
+            text: "Do not share the code, and call your friend on their regular voice number to check if their account was hacked.",
+            correct: true,
+            explanation: "Shields holding! Friends' hacked accounts are commonly used to ask for verification codes. Calling them on a separate line confirms the truth safely."
+          },
+          {
+            text: "Send only the first three digits of the code.",
+            correct: false,
+            explanation: "Never share any part of a one-time login or recovery code with anyone."
+          }
+        ],
+        guideUrl: "/guide-2fa",
+        guideLabel: "Read Guide 02: Two-Step Login & Codes →"
+      },
+      {
+        category: "Topic: Passwords & Passphrases (Guide 01)",
+        title: "Password Reuse Warning Across Multiple Accounts",
+        signal: "SYSTEM SCAN: You have used the same 7-character password ('BlueCat9') on your email, shopping site, and cloud backup.",
+        choices: [
+          {
+            text: "Keep using it—it already has a capital letter and a number.",
+            correct: false,
+            explanation: "Short passwords and reused passwords are among the easiest ways attackers take over multiple accounts after a single website breach."
+          },
+          {
+            text: "Switch to a long, unique 4-word passphrase for each key account and store them in a password manager.",
+            correct: true,
+            explanation: "Strong perimeter! Long, unique passphrases dramatically increase guess time, and unique passwords per account prevent one leak from unlocking everything else."
+          },
+          {
+            text: "Change 'BlueCat9' to 'BlueCat10' on all three accounts.",
+            correct: false,
+            explanation: "Small number bumps on a short password are still quick to guess and leave all three accounts linked."
+          }
+        ],
+        guideUrl: "/guide-passwords",
+        guideLabel: "Read Guide 01: Strong Passwords & Passphrases →"
+      },
+      {
+        category: "Topic: Firewalls & Exposure (Guide 03)",
+        title: "Unneeded Remote Access Port Left Open on Device",
+        signal: "PERIMETER RADAR: An external network scanner probes an open management port on your local workstation.",
+        choices: [
+          {
+            text: "Keep host and router firewalls enabled and close unused ports or services you do not need.",
+            correct: true,
+            explanation: "Gate locked! A firewall filters unwanted incoming traffic, and closing unused ports shrinks what outsiders can reach in the first place."
+          },
+          {
+            text: "Turn off the device firewall so apps connect without pop-ups.",
+            correct: false,
+            explanation: "Disabling your firewall removes an essential layer of network protection."
+          },
+          {
+            text: "Assume your firewall alone will stop you from clicking a bad download.",
+            correct: false,
+            explanation: "Firewalls watch network traffic, but they cannot stop you from willingly running a risky file or entering your password on a fake page."
+          }
+        ],
+        guideUrl: "/guide-firewall",
+        guideLabel: "Read Guide 03: How Firewalls Protect Devices →"
+      },
+      {
+        category: "Topic: SIM-Swap & Call Defense (Guide 05)",
+        title: "Sudden Loss of Mobile Service & Strange Call Alert",
+        signal: "CARRIER ANOMALY: Your phone loses cellular signal unexpectedly while a message mentions call forwarding changes.",
+        choices: [
+          {
+            text: "Ignore it—phone towers drop signal sometimes.",
+            correct: false,
+            explanation: "Sudden signal loss paired with account or forwarding alerts can be an early sign of a SIM-swap or call-forwarding hijack."
+          },
+          {
+            text: "Check call forwarding (such as dialing *#21#), contact your mobile carrier directly, and switch critical logins off SMS codes where possible.",
+            correct: true,
+            explanation: "Well played! Checking call forwarding, contacting your carrier immediately, and using an authenticator app or passkey helps block attackers from hijacking SMS codes."
+          },
+          {
+            text: "Tap an unverified 'Restore Signal' link sent via direct message.",
+            correct: false,
+            explanation: "Never trust unverified links claiming to fix carrier or account issues."
+          }
+        ],
+        guideUrl: "/guide-sim",
+        guideLabel: "Read Guide 05: SIM-Swap & Call Defense →"
+      },
+      {
+        category: "Topic: Home & Public Wi-Fi (Guide 06)",
+        title: "Open Airport Wi-Fi vs. Encrypted Connection",
+        signal: "WI-FI SCANNER: Two networks appear at the terminal: 'Free_Airport_VIP_NoPass' (open) and your own mobile hotspot with a strong password.",
+        choices: [
+          {
+            text: "Connect to the open network and immediately log into your bank and email.",
+            correct: false,
+            explanation: "Open public Wi-Fi networks are less secure, and rogue hotspots with convincing names can try to intercept traffic."
+          },
+          {
+            text: "Use your personal password-protected hotspot (or trusted cellular data) for sensitive logins, and ensure sites use HTTPS.",
+            correct: true,
+            explanation: "Clean jump! Avoiding open Wi-Fi for sensitive accounts and using a trusted network keeps your session much safer."
+          },
+          {
+            text: "Set your home router's admin password to 'admin123' so you never forget it.",
+            correct: false,
+            explanation: "Default or weak router admin passwords make it easy for anyone on the network to tamper with router settings."
+          }
+        ],
+        guideUrl: "/guide-wifi",
+        guideLabel: "Read Guide 06: Home & Public Wi-Fi Safety →"
+      },
+      {
+        category: "Topic: AI Photos, Videos & Voice Clones (Guide 07)",
+        title: "Urgent Voice Note Asking for Emergency Transfer",
+        signal: "AUDIO ALERT: A voice clip sounding like a family member urgently asks you to send money right now and says not to call around.",
+        choices: [
+          {
+            text: "Send the money immediately because the voice sounds familiar.",
+            correct: false,
+            explanation: "AI voice cloning can imitate familiar voices from short clips, and scammers invent emergencies to rush you past verification."
+          },
+          {
+            text: "Pause, hang up or ignore pressure, and call the family member back on a number you already know—or use a pre-agreed family safe word.",
+            correct: true,
+            explanation: "Sharp instinct! Verifying on a known number or checking a family safe word quickly exposes voice-clone scams."
+          },
+          {
+            text: "Post the urgent request publicly without checking whether it is real.",
+            correct: false,
+            explanation: "Always verify sensitive or urgent claims before amplifying or acting on them."
+          }
+        ],
+        guideUrl: "/guide-deepfakes",
+        guideLabel: "Read Guide 07: AI Photos, Videos & Voice Clones →"
+      },
+      {
+        category: "Topic: Online Money & 3-2-1 Backups (Guide 08)",
+        title: "Rushed Payment Request & Single Copy of Important Files",
+        signal: "SYSTEM AUDIT: All your important photos and documents live on one laptop, and a 'limited-time' payment link pushes you to pay fast.",
+        choices: [
+          {
+            text: "Pay quickly to catch the offer and keep all files on that one laptop.",
+            correct: false,
+            explanation: "Rushed payments increase scam risk, and relying on a single device leaves irreplaceable files vulnerable to hardware failure, theft, or ransomware."
+          },
+          {
+            text: "Slow down and verify payment details independently, separate spending from savings, and follow the 3-2-1 backup habit.",
+            correct: true,
+            explanation: "Mission complete! Separating spending from savings, verifying payment requests carefully, and keeping 3 copies of important data on 2 types of media with 1 off-site copy protects your money and files."
+          },
+          {
+            text: "Store your main savings and daily spending in the exact same account with no alerts turned on.",
+            correct: false,
+            explanation: "Separating daily spending from savings and enabling alerts adds helpful friction against unauthorized transfers."
+          }
+        ],
+        guideUrl: "/guide-money",
+        guideLabel: "Read Guide 08: Online Money & 3-2-1 Backups →"
+      }
+    ];
+
+    let currentIdx = 0;
+    let shield = 100;
+    let score = 0;
+    let answered = false;
+
+    function getRank(s, sh) {
+      if (s === missions.length && sh >= 85) return "Cyber Commander";
+      if (s >= 6 && sh >= 60) return "Shield Vanguard";
+      if (s >= 4) return "Defense Specialist";
+      return "Cadet";
+    }
+
+    function updateHud() {
+      document.getElementById("hudMission").textContent = `${Math.min(currentIdx + 1, missions.length)} / ${missions.length}`;
+      document.getElementById("hudShield").textContent = `${shield}%`;
+      document.getElementById("hudScore").textContent = `${score}`;
+      document.getElementById("hudRank").textContent = getRank(score, shield);
+
+      const bar = document.getElementById("shieldBar");
+      bar.style.width = `${Math.max(0, Math.min(100, shield))}%`;
+    }
+
+    function renderMission() {
+      answered = false;
+      const m = missions[currentIdx];
+      updateHud();
+
+      document.getElementById("missionTag").textContent = `SIGNAL 0${currentIdx + 1} • INCOMING TRANSMISSION`;
+      document.getElementById("missionCategory").textContent = m.category;
+      document.getElementById("missionTitle").textContent = m.title;
+      document.getElementById("missionSignal").textContent = m.signal;
+      document.getElementById("feedbackBox").classList.add("hidden");
+
+      const container = document.getElementById("choicesContainer");
+      container.innerHTML = "";
+
+      m.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full rounded-xl border border-slate-700 bg-slate-950/90 p-4 text-left text-xs sm:text-sm text-slate-200 hover:border-fuchsia-400 hover:bg-slate-900 transition cursor-pointer";
+        btn.innerHTML = `<span class="font-mono font-bold text-fuchsia-400 mr-2">[${String.fromCharCode(65 + idx)}]</span> ${choice.text}`;
+        btn.onclick = () => handleChoice(idx, btn);
+        container.appendChild(btn);
+      });
+
+      document.getElementById("nextMissionBtn").textContent =
+        currentIdx === missions.length - 1 ? "View Final Debrief →" : "Next Signal →";
+    }
+
+    function handleChoice(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const m = missions[currentIdx];
+      const chosen = m.choices[idx];
+      const allBtns = document.querySelectorAll("#choicesContainer button");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove("hover:border-fuchsia-400", "hover:bg-slate-900", "cursor-pointer");
+        if (m.choices[i].correct) {
+          b.classList.add("border-emerald-400", "bg-emerald-500/15", "text-emerald-100");
+        } else if (i === idx) {
+          b.classList.add("border-rose-500", "bg-rose-500/15", "text-rose-200");
+        } else {
+          b.classList.add("opacity-60");
+        }
+      });
+
+      const fbBox = document.getElementById("feedbackBox");
+      const fbTitle = document.getElementById("feedbackTitle");
+      const fbText = document.getElementById("feedbackText");
+      const fbLink = document.getElementById("feedbackGuideLink");
+
+      fbBox.classList.remove("hidden");
+
+      if (chosen.correct) {
+        score += 1;
+        shield = Math.min(100, shield + 5);
+        fbBox.className = "mt-6 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-4 text-xs sm:text-sm leading-relaxed";
+        fbTitle.className = "font-mono font-bold uppercase text-emerald-400";
+        fbTitle.textContent = "✓ Threat Neutralized (+1 Blocked)";
+      } else {
+        shield = Math.max(0, shield - 20);
+        fbBox.className = "mt-6 rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-xs sm:text-sm leading-relaxed";
+        fbTitle.className = "font-mono font-bold uppercase text-rose-400";
+        fbTitle.textContent = "⚠ Shield Hit (-20% Integrity)";
+      }
+
+      fbText.textContent = chosen.explanation;
+      fbLink.href = m.guideUrl;
+      fbLink.textContent = m.guideLabel;
+      updateHud();
+    }
+
+    function nextMission() {
+      currentIdx += 1;
+      if (currentIdx < missions.length) {
+        renderMission();
+      } else {
+        showDebrief();
+      }
+    }
+
+    function showDebrief() {
+      document.getElementById("missionBox").classList.add("hidden");
+      document.getElementById("debriefBox").classList.remove("hidden");
+
+      const rank = getRank(score, shield);
+      document.getElementById("finalScore").textContent = `${score} / ${missions.length}`;
+      document.getElementById("finalShield").textContent = `${shield}%`;
+      document.getElementById("finalRank").textContent = rank;
+      document.getElementById("hudMission").textContent = `${missions.length} / ${missions.length}`;
+
+      const heading = document.getElementById("debriefHeading");
+      const summary = document.getElementById("debriefSummary");
+
+      if (score >= 7) {
+        heading.textContent = `Outstanding Defense — ${rank}!`;
+        summary.textContent = "You spotted almost every phishing link, code trap, Wi-Fi risk, and voice-clone scam under pressure. Keep practicing these habits in daily life and explore the linked guides for deeper checklists.";
+      } else if (score >= 4) {
+        heading.textContent = `Solid Foundation — ${rank}`;
+        summary.textContent = "You blocked several key threats and kept your deck running. Review the guides for any scenarios where your shield took a hit so those habits become automatic.";
+      } else {
+        heading.textContent = `Training Complete — ${rank}`;
+        summary.textContent = "Every simulation is a safe place to make mistakes before real threats happen. Walk through our plain-English guides and replay the deck whenever you want a refresher.";
+      }
+    }
+
+    function restartSimulation() {
+      currentIdx = 0;
+      shield = 100;
+      score = 0;
+      answered = false;
+      document.getElementById("debriefBox").classList.add("hidden");
+      document.getElementById("missionBox").classList.remove("hidden");
+      renderMission();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderMission);
+  </script>
