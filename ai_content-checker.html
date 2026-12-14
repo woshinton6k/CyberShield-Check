@@ -87,7 +87,7 @@
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
@@ -106,7 +106,7 @@
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
         <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
-        <a href="/contact" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
@@ -137,21 +137,21 @@
   </section>
 
   <!-- 4 DEDICATED CHECKER STATIONS -->
-  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
+  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 space-y-10">
 
     <!-- ==================== 1. PHOTO CHECKER ==================== -->
-    <section id="station-photo" class="glass-card rounded-2xl p-6 sm:p-8 border-violet-500/30">
+    <section id="station-photo" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/30">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-        <div>
+        <div class="min-w-0">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Station 01 • Image Forensics</span>
-          <h2 class="mt-1 text-2xl font-bold text-white">Photo AI &amp; Originality Checker</h2>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Photo AI &amp; Originality Checker</h2>
         </div>
         <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
           Metadata + Pixel &amp; Noise Scan
         </span>
       </div>
 
-      <label for="photoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-7 text-center hover:border-violet-400 transition">
+      <label for="photoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-violet-400 transition">
         <span class="text-sm font-bold text-white">Upload or Drop a Photo Here</span>
         <span class="mt-1 text-xs text-slate-400">JPG, JPEG, PNG, WEBP, GIF • Analyzed locally in your browser</span>
         <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="analyzePhoto(this.files[0])" />
@@ -159,26 +159,26 @@
 
       <div id="photoResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
             <div id="photoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-violet-300">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Image Dimensions</div>
             <div id="photoDims" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
-            <div id="photoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+            <div id="photoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">AI vs. Original Signal</div>
             <div id="photoScoreBarText" class="mt-1 font-mono text-sm font-bold text-white">-</div>
           </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[200px]">
+          <div class="md:col-span-5 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[200px]">
             <img id="photoPreviewImg" src="" alt="Uploaded photo preview" class="max-h-60 rounded-lg object-contain" />
           </div>
-          <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950 p-5">
+          <div class="md:col-span-7 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
             <div class="font-mono text-xs font-bold uppercase text-violet-400">Detailed Photo Clues</div>
             <ul id="photoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
@@ -187,18 +187,18 @@
     </section>
 
     <!-- ==================== 2. AUDIO CHECKER ==================== -->
-    <section id="station-audio" class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/30">
+    <section id="station-audio" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/30">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-        <div>
+        <div class="min-w-0">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Station 02 • Voice &amp; Sound Forensics</span>
-          <h2 class="mt-1 text-2xl font-bold text-white">Audio AI Voice &amp; Originality Checker</h2>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Audio AI Voice &amp; Originality Checker</h2>
         </div>
         <span class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] text-cyan-300">
           Header + Waveform &amp; Silence Scan
         </span>
       </div>
 
-      <label for="audioInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/40 bg-slate-950/80 p-7 text-center hover:border-cyan-400 transition">
+      <label for="audioInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-cyan-400 transition">
         <span class="text-sm font-bold text-white">Upload or Drop an Audio File Here</span>
         <span class="mt-1 text-xs text-slate-400">MP3, WAV, OGG, M4A, WEBM • Analyzed locally via Web Audio API</span>
         <input id="audioInput" type="file" accept="audio/*" class="hidden" onchange="analyzeAudio(this.files[0])" />
@@ -206,16 +206,16 @@
 
       <div id="audioResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
             <div id="audioVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-cyan-300">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Duration &amp; Sample Rate</div>
             <div id="audioSpecs" class="mt-1 font-mono text-sm font-bold text-emerald-300">-</div>
-            <div id="audioFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+            <div id="audioFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Silence / Floor Profile</div>
             <div id="audioFloorText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
           </div>
@@ -225,7 +225,7 @@
           <audio id="audioPlayer" controls class="w-full"></audio>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-950 p-5">
+        <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
           <div class="font-mono text-xs font-bold uppercase text-cyan-400">Detailed Audio Clues</div>
           <ul id="audioFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
         </div>
@@ -233,18 +233,18 @@
     </section>
 
     <!-- ==================== 3. VIDEO CHECKER ==================== -->
-    <section id="station-video" class="glass-card rounded-2xl p-6 sm:p-8 border-fuchsia-500/30">
+    <section id="station-video" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-fuchsia-500/30">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-        <div>
+        <div class="min-w-0">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-400">Station 03 • Motion &amp; Frame Forensics</span>
-          <h2 class="mt-1 text-2xl font-bold text-white">Video AI &amp; Originality Checker</h2>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Video AI &amp; Originality Checker</h2>
         </div>
         <span class="rounded-full border border-fuchsia-500/35 bg-fuchsia-500/10 px-3 py-1 font-mono text-[11px] text-fuchsia-300">
           Metadata + Multi-Frame Snapshot Scan
         </span>
       </div>
 
-      <label for="videoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-fuchsia-500/40 bg-slate-950/80 p-7 text-center hover:border-fuchsia-400 transition">
+      <label for="videoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-fuchsia-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-fuchsia-400 transition">
         <span class="text-sm font-bold text-white">Upload or Drop a Video File Here</span>
         <span class="mt-1 text-xs text-slate-400">MP4, WEBM, MOV • Samples frames locally in your browser</span>
         <input id="videoInput" type="file" accept="video/*" class="hidden" onchange="analyzeVideo(this.files[0])" />
@@ -252,27 +252,27 @@
 
       <div id="videoResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
             <div id="videoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-fuchsia-300">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Resolution &amp; Length</div>
             <div id="videoSpecs" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
-            <div id="videoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400">-</div>
+            <div id="videoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Frame Transition Check</div>
             <div id="videoMotionText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
           </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div class="md:col-span-6 rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-3">
+          <div class="md:col-span-6 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-3">
             <video id="videoPlayer" controls class="w-full max-h-56 rounded-lg bg-black"></video>
             <div id="videoFramesStrip" class="grid grid-cols-3 gap-2"></div>
           </div>
-          <div class="md:col-span-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+          <div class="md:col-span-6 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
             <div class="font-mono text-xs font-bold uppercase text-fuchsia-400">Detailed Video Clues</div>
             <ul id="videoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
@@ -281,13 +281,13 @@
     </section>
 
     <!-- ==================== 4. TEXT & PDF CHECKER ==================== -->
-    <section id="station-text-pdf" class="glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/30">
+    <section id="station-text-pdf" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/30">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-        <div>
+        <div class="min-w-0">
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Station 04 • Text &amp; Document Forensics</span>
-          <h2 class="mt-1 text-2xl font-bold text-white">Text &amp; PDF AI Writing Checker</h2>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Text &amp; PDF AI Writing Checker</h2>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <label for="docFileInput" class="cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
             Upload PDF / TXT
             <input id="docFileInput" type="file" accept=".pdf,.txt,application/pdf,text/plain" class="hidden" onchange="handleDocUpload(this.files[0])" />
@@ -298,9 +298,11 @@
         </div>
       </div>
 
-      <div id="docUploadStatus" class="mt-3 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-200"></div>
+      <div id="docUploadStatus" class="mt-3 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-200 break-words"></div>
 
-      <textarea id="textCheckerInput" rows="7" placeholder="Paste text here OR click 'Upload PDF / TXT' above to extract text from a document and check writing patterns..." oninput="updateTextStats()" class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+      <textarea id="textCheckerInput" rows="7" placeholder="Paste text here OR click 'Upload PDF / TXT' above to extract text from a document and check writing patterns..." oninput="updateTextStats()" class="mt-4 w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+
+      <div id="textNotice" class="hidden mt-3 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs font-mono text-amber-200 break-words"></div>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span id="textWordInfo" class="font-mono text-xs text-slate-400">0 words • 0 sentences</span>
@@ -314,7 +316,7 @@
         </div>
       </div>
 
-      <div id="textCheckerOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4">
+      <div id="textCheckerOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="font-mono text-xs uppercase text-slate-400">Verdict Indicator</div>
@@ -345,8 +347,8 @@
       </div>
     </section>
 
-    <!-- ==================== LAYMAN'S GUIDES (PART 1: GUIDES 1 & 2) ==================== -->
-    <section id="guides-section" class="space-y-8 pt-4">
+    <!-- ==================== LAYMAN'S GUIDES ==================== -->
+    <section id="guides-section" class="space-y-8 pt-2">
       <div class="text-center max-w-3xl mx-auto">
         <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Plain-English Step-by-Step Manual</span>
         <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">How Each Checker Works &amp; How to Spot Fake Content Yourself</h2>
@@ -356,9 +358,9 @@
       </div>
 
       <!-- Guide 1: Photo Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-8 border-violet-500/25 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-xl font-bold text-violet-300">Guide 1: How to Use the Photo Checker &amp; Spot AI Pictures</h3>
+      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/25 space-y-4 break-words">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-violet-300">Guide 1: How to Use the Photo Checker &amp; Spot AI Pictures</h3>
           <span class="font-mono text-xs text-slate-400">PHOTO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -387,9 +389,9 @@
       </article>
 
       <!-- Guide 2: Audio Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-xl font-bold text-cyan-300">Guide 2: How to Use the Audio Checker &amp; Spot Cloned Voices</h3>
+      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/25 space-y-4 break-words">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-cyan-300">Guide 2: How to Use the Audio Checker &amp; Spot Cloned Voices</h3>
           <span class="font-mono text-xs text-slate-400">AUDIO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -415,10 +417,11 @@
           </div>
         </div>
       </article>
+
       <!-- Guide 3: Video Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-8 border-fuchsia-500/25 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-xl font-bold text-fuchsia-300">Guide 3: How to Use the Video Checker &amp; Spot Deepfake Clips</h3>
+      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-fuchsia-500/25 space-y-4 break-words">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-fuchsia-300">Guide 3: How to Use the Video Checker &amp; Spot Deepfake Clips</h3>
           <span class="font-mono text-xs text-slate-400">VIDEO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -447,9 +450,9 @@
       </article>
 
       <!-- Guide 4: Text & PDF Checker -->
-      <article class="glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/25 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-xl font-bold text-emerald-300">Guide 4: How to Use the Text &amp; PDF Checker</h3>
+      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/25 space-y-4 break-words">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-emerald-300">Guide 4: How to Use the Text &amp; PDF Checker</h3>
           <span class="font-mono text-xs text-slate-400">TEXT &amp; PDF GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -477,6 +480,30 @@
       </article>
     </section>
 
+    <!-- Suggested Pages Next -->
+    <section class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/25">
+      <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Suggested Pages Next</span>
+      <h2 class="mt-1.5 text-xl font-bold text-white">Practice Scenarios &amp; Related Guides</h2>
+      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+        <a href="/sci-fi-lab" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-fuchsia-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-fuchsia-400">INTERACTIVE SIMULATOR</div>
+          <div class="mt-1 text-sm font-bold text-white">Sci-Fi Lab: Test Voice-Clone &amp; Scam Instincts →</div>
+        </a>
+        <a href="/guide-deepfakes" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-violet-400">GUIDE 07</div>
+          <div class="mt-1 text-sm font-bold text-white">Spotting AI Photos, Videos &amp; Cloned Voices →</div>
+        </a>
+        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-amber-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Email Domains &amp; Calls →</div>
+        </a>
+        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
+          <div class="font-mono text-[11px] font-bold text-emerald-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -494,7 +521,7 @@
         <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
         <a href="/about" class="hover:text-emerald-400 transition">About</a>
         <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="/contact" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -511,6 +538,19 @@
       'Canon', 'Nikon', 'SONY', 'FUJIFILM', 'Apple', 'iPhone', 'Samsung',
       'Pixel', 'Xiaomi', 'TECNO', 'Infinix', 'Exif', 'GPSLatitude', 'Make', 'Model'
     ];
+
+    let activePhotoUrl = '';
+    let activeAudioUrl = '';
+    let activeVideoUrl = '';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function formatBytes(b) {
       if (b < 1024) return b + ' B';
@@ -538,6 +578,7 @@
       const imgEl = document.getElementById('photoPreviewImg');
       const findingsEl = document.getElementById('photoFindings');
 
+      if (activePhotoUrl) URL.revokeObjectURL(activePhotoUrl);
       box.classList.remove('hidden');
       metaEl.textContent = `${file.type || 'image'} • ${formatBytes(file.size)}`;
       dimsEl.textContent = 'Scanning...';
@@ -548,6 +589,7 @@
       const camHits = [...new Set(CAMERA_KEYWORDS.filter(k => snippet.includes(k)))];
 
       const url = URL.createObjectURL(file);
+      activePhotoUrl = url;
       imgEl.src = url;
 
       imgEl.onload = () => {
@@ -555,7 +597,6 @@
         const h = imgEl.naturalHeight;
         dimsEl.textContent = `${w} × ${h} px`;
 
-        // Sample pixel variance & edge smoothness via offscreen canvas
         let aiPoints = 15;
         let origPoints = 15;
         const clues = [];
@@ -626,7 +667,7 @@
           verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
         }
 
-        findingsEl.innerHTML = clues.map(item => `<li>${item}</li>`).join('');
+        findingsEl.innerHTML = clues.map(item => `<li>${escapeHtml(item)}</li>`).join('');
       };
     }
 
@@ -641,12 +682,14 @@
       const playerEl = document.getElementById('audioPlayer');
       const findingsEl = document.getElementById('audioFindings');
 
+      if (activeAudioUrl) URL.revokeObjectURL(activeAudioUrl);
       box.classList.remove('hidden');
       metaEl.textContent = `${file.type || 'audio'} • ${formatBytes(file.size)}`;
       specsEl.textContent = 'Analyzing waveform...';
       findingsEl.innerHTML = '';
 
       const url = URL.createObjectURL(file);
+      activeAudioUrl = url;
       playerEl.src = url;
 
       const snippet = await readHeaderSnippet(file);
@@ -707,7 +750,7 @@
         verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
       }
 
-      findingsEl.innerHTML = clues.map(item => `<li>${item}</li>`).join('');
+      findingsEl.innerHTML = clues.map(item => `<li>${escapeHtml(item)}</li>`).join('');
     }
 
     // 3. VIDEO ANALYZER + MULTI-FRAME SNAPSHOTS
@@ -722,6 +765,7 @@
       const stripEl = document.getElementById('videoFramesStrip');
       const findingsEl = document.getElementById('videoFindings');
 
+      if (activeVideoUrl) URL.revokeObjectURL(activeVideoUrl);
       box.classList.remove('hidden');
       metaEl.textContent = `${file.type || 'video'} • ${formatBytes(file.size)}`;
       specsEl.textContent = 'Inspecting...';
@@ -734,6 +778,7 @@
       const camHits = [...new Set(CAMERA_KEYWORDS.filter(k => snippet.includes(k)))];
 
       const url = URL.createObjectURL(file);
+      activeVideoUrl = url;
       playerEl.src = url;
 
       const clues = [];
@@ -756,7 +801,6 @@
           clues.push(`Short runtime (${dur.toFixed(1)}s) matches common short AI video clip lengths.`);
         }
 
-        // Capture up to 3 frames at 20%, 50%, 80% of duration
         const probeVid = document.createElement('video');
         probeVid.src = url;
         probeVid.muted = true;
@@ -825,15 +869,26 @@
           verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
         }
 
-        findingsEl.innerHTML = clues.map(c => `<li>${c}</li>`).join('');
+        findingsEl.innerHTML = clues.map(c => `<li>${escapeHtml(c)}</li>`).join('');
       };
     }
 
     // 4. TEXT & PDF CHECKER
+    function showTextNotice(msg) {
+      const noticeEl = document.getElementById('textNotice');
+      noticeEl.textContent = msg;
+      noticeEl.classList.remove('hidden');
+    }
+
+    function hideTextNotice() {
+      document.getElementById('textNotice').classList.add('hidden');
+    }
+
     async function handleDocUpload(file) {
       if (!file) return;
       const statusEl = document.getElementById('docUploadStatus');
       const areaEl = document.getElementById('textCheckerInput');
+      hideTextNotice();
       statusEl.classList.remove('hidden');
       statusEl.textContent = `Reading ${file.name} locally...`;
 
@@ -876,6 +931,7 @@
       const el = document.getElementById('textCheckerInput');
       el.value = "In today's fast-paced digital landscape, protecting personal accounts is more crucial than ever. Furthermore, combining strong passphrases with two-step verification creates a seamless and robust security habit. By delving into everyday online safety practices, anyone can foster safer digital routines and navigate modern platforms with greater confidence.";
       document.getElementById('docUploadStatus').classList.add('hidden');
+      hideTextNotice();
       updateTextStats();
     }
 
@@ -883,6 +939,7 @@
       document.getElementById('textCheckerInput').value = '';
       document.getElementById('docUploadStatus').classList.add('hidden');
       document.getElementById('textCheckerOutput').classList.add('hidden');
+      hideTextNotice();
       updateTextStats();
     }
 
@@ -891,9 +948,10 @@
       const words = raw ? raw.split(/\s+/).filter(Boolean) : [];
 
       if (words.length < 20) {
-        alert('Please enter or upload at least 20 words so we can check writing patterns.');
+        showTextNotice('Please enter or upload at least 20 words so we can check writing patterns.');
         return;
       }
+      hideTextNotice();
 
       const sentences = raw.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
       const lengths = sentences.map(s => s.split(/\s+/).filter(Boolean).length);
@@ -955,7 +1013,7 @@
       }
 
       notes.push('Remember: Pattern scores are helpful indicators—always verify facts, quotes, and sources yourself.');
-      document.getElementById('textFindings').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+      document.getElementById('textFindings').innerHTML = notes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
       document.getElementById('textCheckerOutput').classList.remove('hidden');
     }
   </script>
