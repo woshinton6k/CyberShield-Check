@@ -28,17 +28,8 @@
       theme: {
         extend: {
           colors: {
-            slate: {
-              950: '#070b14',
-              900: '#0d1322',
-              850: '#121a2e',
-              800: '#19233c'
-            },
-            emerald: {
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669'
-            }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -50,73 +41,69 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.15) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.13) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.10) 0%, rgba(7, 11, 20, 0) 60%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.18);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.8);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(52, 211, 153, 0.35);
+    .surface-panel:hover {
+      border-color: rgba(16, 185, 129, 0.35);
     }
-
+    .section-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
     .cipher-pill {
       transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
     .cipher-pill:hover {
       transform: translateY(-2px);
     }
-
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-
     button:active, a:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="text-cyan-400 font-semibold transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="text-emerald-400 font-semibold transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -130,55 +117,55 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-cyan-400 font-semibold">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-fuchsia-400">Sci-Fi Lab</a>
-        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="hero-glow relative border-b border-slate-800/70 py-12 sm:py-16">
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
     <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
       <div class="mb-4 flex flex-wrap items-center justify-center gap-3">
-        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
           100% Browser-Based • Exact Encrypt &amp; Decrypt
         </span>
 
         <!-- Sound Toggle Button -->
-        <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-1.5 text-xs font-mono font-semibold text-cyan-300 hover:bg-cyan-500/20 transition cursor-pointer">
+        <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-mono font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">
           <span id="soundIcon">🔊</span>
           <span id="soundLabel">Sound FX: ON</span>
         </button>
       </div>
 
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        Cipher Lab: Encrypt &amp; Decrypt <span class="text-emerald-400">Simply</span> &amp; <span class="text-cyan-400">Clearly</span>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.15]">
+        Cipher Lab: Encrypt &amp; Decrypt <span class="text-emerald-400">Simply &amp; Clearly</span>
       </h1>
-      <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-lg text-slate-300 leading-relaxed">
-        Scramble any text with easy, colorful ciphers—and when you decrypt it with the exact same setting, you get back the <strong>exact text you wrote</strong>, including spaces, numbers, capital letters, and punctuation, without anything extra added.
+      <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Scramble any text with classic ciphers—and when you decrypt it with the exact same setting, you get back the <strong class="text-white">exact text you wrote</strong>, including spaces, numbers, capital letters, and punctuation, without anything extra added.
       </p>
     </div>
   </section>
 
   <!-- Main Tool Workspace -->
-  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 space-y-10">
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
 
     <div class="grid gap-8 lg:grid-cols-12">
 
       <!-- Main Encrypt & Decrypt Deck -->
-      <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 lg:col-span-7 flex flex-col justify-between">
+      <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8 lg:col-span-7 flex flex-col justify-between">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="activeCipherBadge" class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <span id="activeCipherBadge" class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
               ● Caesar Shift Cipher
             </span>
-            <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-mono text-cyan-300">
+            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-[11px] font-mono text-slate-300">
               Exact Round-Trip • Zero Extra Text
             </span>
           </div>
@@ -188,27 +175,27 @@
             Type anything in the box below. Letters shift cleanly according to your chosen cipher while spaces, numbers, and punctuation stay in place—so decrypting restores your exact original text.
           </p>
 
-          <!-- Colorful Cipher Picker -->
+          <!-- Cipher Picker -->
           <div class="mt-5">
             <span class="block text-xs font-semibold uppercase tracking-wider text-slate-300">1. Pick a Cipher</span>
             <div class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs font-bold">
-              <button type="button" data-cipher="caesar" onclick="selectCipher('caesar')" class="cipher-tab cipher-pill min-w-0 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 px-3 py-2.5 text-left text-emerald-200 cursor-pointer">
+              <button type="button" data-cipher="caesar" onclick="selectCipher('caesar')" class="cipher-tab cipher-pill min-w-0 rounded-lg border-2 border-emerald-400 bg-emerald-500/15 px-3 py-2.5 text-left text-white cursor-pointer">
                 <span class="block text-emerald-400">● Caesar Shift</span>
                 <span class="block text-[11px] font-normal text-slate-300">Step 1–25</span>
               </button>
 
-              <button type="button" data-cipher="atbash" onclick="selectCipher('atbash')" class="cipher-tab cipher-pill min-w-0 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2.5 text-left text-slate-200 hover:border-cyan-400/60 cursor-pointer">
-                <span class="block text-cyan-400">● Atbash Mirror</span>
+              <button type="button" data-cipher="atbash" onclick="selectCipher('atbash')" class="cipher-tab cipher-pill min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-slate-200 hover:border-slate-500 cursor-pointer">
+                <span class="block text-white">● Atbash Mirror</span>
                 <span class="block text-[11px] font-normal text-slate-400">A↔Z flip</span>
               </button>
 
-              <button type="button" data-cipher="vigenere" onclick="selectCipher('vigenere')" class="cipher-tab cipher-pill min-w-0 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2.5 text-left text-slate-200 hover:border-violet-400/60 cursor-pointer">
-                <span class="block text-violet-400">● Vigenère Key</span>
+              <button type="button" data-cipher="vigenere" onclick="selectCipher('vigenere')" class="cipher-tab cipher-pill min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-slate-200 hover:border-slate-500 cursor-pointer">
+                <span class="block text-white">● Vigenère Key</span>
                 <span class="block text-[11px] font-normal text-slate-400">Word lock</span>
               </button>
 
-              <button type="button" data-cipher="rot13" onclick="selectCipher('rot13')" class="cipher-tab cipher-pill min-w-0 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2.5 text-left text-slate-200 hover:border-amber-400/60 cursor-pointer">
-                <span class="block text-amber-400">● ROT13 Flip</span>
+              <button type="button" data-cipher="rot13" onclick="selectCipher('rot13')" class="cipher-tab cipher-pill min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-slate-200 hover:border-slate-500 cursor-pointer">
+                <span class="block text-white">● ROT13 Flip</span>
                 <span class="block text-[11px] font-normal text-slate-400">13-letter hop</span>
               </button>
             </div>
@@ -218,7 +205,7 @@
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
             <div class="min-w-0">
               <label for="cipherMode" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">2. Mode</label>
-              <select id="cipherMode" onchange="playClickSound(); runLab();" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none">
+              <select id="cipherMode" onchange="playClickSound(); runLab();" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none">
                 <option value="encrypt">Encrypt Text</option>
                 <option value="decrypt">Decrypt Text</option>
               </select>
@@ -226,31 +213,31 @@
 
             <!-- Caesar Shift Control -->
             <div id="ctrl-caesar" class="min-w-0">
-              <label for="caesarShift" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300">3. Shift Number (1–25)</label>
+              <label for="caesarShift" class="block text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Shift Number (1–25)</label>
               <div class="mt-1.5 flex items-center gap-3">
                 <input id="caesarRange" type="range" min="1" max="25" value="6" oninput="syncShiftFromRange()" class="w-full min-w-0 accent-emerald-400 cursor-pointer" />
-                <input id="caesarShift" type="number" min="1" max="25" value="6" oninput="syncShiftFromInput()" class="w-20 shrink-0 rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-center font-mono text-sm font-bold text-emerald-300 focus:border-emerald-500 focus:outline-none" />
+                <input id="caesarShift" type="number" min="1" max="25" value="6" oninput="syncShiftFromInput()" class="w-20 shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-center font-mono text-sm font-bold text-emerald-400 focus:border-emerald-500 focus:outline-none" />
               </div>
             </div>
 
             <!-- Vigenere Keyword Control -->
             <div id="ctrl-vigenere" class="hidden min-w-0">
-              <label for="vigenereKeyword" class="block text-xs font-semibold uppercase tracking-wider text-violet-300">3. Secret Keyword (A–Z)</label>
-              <input id="vigenereKeyword" type="text" value="SHIELD" placeholder="e.g. GARDEN" oninput="runLab()" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-violet-200 focus:border-violet-400 focus:outline-none" />
+              <label for="vigenereKeyword" class="block text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Secret Keyword (A–Z)</label>
+              <input id="vigenereKeyword" type="text" value="SHIELD" placeholder="e.g. GARDEN" oninput="runLab()" class="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white focus:border-emerald-500 focus:outline-none" />
             </div>
 
             <!-- Atbash Control -->
             <div id="ctrl-atbash" class="hidden min-w-0">
-              <span class="block text-xs font-semibold uppercase tracking-wider text-cyan-300">3. Mirror Alphabet</span>
-              <div class="mt-1.5 rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-3.5 py-2.5 font-mono text-xs text-cyan-200">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Mirror Alphabet</span>
+              <div class="mt-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-slate-300">
                 A↔Z, B↔Y, C↔X ... M↔N
               </div>
             </div>
 
             <!-- ROT13 Control -->
             <div id="ctrl-rot13" class="hidden min-w-0">
-              <span class="block text-xs font-semibold uppercase tracking-wider text-amber-300">3. Fixed Shift</span>
-              <div class="mt-1.5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2.5 font-mono text-xs text-amber-200">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-400">3. Fixed Shift</span>
+              <div class="mt-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-slate-300">
                 Shifts every letter by 13 spots
               </div>
             </div>
@@ -261,11 +248,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="labInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">4. Your Text</label>
               <div class="flex items-center gap-3 text-xs font-mono">
-                <button type="button" onclick="loadSampleMessage()" class="text-cyan-400 hover:underline cursor-pointer">Sample Text</button>
-                <button type="button" onclick="clearLabInput()" class="text-rose-400 hover:underline cursor-pointer">Clear</button>
+                <button type="button" onclick="loadSampleMessage()" class="text-emerald-400 hover:underline cursor-pointer">Sample Text</button>
+                <button type="button" onclick="clearLabInput()" class="text-slate-400 hover:text-white hover:underline cursor-pointer">Clear</button>
               </div>
             </div>
-            <textarea id="labInput" rows="3" oninput="runLab()" placeholder="Write anything here, e.g. Meet at 5:00 PM at Shop #3!" class="mt-2 w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition"></textarea>
+            <textarea id="labInput" rows="3" oninput="runLab()" placeholder="Write anything here, e.g. Meet at 5:00 PM at Shop #3!" class="mt-2 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition"></textarea>
           </div>
 
           <!-- Output Area -->
@@ -273,77 +260,76 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="outputLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Encrypted Output</span>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="sendOutputToDecrypt()" class="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 transition cursor-pointer">
+                <button type="button" onclick="sendOutputToDecrypt()" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">
                   Decrypt Output Now &darr;
                 </button>
-                <button type="button" onclick="copyLabOutput()" id="copyOutputBtn" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition cursor-pointer">
+                <button type="button" onclick="copyLabOutput()" id="copyOutputBtn" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition cursor-pointer">
                   Copy Output
                 </button>
               </div>
             </div>
-            <div id="labOutput" class="mt-2 min-h-[4.75rem] whitespace-pre-wrap break-all rounded-xl border border-emerald-500/25 bg-slate-950 p-4 font-mono text-sm text-emerald-300 select-all">
+            <div id="labOutput" class="mt-2 min-h-[4.75rem] whitespace-pre-wrap break-all rounded-lg border border-slate-700 bg-slate-950 p-4 font-mono text-sm text-emerald-400 select-all">
               Your encrypted or decrypted text will appear here...
             </div>
           </div>
         </div>
 
-        <div id="roundTripStatus" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 font-mono text-xs text-slate-300 break-words">
-          Encrypt a message, then click <span class="text-cyan-300">"Decrypt Output Now"</span> to see your exact original text return unchanged.
+        <div id="roundTripStatus" class="mt-4 rounded-lg border border-slate-800 bg-slate-950/80 px-4 py-2.5 font-mono text-xs text-slate-300 break-words">
+          Encrypt a message, then click <span class="text-emerald-400">"Decrypt Output Now"</span> to see your exact original text return unchanged.
         </div>
       </section>
 
       <!-- Right Column: Quick Cipher Cheat Sheet & Password Styler -->
       <div class="space-y-8 lg:col-span-5 min-w-0">
 
-        <!-- Cipher Color Guide Card -->
-        <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-6 border-cyan-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Quick Reference • 4 Simple Ciphers</span>
+        <!-- Cipher Guide Card -->
+        <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-6">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Quick Reference • 4 Simple Ciphers</span>
           <h2 class="mt-2 text-lg font-bold text-white">How Each Cipher Works</h2>
           <div class="mt-4 space-y-2.5 text-xs text-slate-300 leading-relaxed">
-            <div class="rounded-xl border border-emerald-500/25 bg-slate-950/85 p-3">
+            <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-3">
               <div class="font-bold text-emerald-400">● Caesar Shift</div>
               <p class="mt-0.5">Moves each letter forward by a number from 1 to 25 (like stepping down a street). Decrypting steps backward by that same number.</p>
             </div>
-            <div class="rounded-xl border border-cyan-500/25 bg-slate-950/85 p-3">
-              <div class="font-bold text-cyan-400">● Atbash Mirror</div>
-              <p class="mt-0.5">Pairs the first letter with the last (<code class="text-cyan-200">A↔Z</code>, <code class="text-cyan-200">B↔Y</code>). Running it a second time flips letters right back.</p>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-3">
+              <div class="font-bold text-white">● Atbash Mirror</div>
+              <p class="mt-0.5">Pairs the first letter with the last (<code class="text-emerald-400">A↔Z</code>, <code class="text-emerald-400">B↔Y</code>). Running it a second time flips letters right back.</p>
             </div>
-            <div class="rounded-xl border border-violet-500/25 bg-slate-950/85 p-3">
-              <div class="font-bold text-violet-400">● Vigenère Keyword</div>
-              <p class="mt-0.5">Uses a secret word (like <code class="text-violet-200">SHIELD</code>) so each letter shifts by a different amount. Decrypting with the same word reverses it cleanly.</p>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-3">
+              <div class="font-bold text-white">● Vigenère Keyword</div>
+              <p class="mt-0.5">Uses a secret word (like <code class="text-emerald-400">SHIELD</code>) so each letter shifts by a different amount. Decrypting with the same word reverses it cleanly.</p>
             </div>
-            <div class="rounded-xl border border-amber-500/25 bg-slate-950/85 p-3">
-              <div class="font-bold text-amber-400">● ROT13 Flip</div>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-3">
+              <div class="font-bold text-white">● ROT13 Flip</div>
               <p class="mt-0.5">A quick 13-letter shift—handy for hiding puzzle answers or spoilers. Flipping ROT13 twice restores the original text.</p>
             </div>
           </div>
         </section>
 
         <!-- Password Idea Helper Card -->
-        <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-6 border-violet-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Password Helper</span>
+        <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-6">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Password Helper</span>
           <h2 class="mt-2 text-lg font-bold text-white">Turn a Memorable Word Into a Longer Password</h2>
           <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-            Short passwords are easy to guess. Type a word or phrase you remember easily and copy a longer variation to test in our <a href="/password-checker" class="text-violet-300 underline">Password Checker</a>.
+            Short passwords are easy to guess. Type a word or phrase you remember easily and copy a longer variation to test in our <a href="/password-checker" class="text-emerald-400 underline hover:text-emerald-300">Password Checker</a>.
           </p>
 
           <div class="mt-3.5 flex gap-2">
-            <input id="pwIdeaInput" type="text" placeholder="e.g. mango-tree-shop" oninput="buildPasswordIdea()" class="w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none" />
-            <button type="button" onclick="copyPasswordIdea()" id="copyIdeaBtn" class="shrink-0 rounded-xl border border-violet-500/40 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/25 transition cursor-pointer">
+            <input id="pwIdeaInput" type="text" placeholder="e.g. mango-tree-shop" oninput="buildPasswordIdea()" class="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+            <button type="button" onclick="copyPasswordIdea()" id="copyIdeaBtn" class="shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">
               Copy
             </button>
           </div>
 
-          <div id="pwIdeaOutput" class="mt-3 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-violet-300 break-all">
+          <div id="pwIdeaOutput" class="mt-3 rounded-lg border border-slate-800 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-emerald-400 break-all">
             Type a word or phrase above to see a longer password idea...
           </div>
         </section>
 
       </div>
     </div>
-
     <!-- Extended Everyday Guide & Tips -->
-    <article class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 space-y-6 break-words">
+    <article class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8 space-y-6 break-words">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-400">
         <span>EVERYDAY GUIDE &amp; PRACTICAL TIPS</span>
         <span>UPDATED 2026</span>
@@ -355,43 +341,43 @@
 
       <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
         <p>
-          Think of a cipher like a <strong>secret code you agree on with a friend</strong> before passing a folded note in class or sending a reminder across town. Anyone who sees the note without knowing the rule sees scrambled letters, while someone who knows the rule can read it right away.
+          Think of a cipher like a <strong class="text-white">secret code you agree on with a friend</strong> before passing a folded note in class or sending a reminder across town. Anyone who sees the note without knowing the rule sees scrambled letters, while someone who knows the rule can read it right away.
         </p>
         <p>
-          On the modern internet, encryption works on a much bigger scale every single second. When you log into your email, send money through a banking app, or browse a site with <code class="text-emerald-300">HTTPS</code>, encryption scrambles your data while it travels across networks so outsiders cannot easily read it in transit.
+          On the modern internet, encryption works on a much bigger scale every single second. When you log into your email, send money through a banking app, or browse a site with <code class="text-emerald-400">HTTPS</code>, encryption scrambles your data while it travels across networks so outsiders cannot easily read it in transit.
         </p>
 
         <h3 class="pt-2 text-base sm:text-lg font-bold text-white">More Practical Tips for Everyday Safety</h3>
         <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
-          <li><strong>Tip 1 — Always save the exact shift or keyword you used:</strong> With Caesar or Vigenère, decrypting requires the same shift number or keyword you encrypted with. If you change the shift or keyword, the decrypted letters will not match your original words.</li>
-          <li><strong>Tip 2 — Remember that simple ciphers are for learning, not banking:</strong> Classic codes like Caesar, Atbash, Vigenère, and ROT13 are great for understanding how scrambling works, writing puzzles, or hiding simple notes. Real accounts and financial apps need strong modern encryption, <a href="/guide-passwords" class="text-emerald-400 underline hover:text-emerald-300">long unique passwords</a>, and <a href="/guide-2fa" class="text-emerald-400 underline hover:text-emerald-300">two-step login</a>.</li>
-          <li><strong>Tip 3 — Never share your real account passwords inside a cipher tool:</strong> Even when a tool runs inside your browser, practice good security habits by testing with sample words, notes, or passphrases rather than typing your real bank or email password into random pages.</li>
-          <li><strong>Tip 4 — Combine strong passwords with two-step verification:</strong> Even a long, scrambled password is much safer when backed up by an authenticator app or passkey on your phone.</li>
-          <li><strong>Tip 5 — Check suspicious messages before trusting urgency:</strong> Scammers often use rushed messages or fake links to trick people into handing over codes. Slow down and verify through an official app or trusted number—see <a href="/guide-phishing" class="text-emerald-400 underline hover:text-emerald-300">Guide 04 on Fake Links &amp; Scams</a> for more details.</li>
+          <li><strong class="text-white">Tip 1 — Always save the exact shift or keyword you used:</strong> With Caesar or Vigenère, decrypting requires the same shift number or keyword you encrypted with. If you change the shift or keyword, the decrypted letters will not match your original words.</li>
+          <li><strong class="text-white">Tip 2 — Remember that simple ciphers are for learning, not banking:</strong> Classic codes like Caesar, Atbash, Vigenère, and ROT13 are great for understanding how scrambling works, writing puzzles, or hiding simple notes. Real accounts and financial apps need strong modern encryption, <a href="/guide-passwords" class="text-emerald-400 underline hover:text-emerald-300">long unique passwords</a>, and <a href="/guide-2fa" class="text-emerald-400 underline hover:text-emerald-300">two-step login</a>.</li>
+          <li><strong class="text-white">Tip 3 — Never share your real account passwords inside a cipher tool:</strong> Even when a tool runs inside your browser, practice good security habits by testing with sample words, notes, or passphrases rather than typing your real bank or email password into random pages.</li>
+          <li><strong class="text-white">Tip 4 — Combine strong passwords with two-step verification:</strong> Even a long, scrambled password is much safer when backed up by an authenticator app or passkey on your phone.</li>
+          <li><strong class="text-white">Tip 5 — Check suspicious messages before trusting urgency:</strong> Scammers often use rushed messages or fake links to trick people into handing over codes. Slow down and verify through an official app or trusted number—see <a href="/guide-phishing" class="text-emerald-400 underline hover:text-emerald-300">Guide 04 on Fake Links &amp; Scams</a> for more details.</li>
         </ul>
       </div>
     </article>
 
     <!-- Suggested Pages Next -->
-    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/25">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Suggested Pages Next</span>
-      <h2 class="mt-1.5 text-xl font-bold text-white">Test Your Passwords &amp; Explore More Tools</h2>
-      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
-        <a href="/password-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-emerald-400">TOOL 01</div>
-          <div class="mt-1 text-sm font-bold text-white">Password Strength &amp; 4-Word Generator →</div>
+    <section class="reveal section-divider min-w-0 pt-10">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
+      <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Test Your Passwords &amp; Explore More Tools</h2>
+      <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <a href="/password-checker" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 01</div>
+          <div class="mt-1 text-sm font-semibold text-white">Password Strength &amp; 4-Word Generator →</div>
         </a>
-        <a href="/guide-passwords" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-cyan-400">GUIDE 01</div>
-          <div class="mt-1 text-sm font-bold text-white">How to Build Strong Passphrases You Remember →</div>
+        <a href="/guide-passwords" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 01</div>
+          <div class="mt-1 text-sm font-semibold text-white">How to Build Strong Passphrases You Remember →</div>
         </a>
-        <a href="/sci-fi-lab" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-fuchsia-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-fuchsia-400">INTERACTIVE SIMULATOR</div>
-          <div class="mt-1 text-sm font-bold text-white">Sci-Fi Lab: 8 Cyber Threat Missions →</div>
+        <a href="/sci-fi-lab" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">INTERACTIVE SIMULATOR</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sci-Fi Lab: 8 Cyber Threat Missions →</div>
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-amber-400">ALL GUIDES</div>
-          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Plain-English Safety Guides →</div>
         </a>
       </div>
     </section>
@@ -399,23 +385,23 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div>
         <span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="text-cyan-400 font-semibold transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="text-emerald-400 font-semibold transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -513,40 +499,28 @@
       currentCipher = cipherName;
       playClickSound();
 
-      const styles = {
-        caesar: {
-          badge: '● Caesar Shift Cipher',
-          badgeColor: 'text-emerald-400',
-          border: 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
-        },
-        atbash: {
-          badge: '● Atbash Mirror Cipher',
-          badgeColor: 'text-cyan-400',
-          border: 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-        },
-        vigenere: {
-          badge: '● Vigenère Keyword Cipher',
-          badgeColor: 'text-violet-400',
-          border: 'border-violet-400 bg-violet-500/20 text-violet-200'
-        },
-        rot13: {
-          badge: '● ROT13 Flip Cipher',
-          badgeColor: 'text-amber-400',
-          border: 'border-amber-400 bg-amber-500/20 text-amber-200'
-        }
+      const labels = {
+        caesar: '● Caesar Shift Cipher',
+        atbash: '● Atbash Mirror Cipher',
+        vigenere: '● Vigenère Keyword Cipher',
+        rot13: '● ROT13 Flip Cipher'
       };
 
       document.querySelectorAll('.cipher-tab').forEach(btn => {
         const key = btn.getAttribute('data-cipher');
-        btn.className = 'cipher-tab cipher-pill min-w-0 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2.5 text-left text-slate-200 hover:border-slate-500 cursor-pointer';
+        const titleSpan = btn.querySelector('span');
         if (key === cipherName) {
-          btn.className = `cipher-tab cipher-pill min-w-0 rounded-xl border-2 ${styles[key].border} px-3 py-2.5 text-left cursor-pointer`;
+          btn.className = 'cipher-tab cipher-pill min-w-0 rounded-lg border-2 border-emerald-400 bg-emerald-500/15 px-3 py-2.5 text-left text-white cursor-pointer';
+          if (titleSpan) titleSpan.className = 'block text-emerald-400';
+        } else {
+          btn.className = 'cipher-tab cipher-pill min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-left text-slate-200 hover:border-slate-500 cursor-pointer';
+          if (titleSpan) titleSpan.className = 'block text-white';
         }
       });
 
       const badge = document.getElementById('activeCipherBadge');
-      badge.className = `font-mono text-xs font-bold uppercase tracking-wider ${styles[cipherName].badgeColor}`;
-      badge.textContent = styles[cipherName].badge;
+      badge.className = 'font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400';
+      badge.textContent = labels[cipherName];
 
       document.getElementById('ctrl-caesar').classList.toggle('hidden', cipherName !== 'caesar');
       document.getElementById('ctrl-atbash').classList.toggle('hidden', cipherName !== 'atbash');
@@ -595,7 +569,7 @@
 
       if (!input) {
         outputEl.textContent = 'Your encrypted or decrypted text will appear here...';
-        statusEl.innerHTML = 'Encrypt a message, then click <span class="text-cyan-300">"Decrypt Output Now"</span> to see your exact original text return unchanged.';
+        statusEl.innerHTML = 'Encrypt a message, then click <span class="text-emerald-400">"Decrypt Output Now"</span> to see your exact original text return unchanged.';
         return;
       }
 
@@ -606,7 +580,7 @@
       if (roundTrip === input) {
         statusEl.innerHTML = `<span class="text-emerald-400">✓ Exact Match Guaranteed:</span> Decrypting this output with the same settings returns your exact text (${input.length} characters) with nothing extra added.`;
       } else {
-        statusEl.innerHTML = `<span class="text-amber-400">Tip:</span> Enter at least one letter (A–Z) in the Vigenère keyword box to scramble and restore letters.`;
+        statusEl.innerHTML = `<span class="text-slate-200">Tip:</span> Enter at least one letter (A–Z) in the Vigenère keyword box to scramble and restore letters.`;
       }
     }
 
