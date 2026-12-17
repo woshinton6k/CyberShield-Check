@@ -71,9 +71,9 @@
     }
     h1,h2,h3,h4 { font-family: "Manrope", sans-serif; color: var(--ink); }
     a,button { -webkit-tap-highlight-color: transparent; }
-    a:focus-visible, button:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 3px solid rgba(52, 211, 153, 0.45);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
     .container-wide { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
     .nav-link { color: #d1d5db; font-size: 14px; font-weight: 600; transition: color .2s; }
@@ -167,7 +167,8 @@
         <span class="font-extrabold tracking-tight text-white text-[17px]">CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+      <nav class="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <a class="nav-link" href="#search">Search</a>
         <a class="nav-link" href="#tools">Security tools</a>
         <a class="nav-link" href="/guides">Safety guides</a>
         <a class="nav-link" href="/about">About</a>
@@ -181,6 +182,7 @@
     </div>
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-5 py-4 md:hidden">
       <nav class="container-wide flex flex-col gap-4" aria-label="Mobile navigation">
+        <a class="nav-link" href="#search">Search site</a>
         <a class="nav-link" href="#tools">Security tools</a>
         <a class="nav-link" href="/safety-checkup">5-step safety check</a>
         <a class="nav-link" href="/guides">Safety guides</a>
@@ -263,12 +265,44 @@
       </div>
     </section>
 
-    <!-- Trust strip -->
-    <section class="border-y border-slate-800/90 bg-[#111827]">
-      <div class="container-wide grid gap-3 py-5 sm:grid-cols-3">
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/></svg></span><span class="text-sm font-bold text-gray-200">Security awareness made simple</span></div>
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="text-sm font-bold text-gray-200">Practical checks in moments</span></div>
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="text-sm font-bold text-gray-200">Privacy-conscious by design</span></div>
+    <!-- Instant Site Search -->
+    <section id="search" class="border-y border-slate-800/90 bg-[#111827] py-10 scroll-mt-20">
+      <div class="container-wide max-w-3xl">
+        <label for="siteSearchInput" class="block text-center text-xs font-extrabold uppercase tracking-[.15em] text-emerald-400">
+          Find any tool, guide or page
+        </label>
+        <div class="relative mt-3">
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            id="siteSearchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Search anything (e.g. password, whatsapp, sim, wifi, ai, scam)..."
+            class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] py-3.5 pl-12 pr-12 text-sm sm:text-base text-white placeholder-gray-500 transition focus:border-emerald-400"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-gray-300 hover:text-white transition"
+            aria-label="Clear search"
+          >
+            Clear
+          </button>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
+          <span>Popular:</span>
+          <button type="button" onclick="quickSearch('link')" class="rounded-full border border-slate-700 bg-[#0b0f17] px-3 py-1 hover:border-emerald-500/50 hover:text-emerald-400 transition">link</button>
+          <button type="button" onclick="quickSearch('password')" class="rounded-full border border-slate-700 bg-[#0b0f17] px-3 py-1 hover:border-emerald-500/50 hover:text-emerald-400 transition">password</button>
+          <button type="button" onclick="quickSearch('sim')" class="rounded-full border border-slate-700 bg-[#0b0f17] px-3 py-1 hover:border-emerald-500/50 hover:text-emerald-400 transition">sim</button>
+          <button type="button" onclick="quickSearch('ai')" class="rounded-full border border-slate-700 bg-[#0b0f17] px-3 py-1 hover:border-emerald-500/50 hover:text-emerald-400 transition">ai</button>
+          <button type="button" onclick="quickSearch('wifi')" class="rounded-full border border-slate-700 bg-[#0b0f17] px-3 py-1 hover:border-emerald-500/50 hover:text-emerald-400 transition">wifi</button>
+        </div>
+
+        <div id="searchResults" class="hidden mt-5 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-[#0b0f17]"></div>
       </div>
     </section>
 
@@ -435,6 +469,80 @@
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Instant client-side search index covering every page on cybershieldcheck.com
+    const sitePages = [
+      { title: 'Link Spotter', type: 'Tool', url: '/link-checker', desc: 'Inspect suspicious URLs from SMS, WhatsApp, or email before clicking.', keywords: 'link url phishing scam whatsapp sms fake website domain' },
+      { title: 'Password Strength & Generator', type: 'Tool', url: '/password-checker', desc: 'Test password strength, estimate guess time, and generate 4-word passphrases.', keywords: 'password passphrase generator entropy crack strength login security' },
+      { title: 'Personal Cyber Safety Checkup', type: 'Tool', url: '/safety-checkup', desc: '5-step interactive checkup for your email, phone line, passwords, and backups.', keywords: 'quiz checkup audit score safety email phone backup' },
+      { title: 'Sender Guard & Call Forwarding', type: 'Tool', url: '/sender-check', desc: 'Check email SPF/DMARC records and use *#21# / ##002# for call forwarding.', keywords: 'email sender spf dmarc spoof fake call forwarding sms code *#21# ##002#' },
+      { title: 'AI Reality Check', type: 'Tool', url: '/ai_content-checker', desc: 'Inspect clues for AI-generated images, videos, and messages.', keywords: 'ai fake deepfake image video voice clone synthetic detector' },
+      { title: 'Cipher Lab', type: 'Lab', url: '/cipher-lab', desc: 'Hands-on Caesar cipher encoder/decoder and password concepts.', keywords: 'cipher caesar encrypt decrypt shift secret code lab password' },
+      { title: 'Cyber Defense Sci-Fi Lab', type: 'Simulator', url: '/sci-fi-lab', desc: '8 interactive real-world threat simulations to sharpen your instincts.', keywords: 'game simulator sci-fi mission phishing firewall sim voice' },
+      { title: 'All 8 Safety Guides', type: 'Guides', url: '/guides', desc: 'Browse all plain-English cybersecurity guides in one place.', keywords: 'guides learn articles help tutorials beginners' },
+      { title: 'Guide 01: Long Passphrases', type: 'Guide', url: '/guide-passwords', desc: 'Why long passphrases beat short tricky passwords.', keywords: 'password passphrase length symbols words guide 01' },
+      { title: 'Guide 02: Two-Step Login & Passkeys', type: 'Guide', url: '/guide-2fa', desc: 'Authenticator apps, passkeys, and SMS login codes explained.', keywords: '2fa two-step login mfa authenticator passkey otp code guide 02' },
+      { title: 'Guide 03: Firewalls', type: 'Guide', url: '/guide-firewall', desc: 'How firewalls protect your devices—and what they do not stop.', keywords: 'firewall ports network router protection guide 03' },
+      { title: 'Guide 04: Fake Links & Phishing', type: 'Guide', url: '/guide-phishing', desc: 'Spotting fake links and urgent scam messages.', keywords: 'phishing fake links urgent alert bank scam sms email guide 04' },
+      { title: 'Guide 05: SIM-Swap & Call Defense', type: 'Guide', url: '/guide-sim', desc: 'Protecting your SIM card, phone number, and calls.', keywords: 'sim swap port out pin call forwarding carrier phone number guide 05' },
+      { title: 'Guide 06: Home & Public Wi-Fi', type: 'Guide', url: '/guide-wifi', desc: 'Staying safe on home routers and open public hotspots.', keywords: 'wifi hotspot router public airport https password guide 06' },
+      { title: 'Guide 07: AI Images, Videos & Voice Clones', type: 'Guide', url: '/guide-deepfakes', desc: 'How to spot AI media and verify urgent voice-clone calls.', keywords: 'ai deepfake voice clone audio video photo safe word guide 07' },
+      { title: 'Guide 08: Online Money & 3-2-1 Backups', type: 'Guide', url: '/guide-money', desc: 'Safer online payments and backing up important files.', keywords: 'money payment bank scam transfer backup 3-2-1 cloud files guide 08' },
+      { title: 'About CyberShield Check', type: 'Info', url: '/about', desc: 'Who built CyberShield Check and how our tools work.', keywords: 'about soulwizard creator team cybershield' },
+      { title: 'Privacy Policy & Terms', type: 'Info', url: '/privacy', desc: 'Browser-only privacy practices, cookies, AdSense, and terms.', keywords: 'privacy policy terms cookies adsense data' },
+      { title: 'Contact Us', type: 'Info', url: '/contact', desc: 'Reach out to official@cybershieldcheck.com with questions or feedback.', keywords: 'contact email support help official' }
+    ];
+
+    const searchInput = document.getElementById('siteSearchInput');
+    const searchResults = document.getElementById('searchResults');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function renderSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add('hidden');
+        clearSearchBtn.classList.add('hidden');
+        searchResults.innerHTML = '';
+        return;
+      }
+
+      clearSearchBtn.classList.remove('hidden');
+      const matches = sitePages.filter(p =>
+        (p.title + ' ' + p.type + ' ' + p.desc + ' ' + p.keywords).toLowerCase().includes(q)
+      );
+
+      searchResults.classList.remove('hidden');
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="p-4 text-sm text-gray-400">No pages matched "<span class="text-white font-semibold">${q.replace(/[<>&"]/g, '')}</span>". Try searching <button type="button" onclick="quickSearch('password')" class="text-emerald-400 underline">password</button>, <button type="button" onclick="quickSearch('link')" class="text-emerald-400 underline">link</button>, or <button type="button" onclick="quickSearch('guide')" class="text-emerald-400 underline">guide</button>.</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = matches.map(p => `
+        <a href="${p.url}" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 p-4 transition hover:bg-slate-900/90">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">${p.type}</span>
+              <span class="text-sm font-bold text-white">${p.title}</span>
+            </div>
+            <p class="mt-1 text-xs text-gray-400">${p.desc}</p>
+          </div>
+          <span class="shrink-0 text-xs font-bold text-emerald-400">Open →</span>
+        </a>
+      `).join('');
+    }
+
+    function quickSearch(term) {
+      searchInput.value = term;
+      renderSearch(term);
+      searchInput.focus();
+    }
+
+    searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderSearch('');
+      searchInput.focus();
+    });
   </script>
 </body>
 </html>
