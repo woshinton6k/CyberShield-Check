@@ -32,8 +32,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -45,48 +45,49 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.22) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.16) 0%, rgba(7, 11, 20, 0) 50%),
-        radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .section-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     button:active, a:active {
       transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="text-violet-400 font-semibold transition">AI Content Checker</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="text-emerald-400 font-semibold transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
         <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
@@ -99,87 +100,86 @@
 
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-violet-400 font-semibold">AI Content Checker</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-fuchsia-400">Sci-Fi Lab</a>
-        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
     <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
-      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-violet-300">
-        <span class="h-2 w-2 rounded-full bg-violet-400 animate-pulse"></span>
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
         4 Dedicated Inspectors • 100% Local Browser Processing
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        AI Content Checker: <span class="text-violet-400">Photo</span>, <span class="text-cyan-400">Audio</span>, <span class="text-fuchsia-400">Video</span> &amp; <span class="text-emerald-400">Text/PDF</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.15]">
+        AI Content Checker: <span class="text-emerald-400">Photo, Audio, Video</span> &amp; Text/PDF
       </h1>
       <p class="mx-auto mt-4 max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
-        Upload a photo, audio clip, video, or text/PDF right below. Each station inspects file headers, metadata tags, pixel/frame/audio patterns, or writing rhythm locally in your browser and highlights clues pointing toward <strong>AI-generated</strong> or <strong>original/camera-captured</strong> content.
+        Upload a photo, audio clip, video, or text/PDF right below. Each station inspects file headers, metadata tags, pixel/frame/audio patterns, or writing rhythm locally in your browser and highlights clues pointing toward <strong class="text-white">AI-generated</strong> or <strong class="text-white">original/camera-captured</strong> content.
       </p>
 
       <!-- Quick Jump Bar to All 4 Stations -->
       <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono font-semibold">
-        <a href="#station-photo" class="rounded-xl border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-violet-300 hover:bg-violet-500/20 transition">1. Photo Checker</a>
-        <a href="#station-audio" class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-cyan-300 hover:bg-cyan-500/20 transition">2. Audio Checker</a>
-        <a href="#station-video" class="rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/10 px-4 py-2 text-fuchsia-300 hover:bg-fuchsia-500/20 transition">3. Video Checker</a>
-        <a href="#station-text-pdf" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-emerald-300 hover:bg-emerald-500/20 transition">4. Text &amp; PDF Checker</a>
-        <a href="#guides-section" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-amber-300 hover:bg-amber-500/20 transition">Step-by-Step Guides ↓</a>
+        <a href="#station-photo" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 hover:border-emerald-500/50 hover:text-white transition">1. Photo Checker</a>
+        <a href="#station-audio" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 hover:border-emerald-500/50 hover:text-white transition">2. Audio Checker</a>
+        <a href="#station-video" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 hover:border-emerald-500/50 hover:text-white transition">3. Video Checker</a>
+        <a href="#station-text-pdf" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 hover:border-emerald-500/50 hover:text-white transition">4. Text &amp; PDF Checker</a>
+        <a href="#guides-section" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-emerald-400 hover:bg-emerald-500/20 transition">Step-by-Step Guides ↓</a>
       </div>
     </div>
   </section>
 
   <!-- 4 DEDICATED CHECKER STATIONS -->
-  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 space-y-10">
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-10">
 
     <!-- ==================== 1. PHOTO CHECKER ==================== -->
-    <section id="station-photo" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/30">
+    <section id="station-photo" class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 scroll-mt-24">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Station 01 • Image Forensics</span>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Station 01 • Image Forensics</div>
           <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Photo AI &amp; Originality Checker</h2>
         </div>
-        <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
+        <span class="rounded-md border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-[11px] text-slate-300">
           Metadata + Pixel &amp; Noise Scan
         </span>
       </div>
 
-      <label for="photoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-violet-400 transition">
-        <span class="text-sm font-bold text-white">Upload or Drop a Photo Here</span>
+      <label for="photoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/70 p-6 sm:p-7 text-center hover:border-emerald-500/60 transition">
+        <span class="text-sm font-semibold text-white">Upload or Drop a Photo Here</span>
         <span class="mt-1 text-xs text-slate-400">JPG, JPEG, PNG, WEBP, GIF • Analyzed locally in your browser</span>
         <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="analyzePhoto(this.files[0])" />
       </label>
 
       <div id="photoResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
-            <div id="photoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-violet-300">-</div>
+            <div id="photoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-400">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Image Dimensions</div>
-            <div id="photoDims" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
+            <div id="photoDims" class="mt-1 font-mono text-sm font-bold text-white">-</div>
             <div id="photoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">AI vs. Original Signal</div>
             <div id="photoScoreBarText" class="mt-1 font-mono text-sm font-bold text-white">-</div>
           </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div class="md:col-span-5 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[200px]">
+          <div class="md:col-span-5 min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-3 flex items-center justify-center min-h-[200px]">
             <img id="photoPreviewImg" src="" alt="Uploaded photo preview" class="max-h-60 rounded-lg object-contain" />
           </div>
-          <div class="md:col-span-7 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
-            <div class="font-mono text-xs font-bold uppercase text-violet-400">Detailed Photo Clues</div>
+          <div class="md:col-span-7 min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase text-emerald-400">Detailed Photo Clues</div>
             <ul id="photoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
         </div>
@@ -187,93 +187,93 @@
     </section>
 
     <!-- ==================== 2. AUDIO CHECKER ==================== -->
-    <section id="station-audio" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/30">
+    <section id="station-audio" class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 scroll-mt-24">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Station 02 • Voice &amp; Sound Forensics</span>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Station 02 • Voice &amp; Sound Forensics</div>
           <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Audio AI Voice &amp; Originality Checker</h2>
         </div>
-        <span class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] text-cyan-300">
+        <span class="rounded-md border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-[11px] text-slate-300">
           Header + Waveform &amp; Silence Scan
         </span>
       </div>
 
-      <label for="audioInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-cyan-400 transition">
-        <span class="text-sm font-bold text-white">Upload or Drop an Audio File Here</span>
+      <label for="audioInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/70 p-6 sm:p-7 text-center hover:border-emerald-500/60 transition">
+        <span class="text-sm font-semibold text-white">Upload or Drop an Audio File Here</span>
         <span class="mt-1 text-xs text-slate-400">MP3, WAV, OGG, M4A, WEBM • Analyzed locally via Web Audio API</span>
         <input id="audioInput" type="file" accept="audio/*" class="hidden" onchange="analyzeAudio(this.files[0])" />
       </label>
 
       <div id="audioResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
-            <div id="audioVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-cyan-300">-</div>
+            <div id="audioVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-400">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Duration &amp; Sample Rate</div>
-            <div id="audioSpecs" class="mt-1 font-mono text-sm font-bold text-emerald-300">-</div>
+            <div id="audioSpecs" class="mt-1 font-mono text-sm font-bold text-white">-</div>
             <div id="audioFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Silence / Floor Profile</div>
             <div id="audioFloorText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
           </div>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+        <div class="rounded-lg border border-slate-800 bg-slate-950 p-4">
           <audio id="audioPlayer" controls class="w-full"></audio>
         </div>
 
-        <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
-          <div class="font-mono text-xs font-bold uppercase text-cyan-400">Detailed Audio Clues</div>
+        <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-5 break-words">
+          <div class="font-mono text-xs font-semibold uppercase text-emerald-400">Detailed Audio Clues</div>
           <ul id="audioFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
         </div>
       </div>
     </section>
 
     <!-- ==================== 3. VIDEO CHECKER ==================== -->
-    <section id="station-video" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-fuchsia-500/30">
+    <section id="station-video" class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 scroll-mt-24">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-fuchsia-400">Station 03 • Motion &amp; Frame Forensics</span>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Station 03 • Motion &amp; Frame Forensics</div>
           <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Video AI &amp; Originality Checker</h2>
         </div>
-        <span class="rounded-full border border-fuchsia-500/35 bg-fuchsia-500/10 px-3 py-1 font-mono text-[11px] text-fuchsia-300">
+        <span class="rounded-md border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-[11px] text-slate-300">
           Metadata + Multi-Frame Snapshot Scan
         </span>
       </div>
 
-      <label for="videoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-fuchsia-500/40 bg-slate-950/80 p-6 sm:p-7 text-center hover:border-fuchsia-400 transition">
-        <span class="text-sm font-bold text-white">Upload or Drop a Video File Here</span>
+      <label for="videoInput" class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/70 p-6 sm:p-7 text-center hover:border-emerald-500/60 transition">
+        <span class="text-sm font-semibold text-white">Upload or Drop a Video File Here</span>
         <span class="mt-1 text-xs text-slate-400">MP4, WEBM, MOV • Samples frames locally in your browser</span>
         <input id="videoInput" type="file" accept="video/*" class="hidden" onchange="analyzeVideo(this.files[0])" />
       </label>
 
       <div id="videoResult" class="hidden mt-6 space-y-5">
         <div class="grid gap-4 sm:grid-cols-3">
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Verdict Indicator</div>
-            <div id="videoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-fuchsia-300">-</div>
+            <div id="videoVerdict" class="mt-1 text-base sm:text-lg font-extrabold text-emerald-400">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Resolution &amp; Length</div>
-            <div id="videoSpecs" class="mt-1 font-mono text-sm font-bold text-cyan-300">-</div>
+            <div id="videoSpecs" class="mt-1 font-mono text-sm font-bold text-white">-</div>
             <div id="videoFileMeta" class="mt-1 font-mono text-[11px] text-slate-400 break-all">-</div>
           </div>
-          <div class="min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-4 break-words">
+          <div class="min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-4 break-words">
             <div class="font-mono text-[11px] uppercase text-slate-400">Frame Transition Check</div>
             <div id="videoMotionText" class="mt-1 font-mono text-xs sm:text-sm font-bold text-white">-</div>
           </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-12 items-start">
-          <div class="md:col-span-6 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-3">
+          <div class="md:col-span-6 min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-3 space-y-3">
             <video id="videoPlayer" controls class="w-full max-h-56 rounded-lg bg-black"></video>
             <div id="videoFramesStrip" class="grid grid-cols-3 gap-2"></div>
           </div>
-          <div class="md:col-span-6 min-w-0 rounded-xl border border-slate-800 bg-slate-950 p-5 break-words">
-            <div class="font-mono text-xs font-bold uppercase text-fuchsia-400">Detailed Video Clues</div>
+          <div class="md:col-span-6 min-w-0 rounded-lg border border-slate-800 bg-slate-950 p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase text-emerald-400">Detailed Video Clues</div>
             <ul id="videoFindings" class="mt-3 list-disc space-y-2 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
           </div>
         </div>
@@ -281,42 +281,42 @@
     </section>
 
     <!-- ==================== 4. TEXT & PDF CHECKER ==================== -->
-    <section id="station-text-pdf" class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/30">
+    <section id="station-text-pdf" class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 scroll-mt-24">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Station 04 • Text &amp; Document Forensics</span>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Station 04 • Text &amp; Document Forensics</div>
           <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white break-words">Text &amp; PDF AI Writing Checker</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <label for="docFileInput" class="cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+          <label for="docFileInput" class="cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20 transition">
             Upload PDF / TXT
             <input id="docFileInput" type="file" accept=".pdf,.txt,application/pdf,text/plain" class="hidden" onchange="handleDocUpload(this.files[0])" />
           </label>
-          <button type="button" onclick="loadSampleText()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 hover:text-white transition">
+          <button type="button" onclick="loadSampleText()" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 hover:text-white transition">
             Sample Text
           </button>
         </div>
       </div>
 
-      <div id="docUploadStatus" class="mt-3 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-200 break-words"></div>
+      <div id="docUploadStatus" class="mt-3 hidden rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-300 break-words"></div>
 
-      <textarea id="textCheckerInput" rows="7" placeholder="Paste text here OR click 'Upload PDF / TXT' above to extract text from a document and check writing patterns..." oninput="updateTextStats()" class="mt-4 w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+      <textarea id="textCheckerInput" rows="7" placeholder="Paste text here OR click 'Upload PDF / TXT' above to extract text from a document and check writing patterns..." oninput="updateTextStats()" class="mt-4 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 p-4 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
 
-      <div id="textNotice" class="hidden mt-3 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs font-mono text-amber-200 break-words"></div>
+      <div id="textNotice" class="hidden mt-3 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-mono text-slate-200 break-words"></div>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span id="textWordInfo" class="font-mono text-xs text-slate-400">0 words • 0 sentences</span>
         <div class="flex gap-2">
-          <button type="button" onclick="clearTextSection()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition">
+          <button type="button" onclick="clearTextSection()" class="rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white transition">
             Clear
           </button>
-          <button type="button" onclick="analyzeTextOrPdf()" class="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+          <button type="button" onclick="analyzeTextOrPdf()" class="rounded-lg bg-emerald-600 px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition">
             Check Text / Document
           </button>
         </div>
       </div>
 
-      <div id="textCheckerOutput" class="hidden mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 space-y-4 break-words">
+      <div id="textCheckerOutput" class="hidden mt-6 rounded-lg border border-slate-800 bg-slate-950 p-5 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <div class="font-mono text-xs uppercase text-slate-400">Verdict Indicator</div>
@@ -346,38 +346,37 @@
         <ul id="textFindings" class="list-disc space-y-1.5 pl-5 text-xs sm:text-sm text-slate-300 leading-relaxed"></ul>
       </div>
     </section>
-
     <!-- ==================== LAYMAN'S GUIDES ==================== -->
-    <section id="guides-section" class="space-y-8 pt-2">
+    <section id="guides-section" class="section-divider pt-12 space-y-8 scroll-mt-24">
       <div class="text-center max-w-3xl mx-auto">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Plain-English Step-by-Step Manual</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">How Each Checker Works &amp; How to Spot Fake Content Yourself</h2>
-        <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Plain-English Step-by-Step Manual</div>
+        <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-white">How Each Checker Works &amp; How to Spot Fake Content Yourself</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
           Written in simple everyday language so anyone can understand what the tool checks and what to look for with your own eyes and ears.
         </p>
       </div>
 
       <!-- Guide 1: Photo Checker -->
-      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/25 space-y-4 break-words">
+      <article class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <h3 class="text-lg sm:text-xl font-bold text-violet-300">Guide 1: How to Use the Photo Checker &amp; Spot AI Pictures</h3>
-          <span class="font-mono text-xs text-slate-400">PHOTO GUIDE</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Guide 1: How to Use the Photo Checker &amp; Spot AI Pictures</h3>
+          <span class="font-mono text-xs font-semibold text-emerald-400">PHOTO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          When you take a normal picture with a phone camera or digital camera, the file usually records hidden background notes (called <strong>EXIF metadata</strong>) such as the phone model, date, or camera settings, along with natural tiny grain from the camera sensor. Many AI image generators either leave software clues in the file, create images at exact square/preset sizes, or produce unusually smooth skin and backgrounds with too little natural grain.
+          When you take a normal picture with a phone camera or digital camera, the file usually records hidden background notes (called <strong class="text-white">EXIF metadata</strong>) such as the phone model, date, or camera settings, along with natural tiny grain from the camera sensor. Many AI image generators either leave software clues in the file, create images at exact square/preset sizes, or produce unusually smooth skin and backgrounds with too little natural grain.
         </p>
         <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check a Photo</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-emerald-400 mb-2">Step-by-Step: How to Check a Photo</div>
             <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
-              <li>Go to <strong>Station 01 (Photo AI &amp; Originality Checker)</strong> above.</li>
+              <li>Go to <strong class="text-white">Station 01 (Photo AI &amp; Originality Checker)</strong> above.</li>
               <li>Click the upload box or drag your image file (original file works best before WhatsApp compresses it).</li>
-              <li>Read the <strong>Verdict Indicator</strong> and <strong>Detailed Photo Clues</strong> to see whether camera markers, AI tool tags, or smooth/preset patterns show up.</li>
+              <li>Read the <strong class="text-white">Verdict Indicator</strong> and <strong class="text-white">Detailed Photo Clues</strong> to see whether camera markers, AI tool tags, or smooth/preset patterns show up.</li>
               <li>Zoom in on hands, fingers, teeth, earrings, glasses, and small background signs or text.</li>
             </ol>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs an Image May Be AI</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-slate-200 mb-2">Everyday Signs an Image May Be AI</div>
             <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
               <li>Hands with 4 or 6 fingers, merged knuckles, or utensils/phones bending strangely.</li>
               <li>Background shop signs, license plates, or book titles that look like garbled letters.</li>
@@ -389,26 +388,26 @@
       </article>
 
       <!-- Guide 2: Audio Checker -->
-      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/25 space-y-4 break-words">
+      <article class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <h3 class="text-lg sm:text-xl font-bold text-cyan-300">Guide 2: How to Use the Audio Checker &amp; Spot Cloned Voices</h3>
-          <span class="font-mono text-xs text-slate-400">AUDIO GUIDE</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Guide 2: How to Use the Audio Checker &amp; Spot Cloned Voices</h3>
+          <span class="font-mono text-xs font-semibold text-emerald-400">AUDIO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          AI voice generators can copy how someone sounds from a short clip and read out almost any script. Our <strong>Audio Checker</strong> checks the audio file's format, duration, and sample rate, and uses your browser's audio analyzer to inspect quiet gaps and volume steadiness. Real room recordings usually have subtle room tone or natural breathing shifts, whereas synthetic speech can sometimes sound overly flat, robotically even, or abruptly cut off between sentences.
+          AI voice generators can copy how someone sounds from a short clip and read out almost any script. Our <strong class="text-white">Audio Checker</strong> checks the audio file's format, duration, and sample rate, and uses your browser's audio analyzer to inspect quiet gaps and volume steadiness. Real room recordings usually have subtle room tone or natural breathing shifts, whereas synthetic speech can sometimes sound overly flat, robotically even, or abruptly cut off between sentences.
         </p>
         <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check an Audio Clip</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-emerald-400 mb-2">Step-by-Step: How to Check an Audio Clip</div>
             <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
-              <li>Open <strong>Station 02 (Audio AI Voice &amp; Originality Checker)</strong>.</li>
+              <li>Open <strong class="text-white">Station 02 (Audio AI Voice &amp; Originality Checker)</strong>.</li>
               <li>Upload the voice note or audio recording (MP3, WAV, OGG, M4A, or WEBM).</li>
-              <li>Play the audio preview while reading the <strong>Silence / Floor Profile</strong> and <strong>Detailed Audio Clues</strong>.</li>
+              <li>Play the audio preview while reading the <strong class="text-white">Silence / Floor Profile</strong> and <strong class="text-white">Detailed Audio Clues</strong>.</li>
               <li>If someone asks for money, a PIN, or urgent action in the audio, verify through a separate phone call first.</li>
             </ol>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs Audio May Be AI-Generated</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-slate-200 mb-2">Everyday Signs Audio May Be AI-Generated</div>
             <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
               <li>Emotion does not match the urgency of the message (for example, calm monotone during an "emergency").</li>
               <li>Unnatural pauses, clipped word endings, or strange metallic ringing around consonants like "s" and "t".</li>
@@ -419,26 +418,26 @@
       </article>
 
       <!-- Guide 3: Video Checker -->
-      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-fuchsia-500/25 space-y-4 break-words">
+      <article class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <h3 class="text-lg sm:text-xl font-bold text-fuchsia-300">Guide 3: How to Use the Video Checker &amp; Spot Deepfake Clips</h3>
-          <span class="font-mono text-xs text-slate-400">VIDEO GUIDE</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Guide 3: How to Use the Video Checker &amp; Spot Deepfake Clips</h3>
+          <span class="font-mono text-xs font-semibold text-emerald-400">VIDEO GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          AI video generators and face-swap tools often produce short 4-to-10 second clips with smooth camera motion, missing device metadata, or subtle glitches when a person turns their head, blinks, or speaks. Our <strong>Video Checker</strong> inspects the file header, runtime, and resolution, and automatically captures <strong>3 frame snapshots</strong> (at 20%, 50%, and 80% of the clip) so you can inspect frozen moments side by side without pausing manually.
+          AI video generators and face-swap tools often produce short 4-to-10 second clips with smooth camera motion, missing device metadata, or subtle glitches when a person turns their head, blinks, or speaks. Our <strong class="text-white">Video Checker</strong> inspects the file header, runtime, and resolution, and automatically captures <strong class="text-white">3 frame snapshots</strong> (at 20%, 50%, and 80% of the clip) so you can inspect frozen moments side by side without pausing manually.
         </p>
         <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check a Video</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-emerald-400 mb-2">Step-by-Step: How to Check a Video</div>
             <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
-              <li>Go to <strong>Station 03 (Video AI &amp; Originality Checker)</strong> above.</li>
+              <li>Go to <strong class="text-white">Station 03 (Video AI &amp; Originality Checker)</strong> above.</li>
               <li>Select an MP4, WEBM, or MOV file from your phone or computer.</li>
-              <li>Look at the <strong>3 captured frame snapshots</strong> under the video player and read the <strong>Detailed Video Clues</strong>.</li>
+              <li>Look at the <strong class="text-white">3 captured frame snapshots</strong> under the video player and read the <strong class="text-white">Detailed Video Clues</strong>.</li>
               <li>Watch the clip with sound muted first so your eyes focus purely on facial edges, hands, and background movement.</li>
             </ol>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs a Video May Be AI or Altered</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-slate-200 mb-2">Everyday Signs a Video May Be AI or Altered</div>
             <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
               <li>Mouth and lip shapes blur or lag slightly behind spoken words, especially on "b", "m", and "p" sounds.</li>
               <li>Jewelry, glasses frames, teeth, or shirt collars flicker or change shape between the 3 captured frames.</li>
@@ -450,26 +449,26 @@
       </article>
 
       <!-- Guide 4: Text & PDF Checker -->
-      <article class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/25 space-y-4 break-words">
+      <article class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 space-y-4 break-words">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <h3 class="text-lg sm:text-xl font-bold text-emerald-300">Guide 4: How to Use the Text &amp; PDF Checker</h3>
-          <span class="font-mono text-xs text-slate-400">TEXT &amp; PDF GUIDE</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Guide 4: How to Use the Text &amp; PDF Checker</h3>
+          <span class="font-mono text-xs font-semibold text-emerald-400">TEXT &amp; PDF GUIDE</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Large language models tend to write with very steady sentence lengths and favor polished transition words (such as <em>"delve"</em>, <em>"crucial"</em>, <em>"landscape"</em>, <em>"furthermore"</em>, and <em>"seamless"</em>). Our <strong>Text &amp; PDF Checker</strong> extracts text directly inside your browser—without uploading your PDF to any server—and measures sentence rhythm, vocabulary variety, and common AI phrasing markers.
+          Large language models tend to write with very steady sentence lengths and favor polished transition words (such as <em>"delve"</em>, <em>"crucial"</em>, <em>"landscape"</em>, <em>"furthermore"</em>, and <em>"seamless"</em>). Our <strong class="text-white">Text &amp; PDF Checker</strong> extracts text directly inside your browser—without uploading your PDF to any server—and measures sentence rhythm, vocabulary variety, and common AI phrasing markers.
         </p>
         <div class="grid gap-4 md:grid-cols-2 text-xs sm:text-sm">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-emerald-400 mb-2">Step-by-Step: How to Check Text or a PDF</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-emerald-400 mb-2">Step-by-Step: How to Check Text or a PDF</div>
             <ol class="list-decimal space-y-1.5 pl-5 text-slate-300">
-              <li>Open <strong>Station 04 (Text &amp; PDF AI Writing Checker)</strong> above.</li>
-              <li>Click <strong>Upload PDF / TXT</strong> or paste at least 20–50 words of an article, email, or report into the box.</li>
-              <li>Tap <strong>Check Text / Document</strong> to view the <strong>Synthetic Pattern Score</strong>, sentence rhythm, and flagged phrases.</li>
+              <li>Open <strong class="text-white">Station 04 (Text &amp; PDF AI Writing Checker)</strong> above.</li>
+              <li>Click <strong class="text-white">Upload PDF / TXT</strong> or paste at least 20–50 words of an article, email, or report into the box.</li>
+              <li>Tap <strong class="text-white">Check Text / Document</strong> to view the <strong class="text-white">Synthetic Pattern Score</strong>, sentence rhythm, and flagged phrases.</li>
               <li>Treat the percentage as a helpful clue—always double-check facts, citations, and sender identity independently.</li>
             </ol>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <div class="font-mono font-bold text-rose-400 mb-2">Everyday Signs Text May Be AI-Written</div>
+          <div class="rounded-lg border border-slate-800 bg-slate-950/80 p-4">
+            <div class="font-mono font-semibold text-slate-200 mb-2">Everyday Signs Text May Be AI-Written</div>
             <ul class="list-disc space-y-1.5 pl-5 text-slate-300">
               <li>Every paragraph has almost the exact same length and tone, with no personal anecdotes or concrete examples.</li>
               <li>Heavy repetition of buzzwords like <em>"tapestry"</em>, <em>"testament"</em>, <em>"evolving landscape"</em>, or <em>"it is important to note."</em></li>
@@ -481,25 +480,25 @@
     </section>
 
     <!-- Suggested Pages Next -->
-    <section class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-violet-500/25">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Suggested Pages Next</span>
-      <h2 class="mt-1.5 text-xl font-bold text-white">Practice Scenarios &amp; Related Guides</h2>
-      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
-        <a href="/sci-fi-lab" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-fuchsia-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-fuchsia-400">INTERACTIVE SIMULATOR</div>
-          <div class="mt-1 text-sm font-bold text-white">Sci-Fi Lab: Test Voice-Clone &amp; Scam Instincts →</div>
+    <section class="section-divider min-w-0 pt-10">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
+      <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Practice Scenarios &amp; Related Guides</h2>
+      <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <a href="/sci-fi-lab" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">INTERACTIVE SIMULATOR</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sci-Fi Lab: Test Voice-Clone &amp; Scam Instincts →</div>
         </a>
-        <a href="/guide-deepfakes" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-violet-400">GUIDE 07</div>
-          <div class="mt-1 text-sm font-bold text-white">Spotting AI Photos, Videos &amp; Cloned Voices →</div>
+        <a href="/guide-deepfakes" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 07</div>
+          <div class="mt-1 text-sm font-semibold text-white">Spotting AI Photos, Videos &amp; Cloned Voices →</div>
         </a>
-        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-amber-400">TOOL 03</div>
-          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Email Domains &amp; Calls →</div>
+        <a href="/sender-check" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sender Guard: Check Email Domains &amp; Calls →</div>
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-emerald-400">ALL GUIDES</div>
-          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Plain-English Safety Guides →</div>
         </a>
       </div>
     </section>
@@ -507,21 +506,21 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="text-violet-400 font-semibold transition">AI Content Checker</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="text-emerald-400 font-semibold transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -658,13 +657,13 @@
         barTextEl.textContent = `AI Clues: ${aiPct}% • Original/Cam Clues: ${origPct}%`;
         if (aiPct >= 60) {
           verdictEl.textContent = 'AI-Generated Clues Detected';
-          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-white';
         } else if (origPct >= 60) {
           verdictEl.textContent = 'Original / Camera Clues Strong';
           verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
         } else {
           verdictEl.textContent = 'Mixed / Stripped Metadata';
-          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-slate-300';
         }
 
         findingsEl.innerHTML = clues.map(item => `<li>${escapeHtml(item)}</li>`).join('');
@@ -744,7 +743,7 @@
 
       if (aiScore >= 60) {
         verdictEl.textContent = 'AI / Synthetic Voice Clues';
-        verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
+        verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-white';
       } else {
         verdictEl.textContent = 'No Strong AI Tag • Verify Tone';
         verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
@@ -860,13 +859,13 @@
 
         if (aiPoints >= 55) {
           verdictEl.textContent = 'AI Video Clues Present';
-          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-rose-400';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-white';
         } else if (camHits.length > 0) {
           verdictEl.textContent = 'Camera / Standard Clues';
           verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-emerald-400';
         } else {
           verdictEl.textContent = 'No Strong AI Tag • Inspect Frames';
-          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-amber-400';
+          verdictEl.className = 'mt-1 text-base sm:text-lg font-extrabold text-slate-300';
         }
 
         findingsEl.innerHTML = clues.map(c => `<li>${escapeHtml(c)}</li>`).join('');
@@ -1003,10 +1002,10 @@
       const verdictEl = document.getElementById('textVerdict');
       if (score >= 60) {
         verdictEl.textContent = 'AI Writing Pattern Clues High';
-        verdictEl.className = 'mt-1 text-lg font-extrabold text-amber-400';
+        verdictEl.className = 'mt-1 text-lg font-extrabold text-white';
       } else if (score >= 38) {
         verdictEl.textContent = 'Mixed / Edited Writing Clues';
-        verdictEl.className = 'mt-1 text-lg font-extrabold text-cyan-400';
+        verdictEl.className = 'mt-1 text-lg font-extrabold text-slate-300';
       } else {
         verdictEl.textContent = 'Natural / Original Writing Clues';
         verdictEl.className = 'mt-1 text-lg font-extrabold text-emerald-400';
