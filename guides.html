@@ -28,8 +28,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -41,23 +41,22 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.14) 0%, rgba(7, 11, 20, 0) 50%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(52, 211, 153, 0.45);
+    .surface-panel:hover {
+      border-color: rgba(16, 185, 129, 0.45);
       transform: translateY(-2px);
     }
     button:active, a:active {
@@ -65,28 +64,28 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Content Checker</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
         <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
@@ -99,49 +98,53 @@
 
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Content Checker</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-fuchsia-400">Sci-Fi Lab</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-300">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
         8 Practical Guides • Written in Everyday Language
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
         Online Safety <span class="text-emerald-400">Guides</span>
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
         Clear, practical steps to protect your accounts, phone line, Wi-Fi, and money—without confusing tech jargon. Pick any guide below or test your skills with our interactive tools.
       </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400 font-mono">
+        <span>By <strong class="text-white">Mr. Soulwizard</strong></span>
+        <span>•</span>
+        <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
+      </div>
     </div>
   </section>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 space-y-10">
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-12">
 
     <!-- 8 Core Guides Grid -->
     <section class="min-w-0">
       <div class="mb-6">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Step-by-Step Playbooks</span>
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Step-by-Step Playbooks</div>
         <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white">Essential Protection Guides</h2>
       </div>
 
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <a href="/guide-passwords" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-passwords" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-emerald-400">GUIDE 01</span>
-            <h3 class="mt-2 text-lg font-bold text-white">Strong Passwords &amp; Passphrases</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 01</span>
+            <h3 class="mt-2 text-base font-bold text-white">Strong Passwords &amp; Passphrases</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               Why long word-phrases beat short tricky passwords, and how to stop reusing the same password across accounts.
             </p>
@@ -149,76 +152,76 @@
           <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-2fa" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-2fa" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-cyan-400">GUIDE 02</span>
-            <h3 class="mt-2 text-lg font-bold text-white">Two-Step Login &amp; Codes</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 02</span>
+            <h3 class="mt-2 text-base font-bold text-white">Two-Step Login &amp; Codes</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               How two-factor authentication blocks break-ins even if a password leaks—and why you should never share 6-digit codes.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-cyan-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-firewall" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-firewall" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-sky-400">GUIDE 03</span>
-            <h3 class="mt-2 text-lg font-bold text-white">How Firewalls Protect Devices</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 03</span>
+            <h3 class="mt-2 text-base font-bold text-white">How Firewalls Protect Devices</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               Think of a firewall like a security gatekeeper watching what enters and leaves your phone, laptop, or home router.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-sky-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-phishing" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-phishing" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-rose-400">GUIDE 04</span>
-            <h3 class="mt-2 text-lg font-bold text-white">Spotting Fake Links &amp; Alerts</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 04</span>
+            <h3 class="mt-2 text-base font-bold text-white">Spotting Fake Links &amp; Alerts</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               How to read a web address before tapping, spot urgent fake bank or delivery messages, and verify safely.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-rose-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-sim" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-sim" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-amber-400">GUIDE 05</span>
-            <h3 class="mt-2 text-lg font-bold text-white">SIM-Swap &amp; Call Defense</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 05</span>
+            <h3 class="mt-2 text-base font-bold text-white">SIM-Swap &amp; Call Defense</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               What to do if your mobile signal suddenly drops or strange call-forwarding alerts appear on your phone.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-amber-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-wifi" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-wifi" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-teal-400">GUIDE 06</span>
-            <h3 class="mt-2 text-lg font-bold text-white">Home &amp; Public Wi-Fi Safety</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 06</span>
+            <h3 class="mt-2 text-base font-bold text-white">Home &amp; Public Wi-Fi Safety</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               Simple habits for cafés, hotels, travel hubs, and home routers so strangers on the same network cannot snoop.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-teal-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-deepfakes" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-deepfakes" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-violet-400">GUIDE 07</span>
-            <h3 class="mt-2 text-lg font-bold text-white">AI Photos, Videos &amp; Voice Clones</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 07</span>
+            <h3 class="mt-2 text-base font-bold text-white">AI Photos, Videos &amp; Voice Clones</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               How to spot synthetic images, fake videos, and cloned voice calls—and verify urgent requests by phone.
             </p>
           </div>
-          <span class="mt-4 inline-block font-mono text-xs font-semibold text-violet-400">Read Guide →</span>
+          <span class="mt-4 inline-block font-mono text-xs font-semibold text-emerald-400">Read Guide →</span>
         </a>
 
-        <a href="/guide-money" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between break-words">
+        <a href="/guide-money" class="surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
           <div>
-            <span class="font-mono text-xs font-bold text-emerald-400">GUIDE 08</span>
-            <h3 class="mt-2 text-lg font-bold text-white">Online Money &amp; 3-2-1 Backups</h3>
+            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 08</span>
+            <h3 class="mt-2 text-base font-bold text-white">Online Money &amp; 3-2-1 Backups</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               Keep spending accounts separate from savings, avoid rushed payment traps, and back up important files safely.
             </p>
@@ -229,43 +232,43 @@
     </section>
 
     <!-- Interactive Labs & Checkers Strip -->
-    <section class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/25 break-words">
+    <section class="surface-panel min-w-0 rounded-xl p-5 sm:p-8 break-words">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Put It Into Practice</span>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Put It Into Practice</div>
           <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white">Try Our Interactive Checkers &amp; Labs</h2>
           <p class="mt-2 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
             Test passwords, inspect links and senders, check photos/audio/video/text for AI clues, or practice handling scams inside the Sci-Fi Lab.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="/ai_content-checker" class="rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-500 transition">AI Content Checker</a>
-          <a href="/sci-fi-lab" class="rounded-xl bg-fuchsia-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-fuchsia-500 transition">Sci-Fi Lab</a>
-          <a href="/#tools" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition">All Tools →</a>
+          <a href="/ai_content-checker" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition">AI Reality Check</a>
+          <a href="/sci-fi-lab" class="rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">Sci-Fi Lab</a>
+          <a href="/#tools" class="rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">All Tools →</a>
         </div>
       </div>
     </section>
 
     <!-- Suggested Pages Next -->
-    <section class="glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/25">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Suggested Pages Next</span>
-      <h2 class="mt-1.5 text-xl font-bold text-white">Start With a Quick Checkup or Tool</h2>
-      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
-        <a href="/safety-checkup" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-cyan-400">TOOL 02</div>
-          <div class="mt-1 text-sm font-bold text-white">Personal Cyber Safety Checkup (5-Step Quiz) →</div>
+    <section class="min-w-0 border-t border-slate-800/90 pt-10">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
+      <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Start With a Quick Checkup or Tool</h2>
+      <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <a href="/safety-checkup" class="surface-panel rounded-xl p-4">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 02</div>
+          <div class="mt-1 text-sm font-semibold text-white">Personal Cyber Safety Checkup (5-Step Quiz) →</div>
         </a>
-        <a href="/password-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-emerald-400">TOOL 01</div>
-          <div class="mt-1 text-sm font-bold text-white">Password Strength &amp; 4-Word Generator →</div>
+        <a href="/password-checker" class="surface-panel rounded-xl p-4">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 01</div>
+          <div class="mt-1 text-sm font-semibold text-white">Password Strength &amp; 4-Word Generator →</div>
         </a>
-        <a href="/link-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-rose-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-rose-400">TOOL 04</div>
-          <div class="mt-1 text-sm font-bold text-white">Link Spotter: Inspect Suspicious URLs Safely →</div>
+        <a href="/link-checker" class="surface-panel rounded-xl p-4">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 04</div>
+          <div class="mt-1 text-sm font-semibold text-white">Link Spotter: Inspect Suspicious URLs Safely →</div>
         </a>
-        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-amber-400">TOOL 03</div>
-          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Email Domains &amp; Calls →</div>
+        <a href="/sender-check" class="surface-panel rounded-xl p-4">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sender Guard: Check Email Domains &amp; Calls →</div>
         </a>
       </div>
     </section>
@@ -273,21 +276,21 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Content Checker</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
