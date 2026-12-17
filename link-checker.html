@@ -27,8 +27,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -40,68 +40,63 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(244, 63, 94, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(168, 85, 247, 0.14) 0%, rgba(7, 11, 20, 0) 50%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(244, 63, 94, 0.25);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(244, 63, 94, 0.45);
+    .surface-panel:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .section-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
     }
     button:active, a:active {
       transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-rose-500/30 selection:text-rose-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -115,27 +110,26 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
-        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
-        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
+        <a href="/contact" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero Banner -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+  <section class="hero-surface border-b border-slate-800/90 py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-rose-500/10 px-4 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-rose-300">
-        <span class="h-2 w-2 rounded-full bg-rose-400 animate-pulse"></span>
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
         Tool 04 • Safe Browser Sandbox
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        Suspicious Link &amp; <span class="text-rose-400">Phishing Spotter</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Suspicious Link &amp; <span class="text-emerald-400">Phishing Spotter</span>
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
         Scammers often send links in texts or WhatsApp messages that look like a real company from the outside, like a fake storefront built out of cardboard. Paste any link here to inspect its true destination without opening it.
@@ -144,98 +138,98 @@
   </section>
 
   <!-- Main Tool Workspace -->
-  <main class="mx-auto max-w-4xl px-4 py-10 sm:py-12 sm:px-6 space-y-8">
-    <article class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Safe Text-Only URL Inspector</span>
-        <span class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-mono text-rose-300">Zero Connections Made</span>
+  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+    <article class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Safe Text-Only URL Inspector</span>
+        <span class="rounded-md border border-slate-700 bg-slate-950 px-3 py-1 text-xs font-mono text-slate-300">Zero Connections Made</span>
       </div>
 
       <div class="mt-6">
         <label for="urlInspectInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Paste a Suspicious Link Below</label>
         <div class="mt-2 flex flex-col sm:flex-row gap-2.5">
-          <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" onkeydown="if(event.key==='Enter'){inspectSuspiciousUrl();}" class="w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none transition" />
-          <button type="button" onclick="inspectSuspiciousUrl()" class="shrink-0 rounded-xl bg-rose-600 px-6 py-3 text-xs font-bold text-white hover:bg-rose-500 transition shadow-md shadow-rose-950/40">
+          <input id="urlInspectInput" type="text" placeholder="https://example-check.com/login" onkeydown="if(event.key==='Enter'){inspectSuspiciousUrl();}" class="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition" />
+          <button type="button" onclick="inspectSuspiciousUrl()" class="shrink-0 rounded-lg bg-emerald-600 px-6 py-3 text-xs font-semibold text-white hover:bg-emerald-500 transition cursor-pointer">
             Inspect Link
           </button>
         </div>
       </div>
 
-      <div id="urlInspectOutput" class="mt-5 rounded-xl border border-slate-800 bg-slate-950/85 p-5 text-xs sm:text-sm text-slate-300 space-y-2 break-words">
+      <div id="urlInspectOutput" class="mt-5 rounded-lg border border-slate-800 bg-slate-950 p-5 text-xs sm:text-sm text-slate-300 space-y-2 break-words">
         <div class="font-mono text-slate-400">Paste any link above. Your browser inspects the text only—no connection is made to the website.</div>
       </div>
 
-      <div class="mt-6 rounded-xl border border-slate-800/90 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed break-words">
-        <strong class="text-rose-400">Quick Rule:</strong> In a link like <code class="text-white">bank.com.verify-login.xyz</code>, the actual website is <code class="text-white">verify-login.xyz</code>—not the bank. Always read the last two parts right before the first single slash <code class="text-white">/</code>.
+      <div class="mt-6 rounded-lg border border-slate-800 bg-slate-950/75 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed break-words">
+        <strong class="text-white">Quick Rule:</strong> In a link like <code class="text-emerald-400">bank.com.verify-login.xyz</code>, the actual website is <code class="text-emerald-400">verify-login.xyz</code>—not the bank. Always read the last two parts right before the first single slash <code class="text-emerald-400">/</code>.
       </div>
     </article>
 
     <!-- How Phishing Links Trick People -->
-    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-amber-500/20">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">What to Watch For</span>
+    <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">What to Watch For</div>
       <h2 class="mt-1.5 text-xl font-bold text-white">3 Classic Link Tricks Used in Scams</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-3 text-xs text-slate-300 leading-relaxed">
-        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
-          <div class="font-mono font-bold text-rose-400">1. Subdomain Masking</div>
-          <p class="mt-1.5">Attackers put a trusted brand name at the front of a long address (<code class="text-slate-200">support-login.scam-site.com</code>) so rushed readers stop looking before the real domain.</p>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-4">
+          <div class="font-mono font-bold text-emerald-400">1. Subdomain Masking</div>
+          <p class="mt-1.5">Attackers put a trusted brand name at the front of a long address (<code class="text-white">support-login.scam-site.com</code>) so rushed readers stop looking before the real domain.</p>
         </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
-          <div class="font-mono font-bold text-amber-400">2. Urgent "Account Locked" Bait</div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-4">
+          <div class="font-mono font-bold text-white">2. Urgent "Account Locked" Bait</div>
           <p class="mt-1.5">Fake delivery, bank, or social-media alerts push you to act fast before checking whether the message came from an official channel.</p>
         </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
-          <div class="font-mono font-bold text-cyan-400">3. Open the App Directly Instead</div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/85 p-4">
+          <div class="font-mono font-bold text-white">3. Open the App Directly Instead</div>
           <p class="mt-1.5">When in doubt, ignore the link in a text or email and open the official banking or shopping app yourself.</p>
         </div>
       </div>
 
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs font-mono">
-        <a href="/sender-check" class="text-amber-400 hover:underline">← Previous: Fake Email Sender &amp; Call Guard</a>
-        <a href="/cipher-lab" class="text-sky-400 hover:underline">Next Tool: Cipher Lab &amp; Secret Encoder →</a>
+        <a href="/sender-check" class="text-slate-300 hover:text-emerald-400 transition">← Previous: Fake Email Sender &amp; Call Guard</a>
+        <a href="/cipher-lab" class="text-emerald-400 hover:underline">Next Tool: Cipher Lab &amp; Secret Encoder →</a>
       </div>
     </section>
 
     <!-- Suggested Pages Next -->
-    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-rose-500/25">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-400">Suggested Pages Next</span>
-      <h2 class="mt-1.5 text-xl font-bold text-white">Related Guides &amp; Safety Tools</h2>
-      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
-        <a href="/guide-phishing" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-amber-400">GUIDE 04</div>
-          <div class="mt-1 text-sm font-bold text-white">Spotting Fake Links, Phishing &amp; Scams →</div>
+    <section class="reveal section-divider min-w-0 pt-10">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
+      <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Related Guides &amp; Safety Tools</h2>
+      <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <a href="/guide-phishing" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 04</div>
+          <div class="mt-1 text-sm font-semibold text-white">Spotting Fake Links, Phishing &amp; Scams →</div>
         </a>
-        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-cyan-400">TOOL 03</div>
-          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Emails &amp; Calls →</div>
+        <a href="/sender-check" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sender Guard: Check Emails &amp; Calls →</div>
         </a>
-        <a href="/guide-money" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-emerald-400">GUIDE 08</div>
-          <div class="mt-1 text-sm font-bold text-white">Protecting Bank Transfers &amp; Payments →</div>
+        <a href="/guide-money" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 08</div>
+          <div class="mt-1 text-sm font-semibold text-white">Protecting Bank Transfers &amp; Payments →</div>
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-violet-400">ALL GUIDES</div>
-          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Plain-English Safety Guides →</div>
         </a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="text-rose-400 font-semibold transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="text-emerald-400 font-semibold transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="/contact" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -267,7 +261,7 @@
       let candidate = rawInput;
       const out = document.getElementById('urlInspectOutput');
       if (!candidate) {
-        out.innerHTML = '<span class="text-amber-400">Paste a link above to inspect its true destination safely.</span>';
+        out.innerHTML = '<span class="text-slate-200">Paste a link above to inspect its true destination safely.</span>';
         return;
       }
       if (!/^https?:\/\//i.test(candidate)) candidate = 'http://' + candidate;
@@ -276,7 +270,7 @@
       try {
         parsed = new URL(candidate);
       } catch (e) {
-        out.innerHTML = '<span class="text-rose-400">Malformed URL. Please paste a valid web link.</span>';
+        out.innerHTML = '<span class="text-white font-semibold">Malformed URL. Please paste a valid web link.</span>';
         return;
       }
 
@@ -298,7 +292,7 @@
       const riskyTlds = ['.xyz','.top','.click','.gq','.tk','.ml','.zip','.mov','.work'];
       if (riskyTlds.some(tld => host.endsWith(tld))) flags.push(`Uses (${escapeHtml(host.slice(host.lastIndexOf('.')))}), a domain ending frequently seen in disposable scam links.`);
 
-      const statusColor = flags.length === 0 ? 'text-emerald-400' : (flags.length === 1 ? 'text-amber-400' : 'text-rose-400');
+      const statusColor = flags.length === 0 ? 'text-emerald-400' : 'text-white';
       const statusText = flags.length === 0 ? 'No Structural Red Flags Found' : `${flags.length} Warning Signal${flags.length > 1 ? 's' : ''} Detected`;
 
       out.innerHTML = `
