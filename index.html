@@ -14,8 +14,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberShield Check — Free Online Safety Tools, Cipher Lab &amp; Everyday Guides</title>
-  <meta name="description" content="Explore 7 free browser-only online safety tools: Password Checker, Account Checkup, Fake Sender Guard, Link Spotter, Cipher Lab, AI Reality Check, and Sci-Fi Lab." />
+  <title>CyberShield Check — Simple Online Safety Checks &amp; Plain-English Guides</title>
+  <meta name="description" content="Check suspicious links, test passwords, spot fake senders, and read plain-English guides to stay safe online. Runs privately in your browser." />
   <link rel="canonical" href="https://cybershieldcheck.com/" />
   <link rel="icon" type="image/gif" href="/favicon.gif" />
   <link rel="shortcut icon" type="image/gif" href="/favicon.gif" />
@@ -45,46 +45,9 @@
       color: #e5e7eb;
       overflow-x: hidden;
     }
-
-    .hero-surface {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(11, 15, 23, 0) 62%),
-        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
-    }
-
-    .surface-panel {
-      background-color: rgba(17, 24, 39, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .surface-panel:hover {
-      transform: translateY(-3px);
-      border-color: rgba(16, 185, 129, 0.42);
-      box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.85);
-    }
-
-    .section-divider {
+    .hairline-top {
       border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .float-icon {
-      animation: floatSlow 3.8s ease-in-out infinite;
-    }
-
     button:active, a:active {
       transform: scale(0.98);
     }
@@ -126,9 +89,9 @@
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-white">
+        <span class="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
@@ -136,432 +99,187 @@
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#tools" class="text-emerald-400 font-semibold transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#what-you-can-do" class="hover:text-white transition">What You Can Do</a>
         <a href="/guides" class="hover:text-white transition">Guides</a>
         <a href="/about" class="hover:text-white transition">About</a>
         <a href="/privacy" class="hover:text-white transition">Privacy</a>
-        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
+        <a href="/contact" class="rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
+      <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden rounded-md border border-slate-800 p-2 text-slate-300 hover:text-white transition" aria-label="Open Navigation Menu">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
 
-    <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
-      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
-        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Security Guides</a>
+      <div class="flex flex-col gap-3 text-sm text-slate-300">
+        <a href="#what-you-can-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">What You Can Do</a>
+        <a href="/safety-checkup" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-medium">60-Second Safety Check</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Guides</a>
         <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
         <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
-        <a href="/contact" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+        <a href="/contact" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-20">
-    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
-      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-        7 Free Tools • 100% Private Browser Suite
-      </div>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.12]">
-        Stay Safe Online <span class="text-emerald-400">Without</span> the Stress
-      </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-        Think of your online accounts like your home—you lock the doors, check who is knocking, and inspect strange packages before opening them. Pick any interactive tool below to launch its dedicated workspace right in your browser.
+  <!-- Hero: Clear Purpose + One Clear Starting Point -->
+  <section class="bg-gradient-to-b from-slate-900/80 to-slate-950 py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        Browser-only checks • Nothing you type is sent to us
       </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <a href="#tools" class="rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition">
-          Explore All 7 Tools ↓
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+        Know if a link, sender, or password is safe <span class="text-emerald-400">before</span> you trust it.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+        Most online trouble starts with a rushed tap on a WhatsApp or SMS link, a reused password, or an urgent message pretending to be someone you know. CyberShield Check gives you calm, plain-English checks and guides you can understand in seconds.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <a href="/safety-checkup" class="rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition">
+          Start the 5-Step Safety Check →
         </a>
-        <a href="/guides" class="rounded-lg border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-white transition">
-          Read Security Guides
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visual Tool Command Grid -->
-  <main id="tools" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 scroll-mt-20">
-    <div class="reveal mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-      <div>
-        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Interactive Tool Deck</div>
-        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Click Any Tool to Launch</h2>
-      </div>
-      <p class="text-xs font-mono text-slate-400">Every tool runs locally in your browser—zero private data uploaded.</p>
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-      <!-- CARD 01: Password Lock & Generator -->
-      <a href="/password-checker" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 01</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="float-icon flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">••••-••••-94</div>
-                <div class="mt-1.5 h-1.5 w-24 rounded-full bg-slate-800 overflow-hidden">
-                  <div class="h-full w-4/5 rounded-full bg-emerald-400"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">Password Strength &amp; Generator</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Test how fast hackers could guess your password and create strong 4-word passphrases with one-click copy.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open Password Checker ↗
-        </div>
-      </a>
-
-      <!-- CARD 02: Personal Account Checkup -->
-      <a href="/safety-checkup" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 02</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">SCORE: 100/100</div>
-                <div class="text-[10px] text-slate-400">5-Step Home Check</div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">Personal Cyber Safety Checkup</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Answer 5 quick everyday questions to spot weak locks on your email, phone number, and backups.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open Safety Checkup ↗
-        </div>
-      </a>
-
-      <!-- CARD 03: Fake Email Sender & Call Guard -->
-      <a href="/sender-check" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 03</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="float-icon flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">SPF + DMARC</div>
-                <div class="text-[10px] text-slate-400">+ *#21# Call Guard</div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">Fake Email Sender &amp; Call Guard</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Verify whether an email domain blocks scammers from faking its address, plus phone call-forwarding codes.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open Sender &amp; Call Guard ↗
-        </div>
-      </a>
-
-      <!-- CARD 04: Suspicious Link Spotter -->
-      <a href="/link-checker" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 04</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">SAFE SANDBOX</div>
-                <div class="text-[10px] text-slate-400">Inspect Before Tapping</div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">Suspicious Link &amp; Phishing Spotter</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Paste any WhatsApp, SMS, or email link to reveal its true destination without opening the website.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open Link Spotter ↗
-        </div>
-      </a>
-
-      <!-- CARD 05: Cipher Lab -->
-      <a href="/cipher-lab" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 05</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="float-icon flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">A → D • SHIFT +3</div>
-                <div class="text-[10px] text-slate-400">Secret Message Lab</div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">Cipher Lab &amp; Secret Encoder</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Lock and unlock private notes using classic shift ciphers and turn simple phrases into tougher passwords.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open Cipher Lab ↗
-        </div>
-      </a>
-
-      <!-- CARD 06: AI Reality Check -->
-      <a href="/ai_content-checker" class="reveal surface-panel group min-w-0 rounded-xl p-6 flex flex-col justify-between break-words">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 06</span>
-            <span class="font-mono text-xs text-slate-300 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all">Launch →</span>
-          </div>
-
-          <div class="my-5 flex h-24 items-center justify-center rounded-lg border border-slate-800 bg-slate-950/90">
-            <div class="flex items-center gap-3">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div class="font-mono text-left">
-                <div class="text-xs font-bold text-white">PHOTO • VIDEO • TEXT</div>
-                <div class="text-[10px] text-slate-400">Deepfake Reality Lab</div>
-              </div>
-            </div>
-          </div>
-
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition">AI &amp; Deepfake Reality Check</h3>
-          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
-            Scan photos, inspect video tags, check AI writing patterns, and verify media before trusting or sharing.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 font-mono text-[11px] text-emerald-400">
-          Open AI Reality Check ↗
-        </div>
-      </a>
-
-      <!-- CARD 07: Sci-Fi Lab (Full-Width Featured Card on Desktop) -->
-      <a href="/sci-fi-lab" class="reveal surface-panel group min-w-0 sm:col-span-2 lg:col-span-3 rounded-xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 break-words">
-        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left min-w-0">
-          <div class="float-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
-            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">TOOL 07 • INTERACTIVE LAB</span>
-              <span class="font-mono text-[11px] text-slate-400">Future Tech &amp; Cyber Simulation</span>
-            </div>
-            <h3 class="mt-1.5 text-xl font-bold text-white group-hover:text-emerald-400 transition">Sci-Fi Lab — Interactive Future Security Deck</h3>
-            <p class="mt-1 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Step inside our interactive sci-fi security simulation deck to explore futuristic cyber defenses, signals, and interactive experiments.
-            </p>
-          </div>
-        </div>
-        <span class="shrink-0 rounded-lg bg-emerald-600 px-5 py-2.5 font-mono text-xs font-semibold text-white group-hover:bg-emerald-500 transition">
-          Launch Sci-Fi Lab ↗
-        </span>
-      </a>
-
-    </div>
-  </main>
-
-  <!-- Everyday Online Safety Guides Preview -->
-  <section id="guides" class="section-divider bg-slate-900/45 py-16 scroll-mt-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
-        <div class="min-w-0">
-          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Free Plain-English Learning</div>
-          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">8-Topic Everyday Safety Library</h2>
-          <p class="mt-2 max-w-2xl text-sm text-slate-300 leading-relaxed">
-            Jump straight into any dedicated masterclass guide below—written in clear everyday language with real-life examples, comparison tables, and practical checklists.
-          </p>
-        </div>
-        <a href="/guides" class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition shrink-0">
-          Open Full Guides Library →
-        </a>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        <a href="/guide-passwords" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 01 • PASSWORDS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Estate Gates vs. Tiny Latches</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Why 4-word passphrases defeat guessing software and how to manage 50+ accounts safely.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 01 →</span>
-        </a>
-
-        <a href="/guide-2fa" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 02 • 2FA &amp; PASSKEYS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Key + Security Badge Logins</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Compare SMS codes, authenticator apps, and passkeys—and store recovery codes safely.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 02 →</span>
-        </a>
-
-        <a href="/guide-firewall" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 03 • FIREWALLS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Your Estate Security Gate</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              How router, device, and web firewalls filter traffic—and what a firewall cannot stop alone.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 03 →</span>
-        </a>
-
-        <a href="/guide-phishing" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 04 • FAKE LINKS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Cardboard Bank Branches</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Read real web domains before the first slash and spot urgent bank or WhatsApp traps.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 04 →</span>
-        </a>
-
-        <a href="/guide-sim" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 05 • PHONE &amp; SIM</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">SIM-Swap &amp; Call Defense</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Audit call forwarding with <code class="text-emerald-400">*#21#</code> and lock down carrier number transfers.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 05 →</span>
-        </a>
-
-        <a href="/guide-wifi" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 06 • WI-FI SAFETY</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Home &amp; Public Hotspots</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Harden your home router, set up a Guest Wi-Fi network, and avoid fake public hotspots.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 06 →</span>
-        </a>
-
-        <a href="/guide-deepfakes" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 07 • AI &amp; VOICE</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Deepfakes &amp; Voice Clones</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Spot synthetic photos and videos and use a family safe word against cloned-voice calls.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 07 →</span>
-        </a>
-
-        <a href="/guide-money" class="reveal group surface-panel min-w-0 rounded-xl p-5 flex flex-col justify-between break-words">
-          <div>
-            <span class="font-mono text-xs font-semibold text-emerald-400">GUIDE 08 • MONEY &amp; BACKUPS</span>
-            <h3 class="mt-2 text-base font-bold text-white group-hover:text-emerald-400 transition">Banking &amp; 3-2-1 Backups</h3>
-            <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Separate spending wallets from savings and back up irreplaceable files with the 3-2-1 rule.
-            </p>
-          </div>
-          <span class="mt-4 font-mono text-[11px] text-emerald-400 group-hover:translate-x-1 transition-transform">Read Guide 08 →</span>
+        <a href="#what-you-can-do" class="text-sm font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white hover:decoration-emerald-400 transition">
+          See how each check works
         </a>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="section-divider py-14 scroll-mt-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <div class="reveal surface-panel min-w-0 rounded-xl p-6 sm:p-8 break-words">
-        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">About CyberShield Check</div>
-        <h2 class="mt-2 text-2xl font-bold text-white">Practical Online Safety Tools &amp; Independent Guides</h2>
-        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-          <strong class="text-white">CyberShield Check</strong> (<code class="text-emerald-400">cybershieldcheck.com</code>) was created by <strong class="text-white">Mr. Soulwizard</strong> to give everyday users, remote workers, and small business owners practical tools and clear guidance to protect their digital lives without handing sensitive data to external servers.
+  <!-- Everyday Situations (Editorial Rows, Not Box Grids) -->
+  <main class="mx-auto max-w-4xl px-4 sm:px-6">
+    <section id="what-you-can-do" class="py-14 sm:py-16 scroll-mt-20">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">What you can check right here</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Pick the situation that matches what is in front of you. Each tool runs directly in your browser.
         </p>
-        <div class="mt-5 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
-          <span>Official Contact: <a href="/contact" class="text-emerald-400 underline hover:text-emerald-300">official@cybershieldcheck.com</a></span>
-          <span>•</span>
-          <a href="/about" class="text-emerald-400 underline hover:text-emerald-300">Read Full Story →</a>
+      </div>
+
+      <div class="mt-10 divide-y divide-slate-800/90 border-y border-slate-800/90">
+        <div class="py-7 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="max-w-xl">
+            <h3 class="text-lg font-semibold text-white">Someone sent you a suspicious link on WhatsApp, SMS, or email</h3>
+            <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              Paste the link to see the real website address hiding behind lookalike names or extra text—without opening the page.
+            </p>
+          </div>
+          <a href="/link-checker" class="shrink-0 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+            Inspect a link →
+          </a>
+        </div>
+
+        <div class="py-7 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="max-w-xl">
+            <h3 class="text-lg font-semibold text-white">You need a strong password or want to test an old one</h3>
+            <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              See how quickly guessing software can crack a password, or generate an easy-to-remember four-word passphrase.
+            </p>
+          </div>
+          <a href="/password-checker" class="shrink-0 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+            Check passwords →
+          </a>
+        </div>
+
+        <div class="py-7 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="max-w-xl">
+            <h3 class="text-lg font-semibold text-white">You want to verify an email domain or check phone call forwarding</h3>
+            <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              Check whether a sender's domain publishes anti-impersonation records, and see the keypad codes (<code class="font-mono text-emerald-400">*#21#</code> and <code class="font-mono text-emerald-400">##002#</code>) to check or clear call forwarding.
+            </p>
+          </div>
+          <a href="/sender-check" class="shrink-0 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+            Check sender &amp; calls →
+          </a>
+        </div>
+
+        <div class="py-7 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="max-w-xl">
+            <h3 class="text-lg font-semibold text-white">You're unsure if a photo, video, or message looks AI-made—or want to practice</h3>
+            <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              Use <a href="/ai_content-checker" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">AI Reality Check</a> to spot synthetic clues, <a href="/cipher-lab" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">Cipher Lab</a> to play with letter shifts and passwords, or <a href="/sci-fi-lab" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">Sci-Fi Lab</a> to practice threat decisions in a simulation.
+            </p>
+          </div>
+          <a href="/ai_content-checker" class="shrink-0 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+            Open AI check →
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Plain-English Guides (Clean Two-Column Reading List) -->
+    <section class="hairline-top py-14 sm:py-16">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Plain-English Safety Guides</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Short, practical explanations without heavy jargon—built for everyday people, families, and small businesses.
+          </p>
+        </div>
+        <a href="/guides" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+          All 8 guides →
+        </a>
+      </div>
+
+      <ol class="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2 text-sm">
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">01</span>
+          <a href="/guide-passwords" class="font-medium text-slate-200 hover:text-emerald-400 transition">Why long passphrases beat short tricky passwords</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">02</span>
+          <a href="/guide-2fa" class="font-medium text-slate-200 hover:text-emerald-400 transition">Two-step login, authenticator apps, and passkeys</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">03</span>
+          <a href="/guide-firewall" class="font-medium text-slate-200 hover:text-emerald-400 transition">How firewalls protect your devices—and what they don't stop</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">04</span>
+          <a href="/guide-phishing" class="font-medium text-slate-200 hover:text-emerald-400 transition">Spotting fake links and urgent scam messages</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">05</span>
+          <a href="/guide-sim" class="font-medium text-slate-200 hover:text-emerald-400 transition">Protecting your SIM card, number, and calls</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">06</span>
+          <a href="/guide-wifi" class="font-medium text-slate-200 hover:text-emerald-400 transition">Staying safe on home and public Wi-Fi</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">07</span>
+          <a href="/guide-deepfakes" class="font-medium text-slate-200 hover:text-emerald-400 transition">Spotting AI images, videos, and voice-clone calls</a>
+        </li>
+        <li class="flex items-baseline gap-3 border-b border-slate-800/70 pb-3.5">
+          <span class="font-mono text-xs text-emerald-400">08</span>
+          <a href="/guide-money" class="font-medium text-slate-200 hover:text-emerald-400 transition">Safer online payments and backing up important files</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Quiet About Strip -->
+    <section class="hairline-top py-12 sm:py-14">
+      <div class="max-w-2xl text-sm text-slate-300 leading-relaxed">
+        <p>
+          <strong class="text-white">CyberShield Check</strong> (<code class="font-mono text-xs text-emerald-400">cybershieldcheck.com</code>) is created by <strong class="text-white">Mr. Soulwizard</strong> to make basic digital safety practical and easy to follow. Questions or feedback? Reach out at <a href="/contact" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">official@cybershieldcheck.com</a> or read more on the <a href="/about" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">About page</a>.
+        </p>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div>
         <span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Check</a>
         <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
         <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
         <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
         <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
@@ -574,19 +292,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    });
-  </script>
 </body>
 </html>
