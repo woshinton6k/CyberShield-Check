@@ -28,8 +28,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -41,74 +41,64 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(244, 63, 94, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
-        radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(244, 63, 94, 0.24);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .glass-card:hover {
-      border-color: rgba(244, 63, 94, 0.45);
+    .chapter-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
     }
     button:active, a:active {
       transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-rose-500/30 selection:text-rose-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
-    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-150"></div>
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-emerald-500 transition-all duration-150"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -122,73 +112,79 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero-glow border-b border-slate-800/70 py-14 sm:py-16">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-rose-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-rose-300">
-        <span class="h-2 w-2 rounded-full bg-rose-400 animate-pulse"></span>
-        Guide 08 Masterclass • Online Money Defense &amp; The 3-2-1 Backup Rule
+  <!-- Hero Header -->
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+        Guide 08 • Online Money Defense &amp; The 3-2-1 Backup Rule
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        Protecting Your <span class="text-rose-400">Money Online</span> &amp; Backing Up Files With the <span class="text-emerald-400">3-2-1 Rule</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.15]">
+        Protecting Your Money Online &amp; Backing Up Files With the <span class="text-emerald-400">3-2-1 Rule</span>
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+      <p class="mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
         Never carry your entire life savings inside the same wallet you pull out in a crowded market—and never keep your family photos, business records, or certificates on a single phone or drive. Learn how to ring-fence your money and protect your irreplaceable files against theft, failure, and ransomware.
       </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="/safety-checkup" class="rounded-xl bg-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-rose-950/50 hover:bg-rose-500 transition">
+      <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
+        <span>By <strong class="text-white">Mr. Soulwizard</strong></span>
+        <span>•</span>
+        <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
+        <span>•</span>
+        <span>8 min read</span>
+      </div>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="/safety-checkup" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">
           Take Complete Safety Checkup ↗
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-rose-400/50 transition">
+        <a href="/guides" class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
           ← All 8 Guides
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Main Article + Sticky Chapter Sidebar -->
+  <!-- Main Editorial Layout + Sticky Index -->
   <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="grid gap-8 lg:grid-cols-12">
+    <div class="grid gap-10 lg:grid-cols-12">
 
       <!-- Sticky Sidebar -->
-      <aside class="lg:col-span-4">
-        <div class="sticky top-24 space-y-6">
-          <div class="glass-card rounded-2xl p-5">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapters in This Guide</div>
-            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
-              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">1. Vault Account vs. Everyday Pocket Wallet</a>
-              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">2. Six Habits That Protect Online Money</a>
-              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">3. Why Virtual Cards Beat Main Debit Cards</a>
-              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">4. The 3-2-1 Backup Rule Explained</a>
-              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">5. Why Cloud Sync Is Not a Complete Backup</a>
-              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">6. Real-Life Scenario: Phone Loss &amp; Ransomware</a>
-              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">7. Money &amp; Backup Myths vs. Facts</a>
-              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-rose-400 transition">8. Complete Masterclass Review</a>
+      <aside class="lg:col-span-4 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">In This Guide</div>
+            <nav class="mt-3.5 space-y-1.5 text-xs text-slate-300">
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">01. Vault Account vs. Everyday Pocket Wallet</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">02. Six Habits That Protect Online Money</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">03. Why Virtual Cards Beat Main Debit Cards</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">04. The 3-2-1 Backup Rule Explained</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">05. Why Cloud Sync Is Not a Complete Backup</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">06. Phone Loss &amp; Ransomware on a Monday</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">07. Money &amp; Backup Myths vs. Facts</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">08. Your Four-Part Protection Routine</a>
             </nav>
           </div>
 
-          <div class="glass-card rounded-2xl p-5 border-emerald-500/25">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Test Your Readiness</div>
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Test Your Readiness</div>
             <p class="mt-2 text-xs text-slate-300 leading-relaxed">
               Run our 5-step Personal Cyber Safety Checkup to score your email, password, mobile line, and backup resilience.
             </p>
             <div class="mt-4 space-y-2">
-              <a href="/safety-checkup" class="block w-full rounded-xl bg-rose-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-rose-500 transition">
+              <a href="/safety-checkup" class="block w-full rounded-lg bg-emerald-600 px-4 py-2 text-center text-xs font-semibold text-white hover:bg-emerald-500 transition">
                 Launch Safety Checkup ↗
               </a>
-              <a href="/guides" class="block w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+              <a href="/guides" class="block w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-center text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
                 Browse All 8 Guides ↗
               </a>
             </div>
@@ -196,12 +192,12 @@
         </div>
       </aside>
 
-      <!-- Long-Form Masterclass Content -->
-      <article class="lg:col-span-8 space-y-8">
+      <!-- Long-Form Editorial Article -->
+      <article class="lg:col-span-8 min-w-0 space-y-10 break-words">
 
         <!-- Chapter 1 -->
-        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapter 01 • Financial Separation</span>
+        <section id="ch-1" class="reveal min-w-0 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">01 • Financial Separation</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Your Vault Account vs. Your Everyday Pocket Wallet</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
@@ -214,26 +210,26 @@
         </section>
 
         <!-- Chapter 2 -->
-        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 02 • Practical Money Shield</span>
+        <section id="ch-2" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">02 • Practical Money Shield</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Six Everyday Habits That Protect Your Money Online</h2>
           <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <li><strong>Separate Your Spending Account From Savings:</strong> Keep a dedicated everyday checking/wallet account funded only with what you need for weekly bills and online purchases.</li>
-            <li><strong>Use a Dedicated Banking Email Address:</strong> Create a private email address used strictly for banking, investments, and government portals—never for newsletters, social media, or shopping sign-ups.</li>
-            <li><strong>Lower Daily Transfer &amp; Card Limits:</strong> Set reasonable daily transfer caps inside your banking app so a stolen session or compromised card cannot drain an account in one transaction.</li>
-            <li><strong>Turn On Instant Transaction Alerts (Push + Email):</strong> Real-time alerts let you spot an unauthorized $2 test charge within seconds and freeze your card before larger charges follow.</li>
-            <li><strong>Avoid Saving Card Numbers on Unfamiliar Stores:</strong> Only save payment methods on major, well-established platforms protected by two-step login.</li>
-            <li><strong>Never Approve Unknown Prompt or Mandate Requests:</strong> Read every confirmation screen carefully before entering a transaction PIN or biometric approval.</li>
+            <li><strong class="text-white">Separate Your Spending Account From Savings:</strong> Keep a dedicated everyday checking/wallet account funded only with what you need for weekly bills and online purchases.</li>
+            <li><strong class="text-white">Use a Dedicated Banking Email Address:</strong> Create a private email address used strictly for banking, investments, and government portals—never for newsletters, social media, or shopping sign-ups.</li>
+            <li><strong class="text-white">Lower Daily Transfer &amp; Card Limits:</strong> Set reasonable daily transfer caps inside your banking app so a stolen session or compromised card cannot drain an account in one transaction.</li>
+            <li><strong class="text-white">Turn On Instant Transaction Alerts (Push + Email):</strong> Real-time alerts let you spot an unauthorized small test charge within seconds and freeze your card before larger charges follow.</li>
+            <li><strong class="text-white">Avoid Saving Card Numbers on Unfamiliar Stores:</strong> Only save payment methods on major, well-established platforms protected by two-step login.</li>
+            <li><strong class="text-white">Never Approve Unknown Prompt or Mandate Requests:</strong> Read every confirmation screen carefully before entering a transaction PIN or biometric approval.</li>
           </ol>
         </section>
 
         <!-- Chapter 3 -->
-        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 03 • Smart Checkout Tool</span>
+        <section id="ch-3" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Smart Checkout Tool</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Why Virtual Cards Beat Typing Your Main Debit Card Online</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              Many banks and fintech apps let you create a <strong>virtual debit or credit card</strong> in seconds. A virtual card carries its own separate 16-digit number, expiry date, and security code—meaning your real primary bank card number is never exposed to online merchants.
+              Many banks and fintech apps let you create a <strong class="text-white">virtual debit or credit card</strong> in seconds. A virtual card carries its own separate 16-digit number, expiry date, and security code—meaning your real primary bank card number is never exposed to online merchants.
             </p>
             <p>
               You can set a strict spending cap on a virtual card, lock it to a single subscription, or freeze and delete it with one tap the moment a free trial ends or a website looks suspicious.
@@ -242,109 +238,124 @@
         </section>
 
         <!-- Chapter 4 -->
-        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 04 • File Resilience</span>
+        <section id="ch-4" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">04 • File Resilience</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">The 3-2-1 Backup Rule Explained in Plain English</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
               Phones get dropped in water, laptops suffer sudden hard-drive failures, bags get stolen on transit, and ransomware locks every file it can reach. If your family photos, school certificates, tax receipts, or business records live in only one place, a single bad afternoon erases years of work.
             </p>
             <p>
-              Security professionals rely on the <strong>3-2-1 Backup Rule</strong> because it is simple enough for any household or small business to maintain:
+              Security professionals rely on the <strong class="text-white">3-2-1 Backup Rule</strong> because it is simple enough for any household or small business to maintain:
             </p>
             <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
-              <li><strong>3 Total Copies of Important Data:</strong> Your main working copy plus at least two backups.</li>
-              <li><strong>2 Different Storage Media Types:</strong> For example, your phone/laptop internal drive <em>plus</em> an external USB drive or second device—so a single device failure cannot destroy both copies.</li>
-              <li><strong>1 Off-Site / Cloud Copy:</strong> At least one copy stored away from your home or office (such as encrypted cloud storage or a drive kept at a trusted relative's home) to survive fire, flood, or burglary.</li>
+              <li><strong class="text-white">3 Total Copies of Important Data:</strong> Your main working copy plus at least two backups.</li>
+              <li><strong class="text-white">2 Different Storage Media Types:</strong> For example, your phone/laptop internal drive <em class="text-white">plus</em> an external USB drive or second device—so a single device failure cannot destroy both copies.</li>
+              <li><strong class="text-white">1 Off-Site / Cloud Copy:</strong> At least one copy stored away from your home or office (such as encrypted cloud storage or a drive kept at a trusted relative's home) to survive fire, flood, or burglary.</li>
             </ul>
           </div>
         </section>
-
         <!-- Chapter 5 -->
-        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 05 • Crucial Distinction</span>
+        <section id="ch-5" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">05 • Crucial Distinction</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Why Everyday Cloud Sync Is Not a Complete Backup</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
               Services like Google Drive, iCloud, and OneDrive are fantastic for convenience—but if you delete a folder by mistake or ransomware encrypts files on your synced laptop, the sync folder often mirrors that deletion or corruption to the cloud within seconds.
             </p>
             <p>
-              To make your off-site copy a true safety net, turn on <strong>Version History</strong> in your cloud storage and keep an <strong>offline external drive</strong> that stays unplugged except when you run your weekly or monthly backup.
+              To make your off-site copy a true safety net, turn on <strong class="text-white">Version History</strong> in your cloud storage and keep an <strong class="text-white">offline external drive</strong> that stays unplugged except when you run your weekly or monthly backup.
             </p>
           </div>
         </section>
 
         <!-- Chapter 6 -->
-        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-rose-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapter 06 • Real-Life Scenario</span>
+        <section id="ch-6" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">06 • Real-Life Scenario</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Stolen Phone or Ransomware Lockout on a Monday Morning</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
               Imagine losing your phone on a trip—or turning on your work computer to find every invoice and photo locked by ransomware demanding payment.
             </p>
-            <div class="rounded-xl border border-rose-500/30 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-200">
-              <strong class="text-rose-400">Why Preparation Makes You Unshakeable:</strong>
-              <ul class="mt-2 list-disc space-y-1.5 pl-5">
-                <li><strong>Money stays safe:</strong> Your main savings sits in a separate vault account, your daily card limit is capped, and you can freeze your phone line and banking app immediately.</li>
-                <li><strong>Files stay intact:</strong> You never pay a ransom—you wipe or replace the device and restore your clean files from your unplugged backup drive and versioned cloud storage.</li>
+            <div class="surface-panel rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-300 border-l-2 border-l-emerald-500">
+              <strong class="text-white">Why Preparation Makes You Unshakeable:</strong>
+              <ul class="mt-2.5 list-disc space-y-2 pl-5">
+                <li><strong class="text-white">Money stays safe:</strong> Your main savings sits in a separate vault account, your daily card limit is capped, and you can freeze your phone line and banking app immediately.</li>
+                <li><strong class="text-white">Files stay intact:</strong> You never pay a ransom—you wipe or replace the device and restore your clean files from your unplugged backup drive and versioned cloud storage.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Chapter 7 -->
-        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 07 • Myths vs. Facts</span>
+        <section id="ch-7" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">07 • Myths vs. Facts</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Money &amp; Backup Myths vs. Everyday Facts</h2>
-          <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "I only need one backup drive sitting beside my laptop."</div>
-              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> If a power surge, theft, or house fire hits that desk, both the laptop and the drive beside it are lost together. That is why the "1" in 3-2-1 requires an off-site copy.</p>
+          <div class="mt-4 divide-y divide-slate-800/80 border-y border-slate-800/80 text-sm text-slate-300 leading-relaxed">
+            <div class="py-4">
+              <div class="font-mono text-xs font-semibold text-slate-400">MYTH: "I only need one backup drive sitting beside my laptop."</div>
+              <p class="mt-1.5"><strong class="text-emerald-400">FACT:</strong> If a power surge, theft, or house fire hits that desk, both the laptop and the drive beside it are lost together. That is why the "1" in 3-2-1 requires an off-site copy.</p>
             </div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "Paying a ransomware demand guarantees I will get my files back."</div>
-              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> Many victims who pay never receive working decryption keys or are targeted again. Clean offline backups are the only reliable recovery plan.</p>
+            <div class="py-4">
+              <div class="font-mono text-xs font-semibold text-slate-400">MYTH: "Paying a ransomware demand guarantees I will get my files back."</div>
+              <p class="mt-1.5"><strong class="text-emerald-400">FACT:</strong> Many victims who pay never receive working decryption keys or are targeted again. Clean offline backups are the only reliable recovery plan.</p>
             </div>
           </div>
         </section>
 
         <!-- Chapter 8 -->
-        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/30">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Chapter 08 • Complete Masterclass Review</span>
+        <section id="ch-8" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">08 • Complete Masterclass Review</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Your Four-Part Money &amp; Data Protection Routine</h2>
           <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <li><strong>Ring-Fence Your Cash:</strong> Keep savings separate from your everyday spending wallet or virtual card.</li>
-            <li><strong>Enable Instant Alerts &amp; Caps:</strong> Catch unauthorized test charges immediately and cap daily transfers.</li>
-            <li><strong>Follow 3-2-1 for Important Files:</strong> 3 copies, 2 media types, 1 off-site/versioned copy.</li>
-            <li><strong>Test a Restore Once a Quarter:</strong> Open a backed-up file to confirm your backup actually works before an emergency hits.</li>
+            <li><strong class="text-white">Ring-Fence Your Cash:</strong> Keep savings separate from your everyday spending wallet or virtual card.</li>
+            <li><strong class="text-white">Enable Instant Alerts &amp; Caps:</strong> Catch unauthorized test charges immediately and cap daily transfers.</li>
+            <li><strong class="text-white">Follow 3-2-1 for Important Files:</strong> 3 copies, 2 media types, 1 off-site/versioned copy.</li>
+            <li><strong class="text-white">Test a Restore Once a Quarter:</strong> Open a backed-up file to confirm your backup actually works before an emergency hits.</li>
           </ol>
 
           <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5 text-xs font-mono">
-            <a href="/guide-deepfakes" class="text-violet-400 hover:underline">← Previous: Guide 07 — Spotting AI Photos &amp; Voice Clones</a>
-            <a href="/safety-checkup" class="text-emerald-400 font-bold hover:underline">Finish With 5-Step Safety Checkup →</a>
+            <a href="/guide-deepfakes" class="text-slate-300 hover:text-emerald-400 transition">← Previous: Guide 07 — Spotting AI Photos &amp; Voice Clones</a>
+            <a href="/safety-checkup" class="text-emerald-400 font-semibold hover:underline">Finish With 5-Step Safety Checkup →</a>
+          </div>
+        </section>
+
+        <!-- Author Note -->
+        <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">About the Author</div>
+              <div class="mt-1 text-sm font-bold text-white">Mr. Soulwizard — CyberShield Check</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed max-w-xl">
+                Plain-English guides and browser-only safety tools built to help everyday users protect their accounts, spot scams early, and browse with less stress.
+              </p>
+            </div>
+            <a href="/about" class="shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition text-center">
+              Read About Page →
+            </a>
           </div>
         </section>
 
         <!-- Suggested Pages -->
-        <section class="reveal glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Suggested Pages Next</span>
+        <section class="reveal chapter-divider min-w-0 pt-10">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
           <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Continue Protecting Your Accounts &amp; Devices</h2>
           <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
-            <a href="/safety-checkup" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-rose-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-rose-400">INTERACTIVE AUDIT</div>
-              <div class="mt-1 text-sm font-bold text-white">5-Step Personal Cyber Safety Checkup →</div>
+            <a href="/safety-checkup" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">INTERACTIVE AUDIT</div>
+              <div class="mt-1 text-sm font-semibold text-white">5-Step Personal Cyber Safety Checkup →</div>
             </a>
-            <a href="/guide-sim" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-emerald-400">GUIDE 05</div>
-              <div class="mt-1 text-sm font-bold text-white">SIM-Swap &amp; Mobile Line Defense →</div>
+            <a href="/guide-sim" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 05</div>
+              <div class="mt-1 text-sm font-semibold text-white">SIM-Swap &amp; Mobile Line Defense →</div>
             </a>
-            <a href="/guide-2fa" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-cyan-400">GUIDE 02</div>
-              <div class="mt-1 text-sm font-bold text-white">Two-Factor Authentication &amp; Passkeys →</div>
+            <a href="/guide-2fa" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 02</div>
+              <div class="mt-1 text-sm font-semibold text-white">Two-Factor Authentication &amp; Passkeys →</div>
             </a>
-            <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-amber-400">ALL GUIDES</div>
-              <div class="mt-1 text-sm font-bold text-white">Browse All 8 Safety Masterclasses →</div>
+            <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+              <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Safety Masterclasses →</div>
             </a>
           </div>
         </section>
@@ -354,34 +365,48 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
 
   <script>
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      document.getElementById('readProgressBar').style.width = `${pct}%`;
-    }, { passive: true });
-
     document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('readProgressBar');
+      const revealEls = document.querySelectorAll('.reveal');
+
+      const showVisible = () => {
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+            el.classList.add('visible');
+          }
+        });
+      };
+
+      const updateProgress = () => {
+        if (bar) {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          bar.style.width = `${pct}%`;
+        }
+        showVisible();
+      };
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -389,8 +414,11 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      }, { threshold: 0.05 });
+
+      revealEls.forEach(el => observer.observe(el));
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      showVisible();
     });
   </script>
 </body>
