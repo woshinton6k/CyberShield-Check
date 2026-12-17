@@ -27,8 +27,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -40,68 +40,63 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 11, 20, 0) 50%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .surface-panel:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .section-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
     }
     button:active, a:active {
       transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="/contact" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -115,27 +110,26 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
-        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
-        <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
+        <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Security Guides</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
+        <a href="/contact" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero Banner -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
+  <section class="hero-surface border-b border-slate-800/90 py-12 sm:py-16">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
-        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
         Tool 02 • 5-Step Account Checkup
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        Personal Cyber <span class="text-cyan-400">Safety Checkup</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Personal Cyber <span class="text-emerald-400">Safety Checkup</span>
       </h1>
       <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
         Just like checking that your front door, back gate, and windows are latched before going to sleep, answer 5 quick everyday questions to spot any weak points in your online accounts or phone line.
@@ -144,18 +138,18 @@
   </section>
 
   <!-- Main Tool Workspace -->
-  <main class="mx-auto max-w-4xl px-4 py-10 sm:py-12 sm:px-6 space-y-8">
-    <article class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Interactive Account Audit</span>
-        <span id="quizProgressBadge" class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-300">
+  <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+    <article class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Interactive Account Audit</span>
+        <span id="quizProgressBadge" class="rounded-md border border-slate-700 bg-slate-950 px-3 py-1 text-xs font-mono text-slate-300">
           Question 1 of 5
         </span>
       </div>
 
       <!-- Progress Bar -->
       <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-800">
-        <div id="quizProgressBar" class="h-full w-1/5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"></div>
+        <div id="quizProgressBar" class="h-full w-1/5 rounded-full bg-emerald-500 transition-all duration-300"></div>
       </div>
 
       <div id="quizContainer" class="mt-6">
@@ -163,82 +157,82 @@
         <div id="quizOptions" class="mt-5 space-y-3"></div>
       </div>
 
-      <div id="quizResult" class="hidden mt-6 rounded-2xl border border-cyan-500/35 bg-slate-950/90 p-5 sm:p-6 transition-all break-words">
+      <div id="quizResult" class="hidden mt-6 rounded-xl border border-emerald-500/35 bg-slate-950 p-5 sm:p-6 transition-all break-words">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Your Personal Safety Score</span>
-          <span id="quizScoreBadge" class="font-mono text-2xl font-extrabold text-cyan-400">0 / 100</span>
+          <span id="quizScoreBadge" class="font-mono text-2xl font-extrabold text-emerald-400">0 / 100</span>
         </div>
         <p id="quizSummary" class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed"></p>
         <div class="mt-4">
-          <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Recommended Next Steps:</div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Recommended Next Steps:</div>
           <ul id="quizActionList" class="mt-2 space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5"></ul>
         </div>
-        <button type="button" onclick="resetQuiz()" class="mt-6 rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-cyan-500 transition">
+        <button type="button" onclick="resetQuiz()" class="mt-6 rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition cursor-pointer">
           Retake Checkup
         </button>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-4 text-xs text-slate-400">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
         <span>Your answers stay 100% private in your browser</span>
-        <button type="button" onclick="resetQuiz()" class="font-mono text-cyan-400 hover:underline">Reset Quiz</button>
+        <button type="button" onclick="resetQuiz()" class="font-mono text-emerald-400 hover:underline cursor-pointer">Reset Quiz</button>
       </div>
     </article>
 
     <!-- Context & Next Navigation Card -->
-    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-emerald-500/20">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Why These 5 Checks Matter</span>
+    <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-8">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Why These 5 Checks Matter</div>
       <h2 class="mt-1.5 text-xl font-bold text-white">Closing the Most Common Everyday Gaps</h2>
       <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
         Most personal account takeovers do not start with complex hacking—they happen through reused passwords, unprotected email logins, unverified urgent links, SIM swaps, or losing files on a single unbacked-up phone or laptop. Fixing even one or two weak spots makes a real difference.
       </p>
 
       <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs font-mono">
-        <a href="/password-checker" class="text-emerald-400 hover:underline">← Previous: Password Strength Checker</a>
-        <a href="/sender-check" class="text-amber-400 hover:underline">Next Tool: Fake Email Sender &amp; Call Guard →</a>
+        <a href="/password-checker" class="text-slate-300 hover:text-emerald-400 transition">← Previous: Password Strength Checker</a>
+        <a href="/sender-check" class="text-emerald-400 hover:underline">Next Tool: Fake Email Sender &amp; Call Guard →</a>
       </div>
     </section>
 
     <!-- Suggested Pages Next -->
-    <section class="reveal glass-card min-w-0 rounded-2xl p-5 sm:p-8 border-cyan-500/25">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">Suggested Pages Next</span>
-      <h2 class="mt-1.5 text-xl font-bold text-white">Turn Your Score Into Action</h2>
-      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
-        <a href="/password-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-emerald-400">TOOL 01</div>
-          <div class="mt-1 text-sm font-bold text-white">Password Strength &amp; 4-Word Generator →</div>
+    <section class="reveal section-divider min-w-0 pt-10">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
+      <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Turn Your Score Into Action</h2>
+      <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <a href="/password-checker" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 01</div>
+          <div class="mt-1 text-sm font-semibold text-white">Password Strength &amp; 4-Word Generator →</div>
         </a>
-        <a href="/sender-check" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-amber-400">TOOL 03</div>
-          <div class="mt-1 text-sm font-bold text-white">Sender Guard: Check Emails &amp; Calls →</div>
+        <a href="/sender-check" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">TOOL 03</div>
+          <div class="mt-1 text-sm font-semibold text-white">Sender Guard: Check Emails &amp; Calls →</div>
         </a>
-        <a href="/guide-2fa" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-cyan-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-cyan-400">GUIDE 02</div>
-          <div class="mt-1 text-sm font-bold text-white">Authenticator Apps &amp; Passkeys Explained →</div>
+        <a href="/guide-2fa" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 02</div>
+          <div class="mt-1 text-sm font-semibold text-white">Authenticator Apps &amp; Passkeys Explained →</div>
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
-          <div class="font-mono text-[11px] font-bold text-violet-400">ALL GUIDES</div>
-          <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+        <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+          <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+          <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Plain-English Safety Guides →</div>
         </a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="text-cyan-400 font-semibold transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
-        <a href="/guides" class="hover:text-emerald-400 transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="text-emerald-400 font-semibold transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="/contact" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
@@ -311,7 +305,7 @@
       qObj.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full rounded-xl border border-slate-700/90 bg-slate-950/90 px-4 py-3.5 text-left text-sm text-slate-200 hover:border-cyan-400 hover:bg-slate-900 hover:translate-x-1 transition-all break-words';
+        btn.className = 'w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3.5 text-left text-sm text-slate-200 hover:border-emerald-400 hover:bg-slate-900 hover:text-white hover:translate-x-1 transition-all break-words cursor-pointer';
         btn.textContent = opt.text;
         btn.onclick = () => selectQuizOption(opt.score, opt.tip);
         optionsBox.appendChild(btn);
