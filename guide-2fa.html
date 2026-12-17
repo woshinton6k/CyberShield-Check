@@ -28,8 +28,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -41,74 +41,61 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.15) 0%, rgba(7, 11, 20, 0) 50%),
-        radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .chapter-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
-    }
-    button:active, a:active {
-      transform: scale(0.98);
-    }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
-    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 transition-all duration-150"></div>
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-emerald-500 transition-all duration-150"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -122,80 +109,79 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero-glow border-b border-slate-800/70 py-14 sm:py-16">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
-        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+  <!-- Hero Header -->
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
         Guide 02 • Two-Step Login, Authenticator Apps &amp; Passkeys
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        Two-Factor Authentication &amp; Passkeys: <span class="text-cyan-400">Why a Password Alone</span> Isn't Enough <span class="text-emerald-400">Anymore</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.15]">
+        Two-Factor Authentication &amp; Passkeys: Why a Password Alone Isn't Enough <span class="text-emerald-400">Anymore</span>
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
-        You can pick a great password and still lose your account in a data breach or a careless click on a fake login page. Here is how two-step login and passkeys stop strangers at the door—even when they already have your password—and how to make sure you never lock yourself out.
+      <p class="mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+        You can pick a strong password and still lose your account in a data breach or a careless click on a fake login page. Here is how two-step login and passkeys stop strangers at the door—even when they already have your password—and how to make sure you never lock yourself out.
       </p>
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400 font-mono">
-        <span>By <strong class="text-slate-200">Mr. Soulwizard</strong></span>
+      <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
+        <span>By <strong class="text-white">Mr. Soulwizard</strong></span>
         <span>•</span>
         <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
         <span>•</span>
         <span>7 min read</span>
       </div>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="/safety-checkup" class="rounded-xl bg-cyan-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-cyan-950/50 hover:bg-cyan-500 transition">
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="/safety-checkup" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">
           Run 5-Step Account Checkup ↗
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 transition">
+        <a href="/guides" class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
           ← All 8 Guides
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Main Article + Sticky Chapter Sidebar -->
+  <!-- Main Editorial Layout + Sticky Index -->
   <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="grid gap-8 lg:grid-cols-12">
+    <div class="grid gap-10 lg:grid-cols-12">
 
       <!-- Sticky Sidebar -->
       <aside class="lg:col-span-4 min-w-0">
         <div class="lg:sticky lg:top-24 space-y-6">
-          <div class="glass-card min-w-0 rounded-2xl p-5 break-words">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">In This Guide</div>
-            <nav class="mt-3.5 space-y-2 text-xs text-slate-300">
-              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">1. The Second Lock That Changes Everything</a>
-              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">2. What Counts as Real 2FA?</a>
-              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">3. 5 Types of 2FA Side-by-Side</a>
-              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">4. Why Passkeys Beat Fake Sites</a>
-              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">5. Protect Your Email Inbox First</a>
-              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">6. Common OTP &amp; Login Scams</a>
-              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">7. Losing Your Phone Without Panic</a>
-              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-cyan-400 transition">8. Quick 15-Minute Rollout Plan</a>
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">In This Guide</div>
+            <nav class="mt-3.5 space-y-1.5 text-xs text-slate-300">
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">01. The Second Lock That Changes Everything</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">02. What Actually Counts as Real 2FA?</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">03. Five Ways to Set Up 2FA</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">04. Why Passkeys Beat Fake Login Pages</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">05. Protect Your Email Inbox First</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">06. Common OTP &amp; Login Scams</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">07. Losing Your Phone Without Panic</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">08. Quick 15-Minute Rollout Plan</a>
             </nav>
           </div>
 
-          <div class="glass-card min-w-0 rounded-2xl p-5 border-emerald-500/25 break-words">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Check Your Setup</div>
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Quick Check</div>
             <p class="mt-2 text-xs text-slate-300 leading-relaxed">
-              Take our quick 60-second checkup to see if your email, phone line, and backups have any weak spots.
+              Test your account habits in 60 seconds to spot weak points in your email, phone line, or backups.
             </p>
             <div class="mt-4 space-y-2">
-              <a href="/safety-checkup" class="block w-full rounded-xl bg-cyan-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-cyan-500 transition">
+              <a href="/safety-checkup" class="block w-full rounded-lg bg-emerald-600 px-4 py-2 text-center text-xs font-semibold text-white hover:bg-emerald-500 transition">
                 Start Safety Checkup ↗
               </a>
-              <a href="/password-checker" class="block w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-center text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+              <a href="/password-checker" class="block w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-center text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
                 Test Password Strength ↗
               </a>
             </div>
@@ -203,19 +189,19 @@
         </div>
       </aside>
 
-      <!-- Long-Form Masterclass Content -->
-      <article class="lg:col-span-8 min-w-0 space-y-8 break-words">
+      <!-- Long-Form Editorial Article -->
+      <article class="lg:col-span-8 min-w-0 space-y-10 break-words">
 
         <!-- Chapter 1 -->
-        <section id="ch-1" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">01 • The Basics</span>
+        <section id="ch-1" class="reveal min-w-0 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">01 • The Basics</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">The Second Lock That Changes Everything</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
               If you only lock your front door with one padlock, anyone who gets a copy of that key walks right in. Passwords work the same way. Even people who are careful can end up with a leaked password after a website gets hacked—or accidentally type it into a convincing fake login page when they are tired or in a rush.
             </p>
             <p>
-              <strong>Two-Factor Authentication (2FA)</strong> adds a second checkpoint right after your password. You type your password as usual, and then the site asks for something only you have with you right now—like a 6-digit code generated inside your phone, a tap prompt on your screen, or your fingerprint.
+              <strong class="text-white">Two-Factor Authentication (2FA)</strong> adds a second checkpoint right after your password. You type your password as usual, and then the site asks for something only you have with you right now—like a 6-digit code generated inside your phone, a tap prompt on your screen, or your fingerprint.
             </p>
             <p>
               That single extra step stops most account takeovers cold. A stranger sitting in another city with your leaked password still can't get past the second check because your phone is in your pocket, not theirs.
@@ -224,27 +210,27 @@
         </section>
 
         <!-- Chapter 2 -->
-        <section id="ch-2" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-emerald-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">02 • Know the Difference</span>
+        <section id="ch-2" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">02 • Know the Difference</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">What Actually Counts as Real 2FA?</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              Real two-factor authentication mixes <strong>two different kinds of proof</strong> from this list:
+              Real two-factor authentication mixes <strong class="text-white">two different kinds of proof</strong> from this list:
             </p>
-            <ol class="list-decimal space-y-3 pl-5 text-slate-300">
-              <li><strong>Something you know:</strong> A password, passphrase, or PIN.</li>
-              <li><strong>Something you have:</strong> Your phone running an authenticator app, your registered SIM card, or a physical USB security key.</li>
-              <li><strong>Something you are:</strong> Your fingerprint or face scan.</li>
+            <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+              <li><strong class="text-white">Something you know:</strong> A password, passphrase, or PIN.</li>
+              <li><strong class="text-white">Something you have:</strong> Your phone running an authenticator app, your registered SIM card, or a physical USB security key.</li>
+              <li><strong class="text-white">Something you are:</strong> Your fingerprint or face scan.</li>
             </ol>
-            <div class="rounded-xl border border-cyan-500/30 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-200">
-              <strong class="text-cyan-400">Heads up:</strong> A password plus a "secret question" like <em>"What is your mother's maiden name?"</em> is <strong>not</strong> 2FA. Both are just "something you know"—and answers to personal questions are often easy to guess from social media. Pair your password with your phone or a passkey instead.
+            <div class="surface-panel rounded-xl p-4 text-xs sm:text-sm text-slate-300 border-l-2 border-l-emerald-500">
+              <strong class="text-white">Heads up:</strong> A password plus a "secret question" like <em class="text-slate-200">"What is your mother's maiden name?"</em> is <strong class="text-white">not</strong> 2FA. Both are just "something you know"—and answers to personal questions are often easy to guess from social media. Pair your password with your phone or a passkey instead.
             </div>
           </div>
         </section>
 
         <!-- Chapter 3 -->
-        <section id="ch-3" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">03 • Your Options</span>
+        <section id="ch-3" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Your Options</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Five Ways to Set Up 2FA (Ranked Honestly)</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
             Any form of 2FA is better than none, so don't overthink it—turn something on first, then upgrade your most important accounts later. Here is how the common options compare in everyday use:
@@ -252,7 +238,7 @@
 
           <div class="mt-5 overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="border-b border-slate-800 bg-slate-950 font-mono text-slate-300">
+              <thead class="border-b border-slate-800 bg-slate-900 font-mono text-slate-300">
                 <tr>
                   <th class="p-3.5">Method</th>
                   <th class="p-3.5">How It Works</th>
@@ -260,17 +246,17 @@
                   <th class="p-3.5">What to Watch Out For</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/80 bg-slate-950/60 text-slate-300">
+              <tbody class="divide-y divide-slate-800/80 bg-slate-950/70 text-slate-300">
                 <tr>
                   <td class="p-3.5 font-semibold text-white">Email Code</td>
                   <td class="p-3.5">Sends a code to your email inbox</td>
-                  <td class="p-3.5 text-amber-400 font-semibold">Basic</td>
+                  <td class="p-3.5 text-slate-300 font-medium">Basic</td>
                   <td class="p-3.5">Useless if your email itself isn't locked</td>
                 </tr>
                 <tr>
                   <td class="p-3.5 font-semibold text-white">SMS Text Code</td>
                   <td class="p-3.5">Sends a 6-digit code by text</td>
-                  <td class="p-3.5 text-amber-300 font-semibold">Okay Baseline</td>
+                  <td class="p-3.5 text-slate-200 font-medium">Okay Baseline</td>
                   <td class="p-3.5">Can be exposed by SIM-swap or lock-screen previews</td>
                 </tr>
                 <tr>
@@ -282,13 +268,13 @@
                 <tr>
                   <td class="p-3.5 font-semibold text-white">Tap Prompt</td>
                   <td class="p-3.5">Pops up a Yes/No check on your trusted phone</td>
-                  <td class="p-3.5 text-emerald-300 font-semibold">Strong</td>
+                  <td class="p-3.5 text-emerald-300 font-medium">Strong</td>
                   <td class="p-3.5">Never tap "Yes" if you weren't just signing in</td>
                 </tr>
                 <tr>
                   <td class="p-3.5 font-semibold text-white">Passkey / Hardware Key</td>
                   <td class="p-3.5">Fingerprint/PIN tied to the real website address</td>
-                  <td class="p-3.5 text-cyan-400 font-semibold">Strongest (Phish-Proof)</td>
+                  <td class="p-3.5 text-emerald-400 font-semibold">Strongest (Phish-Proof)</td>
                   <td class="p-3.5">Sync it or add a second device as a backup</td>
                 </tr>
               </tbody>
@@ -297,20 +283,205 @@
         </section>
 
         <!-- Chapter 4 -->
-        <section id="ch-4" class="reveal glass-card min-w-0 rounded-2xl p-6 sm:p-8 scroll-mt-24 border-violet-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">04 • Modern Protection</span>
+        <section id="ch-4" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">04 • Modern Protection</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Why Passkeys Beat Fake Login Pages</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              Standard 6-digit codes have one blind spot: if a scammer tricks you onto a lookalike banking or email page and you type both your password <em>and</em> your 6-digit code, they can paste both into the real website before the code expires.
+              Standard 6-digit codes have one blind spot: if a scammer tricks you onto a lookalike banking or email page and you type both your password <em class="text-white">and</em> your 6-digit code, they can paste both into the real website before the code expires.
             </p>
             <p>
-              <strong>Passkeys</strong> close that loophole completely. When you create a passkey, your phone or laptop saves a private key locked behind your fingerprint or screen PIN. Next time you log in, your device quietly checks the exact website address before signing you in.
+              <strong class="text-white">Passkeys</strong> close that loophole completely. When you create a passkey, your phone or laptop saves a private key locked behind your fingerprint or screen PIN. Next time you log in, your device quietly checks the exact website address before signing you in.
             </p>
             <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
-              <li><strong>Fake sites get ignored:</strong> If you land on a scam link like <code class="text-rose-300 break-all">g00gle-verify.com</code>, your passkey won't even pop up—it knows the address is wrong.</li>
-              <li><strong>Nothing to type or leak:</strong> There is no password to reuse and no 6-digit code to read out over the phone.</li>
-              <li><strong>Actually faster:</strong> Touch your fingerprint sensor and you are in within two seconds.</li>
+              <li><strong class="text-white">Fake sites get ignored:</strong> If you land on a scam link like <code class="text-emerald-300 break-all">g00gle-verify.com</code>, your passkey won't even pop up—it knows the address is wrong.</li>
+              <li><strong class="text-white">Nothing to type or leak:</strong> There is no password to reuse and no 6-digit code to read out over the phone.</li>
+              <li><strong class="text-white">Actually faster:</strong> Touch your fingerprint sensor and you are in within two seconds.</li>
             </ul>
           </div>
         </section>
+        <!-- Chapter 5 -->
+        <section id="ch-5" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">05 • Start Here</div>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Protect Your Primary Email Inbox First</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Think about what happens when you hit <em class="text-white">"Forgot Password"</em> on almost any app—your bank, social media, cloud storage, or domain registrar. The reset link goes straight to your primary email inbox.
+            </p>
+            <p>
+              That makes your email the master key ring for everything else you own. If someone breaks into your inbox, they don't need to guess your other passwords; they can simply reset them one by one.
+            </p>
+            <p>
+              If you only have ten minutes today, spend all ten locking down that single inbox:
+            </p>
+            <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+              <li>Give it a unique passphrase you don't use anywhere else.</li>
+              <li>Turn on two-step verification with an authenticator app or passkey.</li>
+              <li>Remove old recovery phone numbers or backup emails you no longer use.</li>
+              <li>Write down your 8-digit emergency backup codes and store them offline at home.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section id="ch-6" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">06 • Scam Watch</div>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Common OTP &amp; Login Scams to Ignore</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Because two-step login blocks direct hacking, scammers usually skip the tech and try to talk <em class="text-white">you</em> into handing over the code instead. Watch for these three plays:
+            </p>
+            <div class="divide-y divide-slate-800/80 border-y border-slate-800/80">
+              <div class="py-4">
+                <div class="font-mono text-xs font-semibold text-emerald-400">01 • "I sent a code to your number by mistake"</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">A message on WhatsApp—sometimes even from a friend's hacked account—asks you to forward a 6-digit code that just arrived. That code is for <strong class="text-white">your</strong> account, not theirs. Never forward it.</p>
+              </div>
+              <div class="py-4">
+                <div class="font-mono text-xs font-semibold text-emerald-400">02 • Repeated login prompts ("MFA fatigue")</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">Someone who already has your password triggers 15 approval pop-ups late at night, hoping you tap <em class="text-white">"Yes"</em> just to stop the buzzing. Always tap <strong class="text-white">Deny</strong> and change your password right away.</p>
+              </div>
+              <div class="py-4">
+                <div class="font-mono text-xs font-semibold text-emerald-400">03 • Fake "bank fraud desk" calls</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">A caller claims they are blocking a suspicious transfer and asks for the one-time code just texted to you "to cancel it." Real bank staff will never ask you to read out an OTP or transfer PIN.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section id="ch-7" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">07 • Backup Plan</div>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Losing Your Phone Without Losing Your Accounts</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              Most people avoid turning on 2FA for one simple reason: <em class="text-white">"What if my phone is stolen or breaks—won't I be locked out forever?"</em>
+            </p>
+            <p>
+              That only happens if you rely on one phone with no backup. Setting up a safety net takes three minutes:
+            </p>
+            <ul class="list-disc space-y-2.5 pl-5 text-slate-300">
+              <li><strong class="text-white">Save your backup codes offline:</strong> Every major service gives you 8 to 10 one-time recovery codes. Write them on paper and keep them somewhere safe at home—not as a screenshot on the same phone.</li>
+              <li><strong class="text-white">Use a cloud-synced authenticator:</strong> Apps like Google Authenticator (with account sync), Microsoft Authenticator, or 2FAS let you restore your codes cleanly on a new phone.</li>
+              <li><strong class="text-white">Add a second passkey device:</strong> Register both your phone and your laptop so either one can approve your login.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Chapter 8 -->
+        <section id="ch-8" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">08 • Action Plan</div>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">A Quick 15-Minute Rollout Plan</h2>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p>
+              You don't need to fix every account tonight. Go in order of what would hurt most if lost:
+            </p>
+            <ol class="list-decimal space-y-2.5 pl-5 text-slate-300">
+              <li><strong class="text-white">Primary email:</strong> Enable an authenticator app or passkey and save your backup codes.</li>
+              <li><strong class="text-white">Banking &amp; payment apps:</strong> Turn on login alerts, biometrics/passkeys, and transfer prompts.</li>
+              <li><strong class="text-white">Messaging &amp; social:</strong> Enable two-step verification on WhatsApp, social accounts, and cloud storage.</li>
+              <li><strong class="text-white">Everyday rule:</strong> Never read out a 6-digit code over a phone call or forward it in a chat.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Author Note -->
+        <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">About the Author</div>
+              <div class="mt-1 text-sm font-bold text-white">Mr. Soulwizard — CyberShield Check</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed max-w-xl">
+                Plain-English guides and browser-only safety tools built to help everyday users protect their accounts, spot scams early, and browse with less stress.
+              </p>
+            </div>
+            <a href="/about" class="shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition text-center">
+              Read About Page →
+            </a>
+          </div>
+        </section>
+
+        <!-- Next Guides Strip -->
+        <section class="reveal chapter-divider min-w-0 pt-10">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Continue Reading</div>
+          <h2 class="mt-1 text-xl font-bold text-white">Next Guides &amp; Tools</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href="/guide-passwords" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] text-emerald-400">GUIDE 01</div>
+              <div class="mt-1 text-sm font-semibold text-white">Strong Passwords &amp; Passphrases →</div>
+            </a>
+            <a href="/guide-phishing" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] text-emerald-400">GUIDE 04</div>
+              <div class="mt-1 text-sm font-semibold text-white">Spotting Fake Links &amp; Alerts →</div>
+            </a>
+            <a href="/cipher-lab" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] text-emerald-400">TOOL</div>
+              <div class="mt-1 text-sm font-semibold text-white">Cipher Lab &amp; Password Ideas →</div>
+            </a>
+            <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] text-emerald-400">LIBRARY</div>
+              <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Safety Guides →</div>
+            </a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
+        <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('readProgressBar');
+      const revealEls = document.querySelectorAll('.reveal');
+
+      const showVisible = () => {
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+            el.classList.add('visible');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', () => {
+        if (bar) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          bar.style.width = pct + '%';
+        }
+        showVisible();
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      revealEls.forEach(el => observer.observe(el));
+      showVisible();
+    });
+  </script>
+</body>
+</html>
