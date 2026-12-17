@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +9,6 @@ html = r'''<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
 
-  <!-- Keep your existing analytics and AdSense configuration. -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5540405724745707" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YW01VN0L2"></script>
   <script>
@@ -53,95 +50,96 @@ html = r'''<!DOCTYPE html>
 
   <style>
     :root {
-      --ink: #102033;
-      --muted: #607184;
-      --navy: #071a2b;
-      --navy-2: #0b263b;
-      --teal: #12b8a6;
-      --teal-dark: #078f83;
-      --line: #e5edf1;
-      --surface: #f5f9fa;
+      --ink: #ffffff;
+      --body-ink: #e5e7eb;
+      --muted: #9ca3af;
+      --bg-base: #0b0f17;
+      --bg-surface: #111827;
+      --bg-elevated: #161f30;
+      --green: #10b981;
+      --green-bright: #34d399;
+      --green-dark: #059669;
+      --line: rgba(148, 163, 184, 0.15);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      color: var(--ink);
-      background: #fff;
+      color: var(--body-ink);
+      background: var(--bg-base);
       font-family: "DM Sans", sans-serif;
       overflow-x: hidden;
     }
-    h1,h2,h3,h4 { font-family: "Manrope", sans-serif; }
+    h1,h2,h3,h4 { font-family: "Manrope", sans-serif; color: var(--ink); }
     a,button { -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible {
-      outline: 3px solid rgba(18,184,166,.45);
+      outline: 3px solid rgba(52, 211, 153, 0.45);
       outline-offset: 3px;
     }
     .container-wide { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-    .nav-link { color: #526477; font-size: 14px; font-weight: 600; transition: color .2s; }
-    .nav-link:hover { color: var(--teal-dark); }
+    .nav-link { color: #d1d5db; font-size: 14px; font-weight: 600; transition: color .2s; }
+    .nav-link:hover { color: var(--green-bright); }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      border-radius: 12px; padding: 13px 19px; background: var(--teal);
-      color: #052b2b; font-size: 14px; font-weight: 800; transition: .2s ease;
-      box-shadow: 0 8px 22px rgba(18,184,166,.2);
+      border-radius: 12px; padding: 13px 19px; background: var(--green-dark);
+      color: #ffffff; font-size: 14px; font-weight: 800; transition: .2s ease;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.18);
     }
-    .btn-primary:hover { background: #35d4c1; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(18,184,166,.25); }
+    .btn-primary:hover { background: var(--green); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25); }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid #d9e4e9; border-radius: 12px; padding: 12px 18px;
-      color: #183247; background: white; font-size: 14px; font-weight: 700; transition: .2s;
+      border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 12px; padding: 12px 18px;
+      color: #ffffff; background: var(--bg-surface); font-size: 14px; font-weight: 700; transition: .2s;
     }
-    .btn-secondary:hover { border-color: #9edbd4; background: #f6fffd; }
+    .btn-secondary:hover { border-color: rgba(52, 211, 153, 0.5); background: var(--bg-elevated); }
     .hero {
       position: relative; isolation: isolate; overflow: hidden;
-      background: radial-gradient(ellipse at 78% 30%, rgba(18,184,166,.20), transparent 34%),
-                  radial-gradient(ellipse at 12% 100%, rgba(38,107,150,.24), transparent 38%),
-                  linear-gradient(120deg, #071a2b 0%, #0b263b 58%, #103b4a 100%);
+      background: radial-gradient(ellipse at 78% 30%, rgba(16, 185, 129, 0.16), transparent 36%),
+                  radial-gradient(ellipse at 12% 100%, rgba(55, 65, 81, 0.28), transparent 42%),
+                  linear-gradient(120deg, #0b0f17 0%, #111827 58%, #162032 100%);
     }
     .hero:before {
-      content:""; position:absolute; inset:0; z-index:-1; opacity:.13;
-      background-image: linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+      content:""; position:absolute; inset:0; z-index:-1; opacity:.14;
+      background-image: linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px);
       background-size: 44px 44px;
       mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
     .eyebrow {
-      display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(110,231,220,.28);
-      border-radius:999px; padding:7px 11px; background:rgba(18,184,166,.09);
-      color:#9df1e7; font-size:11px; font-weight:800; letter-spacing:.11em; text-transform:uppercase;
+      display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(52, 211, 153, 0.3);
+      border-radius:999px; padding:7px 12px; background:rgba(16, 185, 129, 0.1);
+      color:var(--green-bright); font-size:11px; font-weight:800; letter-spacing:.11em; text-transform:uppercase;
     }
-    .hero-title { letter-spacing:-.055em; line-height:1.06; }
-    .hero-muted { color:#c0d0dc; }
+    .hero-title { letter-spacing:-.055em; line-height:1.06; color:#ffffff; }
+    .hero-muted { color:#d1d5db; }
     .hero-panel {
-      border:1px solid rgba(211,239,241,.18); border-radius:22px;
-      background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
-      box-shadow:0 30px 90px rgba(0,0,0,.25); backdrop-filter:blur(14px);
+      border:1px solid rgba(148, 163, 184, 0.2); border-radius:22px;
+      background:linear-gradient(145deg, rgba(22, 31, 48, 0.92), rgba(11, 15, 23, 0.96));
+      box-shadow:0 30px 90px rgba(0,0,0,.45); backdrop-filter:blur(14px);
     }
-    .panel-row { border:1px solid rgba(255,255,255,.10); background:rgba(3,19,32,.35); border-radius:13px; }
-    .dot-grid { background-image:radial-gradient(rgba(255,255,255,.26) 1px, transparent 1px); background-size:17px 17px; }
-    .section-kicker { color:var(--teal-dark); font-size:11px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
-    .section-title { color:var(--ink); letter-spacing:-.045em; line-height:1.13; }
+    .panel-row { border:1px solid rgba(148, 163, 184, 0.16); background:rgba(11, 15, 23, 0.75); border-radius:13px; }
+    .dot-grid { background-image:radial-gradient(rgba(52, 211, 153, 0.24) 1px, transparent 1px); background-size:17px 17px; }
+    .section-kicker { color:var(--green-bright); font-size:11px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    .section-title { color:#ffffff; letter-spacing:-.045em; line-height:1.13; }
     .tool-card {
       display:flex; flex-direction:column; min-height:220px; padding:23px;
-      border:1px solid var(--line); border-radius:18px; background:white;
-      box-shadow:0 4px 16px rgba(15,45,65,.035); transition:transform .22s, box-shadow .22s, border-color .22s;
+      border:1px solid var(--line); border-radius:18px; background:var(--bg-surface);
+      box-shadow:0 4px 16px rgba(0,0,0,.22); transition:transform .22s, box-shadow .22s, border-color .22s;
     }
-    .tool-card:hover { transform:translateY(-5px); border-color:#b6e7e1; box-shadow:0 18px 38px rgba(15,65,75,.09); }
+    .tool-card:hover { transform:translateY(-5px); border-color:rgba(52, 211, 153, 0.45); box-shadow:0 18px 38px rgba(0,0,0,.38); }
     .tool-icon {
       display:flex; align-items:center; justify-content:center; width:46px; height:46px;
-      border-radius:14px; background:#e9faf7; color:#078f83;
+      border-radius:14px; background:rgba(16, 185, 129, 0.14); color:var(--green-bright);
     }
     .tool-icon svg { width:22px; height:22px; }
-    .tool-arrow { margin-top:auto; display:flex; align-items:center; gap:7px; color:#078f83; font-size:13px; font-weight:800; }
-    .trust-card { border:1px solid var(--line); border-radius:16px; background:white; padding:17px 19px; }
-    .guide-link { display:flex; gap:13px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--line); color:#294257; font-size:14px; font-weight:600; transition:color .2s; }
-    .guide-link:hover { color:var(--teal-dark); }
-    .guide-number { color:#07998c; font-family:monospace; font-size:12px; font-weight:800; padding-top:2px; }
-    .soft-section { background:var(--surface); }
-    .cta-band { background:linear-gradient(115deg,#092238,#0d3a4a); border-radius:24px; position:relative; overflow:hidden; }
-    .cta-band:after { content:""; position:absolute; width:300px; height:300px; right:-90px; top:-150px; border-radius:50%; border:1px solid rgba(91,224,209,.2); box-shadow:0 0 0 35px rgba(91,224,209,.035),0 0 0 75px rgba(91,224,209,.025); }
-    .footer-link { color:#a8bac8; font-size:13px; transition:color .2s; }
-    .footer-link:hover { color:#5fe0d1; }
+    .tool-arrow { margin-top:auto; display:flex; align-items:center; gap:7px; color:var(--green-bright); font-size:13px; font-weight:800; }
+    .guide-link { display:flex; gap:13px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--line); color:#e5e7eb; font-size:14px; font-weight:600; transition:color .2s; }
+    .guide-link:hover { color:var(--green-bright); }
+    .guide-number { color:var(--green-bright); font-family:monospace; font-size:12px; font-weight:800; padding-top:2px; }
+    .soft-section { background:var(--bg-surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .cta-band { background:linear-gradient(115deg,#111827,#172436); border:1px solid rgba(52, 211, 153, 0.25); border-radius:24px; position:relative; overflow:hidden; }
+    .cta-band:after { content:""; position:absolute; width:300px; height:300px; right:-90px; top:-150px; border-radius:50%; border:1px solid rgba(52, 211, 153, 0.18); box-shadow:0 0 0 35px rgba(52, 211, 153, 0.03),0 0 0 75px rgba(52, 211, 153, 0.02); }
+    .footer-link { color:#9ca3af; font-size:13px; transition:color .2s; }
+    .footer-link:hover { color:var(--green-bright); }
     @media (max-width: 767px) {
       .container-wide { width:min(100% - 32px,1160px); }
       .hero-title { font-size:clamp(2.5rem,11vw,3.8rem); }
@@ -157,16 +155,16 @@ html = r'''<!DOCTYPE html>
 
 <body>
   <!-- Navigation -->
-  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+  <header class="sticky top-0 z-50 border-b border-slate-800/90 bg-[#0b0f17]/90 backdrop-blur-xl">
     <div class="container-wide flex h-[76px] items-center justify-between">
       <a href="/" class="flex items-center gap-3" aria-label="CyberShield Check home">
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#08263a] text-[#5ce0d1] shadow-lg shadow-slate-900/10">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 shadow-lg shadow-black/25">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
           </svg>
         </span>
-        <span class="font-extrabold tracking-tight text-[#102b40] text-[17px]">CyberShield <span class="text-[#07998c]">Check</span></span>
+        <span class="font-extrabold tracking-tight text-white text-[17px]">CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
       <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
@@ -174,14 +172,14 @@ html = r'''<!DOCTYPE html>
         <a class="nav-link" href="/guides">Safety guides</a>
         <a class="nav-link" href="/about">About</a>
         <a class="nav-link" href="/privacy">Privacy</a>
-        <a href="/contact" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-[#17374c] transition hover:border-[#8bded5] hover:bg-[#f3fffd]">Contact us</a>
+        <a href="/contact" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:border-emerald-500/50 hover:bg-slate-800">Contact us</a>
       </nav>
 
-      <button id="menuButton" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-[#17374c] md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button id="menuButton" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-white md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg id="menuIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
-    <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-5 py-4 md:hidden">
       <nav class="container-wide flex flex-col gap-4" aria-label="Mobile navigation">
         <a class="nav-link" href="#tools">Security tools</a>
         <a class="nav-link" href="/safety-checkup">5-step safety check</a>
@@ -199,11 +197,11 @@ html = r'''<!DOCTYPE html>
       <div class="container-wide grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:py-24">
         <div class="relative z-10">
           <div class="eyebrow">
-            <span class="h-2 w-2 rounded-full bg-[#5ce0d1] shadow-[0_0_12px_#5ce0d1]"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
             Your everyday digital safety companion
           </div>
           <h1 class="hero-title mt-7 max-w-[680px] text-5xl font-extrabold sm:text-6xl lg:text-[68px]">
-            Pause. Check.<br><span class="text-[#5ce0d1]">Stay protected.</span>
+            Pause. Check.<br><span class="text-emerald-400">Stay protected.</span>
           </h1>
           <p class="hero-muted mt-6 max-w-[570px] text-base leading-8 sm:text-lg">
             A suspicious link? An unexpected message? A password you're not sure about? Get clear, practical checks before you click, reply or share.
@@ -213,65 +211,64 @@ html = r'''<!DOCTYPE html>
               Start your safety check
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
-            <a href="#tools" class="inline-flex items-center justify-center rounded-xl border border-white/25 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">Explore all tools</a>
+            <a href="#tools" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-bold text-white transition hover:border-slate-500 hover:bg-slate-800">Explore all tools</a>
           </div>
-          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-[#c5d8e0]">
-            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-[#5ce0d1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Privacy-conscious tools</span>
-            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-[#5ce0d1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg> Quick, practical guidance</span>
-            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-[#5ce0d1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Plain-English explanations</span>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-gray-300">
+            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Privacy-conscious tools</span>
+            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg> Quick, practical guidance</span>
+            <span class="flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Plain-English explanations</span>
           </div>
         </div>
 
-        <!-- Decorative product preview: illustrative only, not a live security scan. -->
         <div class="relative mx-auto w-full max-w-[490px]">
-          <div class="absolute -inset-5 rounded-[35px] bg-[#12b8a6]/10 blur-2xl"></div>
+          <div class="absolute -inset-5 rounded-[35px] bg-emerald-500/10 blur-2xl"></div>
           <div class="hero-panel relative p-5 sm:p-6">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
               <div class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5ce0d1]/15 text-[#5ce0d1]">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
-                <div><p class="text-sm font-extrabold text-white">Your safety centre</p><p class="text-[11px] text-slate-300">A smarter way to check</p></div>
+                <div><p class="text-sm font-extrabold text-white">Your safety centre</p><p class="text-[11px] text-gray-400">A smarter way to check</p></div>
               </div>
-              <span class="rounded-full border border-[#5ce0d1]/25 bg-[#5ce0d1]/10 px-3 py-1 text-[10px] font-bold text-[#8ff0e5]">TOOLS & GUIDES</span>
+              <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-300">TOOLS &amp; GUIDES</span>
             </div>
             <div class="py-5">
-              <p class="text-xs font-semibold uppercase tracking-[.16em] text-slate-300">Choose what you need to check</p>
+              <p class="text-xs font-semibold uppercase tracking-[.16em] text-gray-400">Choose what you need to check</p>
               <div class="mt-4 grid grid-cols-2 gap-3">
-                <a href="/link-checker" class="panel-row p-4 transition hover:bg-white/10">
-                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-300/15 text-cyan-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span>
-                  <span class="block text-sm font-bold text-white">Check a link</span><span class="mt-1 block text-[11px] text-slate-300">Inspect a URL</span>
+                <a href="/link-checker" class="panel-row p-4 transition hover:border-emerald-500/40 hover:bg-slate-900">
+                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span>
+                  <span class="block text-sm font-bold text-white">Check a link</span><span class="mt-1 block text-[11px] text-gray-400">Inspect a URL</span>
                 </a>
-                <a href="/password-checker" class="panel-row p-4 transition hover:bg-white/10">
-                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-violet-300/15 text-violet-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
-                  <span class="block text-sm font-bold text-white">Test a password</span><span class="mt-1 block text-[11px] text-slate-300">Build stronger access</span>
+                <a href="/password-checker" class="panel-row p-4 transition hover:border-emerald-500/40 hover:bg-slate-900">
+                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
+                  <span class="block text-sm font-bold text-white">Test a password</span><span class="mt-1 block text-[11px] text-gray-400">Build stronger access</span>
                 </a>
-                <a href="/sender-check" class="panel-row p-4 transition hover:bg-white/10">
-                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="m4 7 8 6 8-6"/></svg></span>
-                  <span class="block text-sm font-bold text-white">Verify a sender</span><span class="mt-1 block text-[11px] text-slate-300">Review email domains</span>
+                <a href="/sender-check" class="panel-row p-4 transition hover:border-emerald-500/40 hover:bg-slate-900">
+                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="m4 7 8 6 8-6"/></svg></span>
+                  <span class="block text-sm font-bold text-white">Verify a sender</span><span class="mt-1 block text-[11px] text-gray-400">Review email domains</span>
                 </a>
-                <a href="/ai_content-checker" class="panel-row p-4 transition hover:bg-white/10">
-                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-rose-300/15 text-rose-200"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path stroke-linecap="round" d="m21 15-5-5L5 20"/></svg></span>
-                  <span class="block text-sm font-bold text-white">Check AI content</span><span class="mt-1 block text-[11px] text-slate-300">Look for synthetic clues</span>
+                <a href="/ai_content-checker" class="panel-row p-4 transition hover:border-emerald-500/40 hover:bg-slate-900">
+                  <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path stroke-linecap="round" d="m21 15-5-5L5 20"/></svg></span>
+                  <span class="block text-sm font-bold text-white">Check AI content</span><span class="mt-1 block text-[11px] text-gray-400">Look for synthetic clues</span>
                 </a>
               </div>
             </div>
-            <div class="flex items-center gap-3 rounded-xl border border-[#5ce0d1]/15 bg-[#5ce0d1]/[.07] p-3.5">
-              <svg class="h-5 w-5 shrink-0 text-[#70e8dc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path stroke-linecap="round" d="M9 12h6"/></svg>
-              <p class="text-[11px] leading-5 text-[#c8e6e7]"><strong class="text-white">Think before you trust.</strong> Use the right tool, understand the result and decide your next step.</p>
+            <div class="flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.08] p-3.5">
+              <svg class="h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path stroke-linecap="round" d="M9 12h6"/></svg>
+              <p class="text-[11px] leading-5 text-gray-200"><strong class="text-white">Think before you trust.</strong> Use the right tool, understand the result and decide your next step.</p>
             </div>
           </div>
-          <div class="dot-grid pointer-events-none absolute -right-8 -top-8 -z-10 h-28 w-28 opacity-50"></div>
+          <div class="dot-grid pointer-events-none absolute -right-8 -top-8 -z-10 h-28 w-28 opacity-60"></div>
         </div>
       </div>
     </section>
 
     <!-- Trust strip -->
-    <section class="border-b border-slate-100 bg-white">
+    <section class="border-y border-slate-800/90 bg-[#111827]">
       <div class="container-wide grid gap-3 py-5 sm:grid-cols-3">
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9faf7] text-[#078f83]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/></svg></span><span class="text-sm font-bold text-[#294257]">Security awareness made simple</span></div>
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9faf7] text-[#078f83]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="text-sm font-bold text-[#294257]">Practical checks in moments</span></div>
-        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9faf7] text-[#078f83]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="text-sm font-bold text-[#294257]">Privacy-conscious by design</span></div>
+        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/></svg></span><span class="text-sm font-bold text-gray-200">Security awareness made simple</span></div>
+        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="text-sm font-bold text-gray-200">Practical checks in moments</span></div>
+        <div class="flex items-center gap-3 px-2"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="text-sm font-bold text-gray-200">Privacy-conscious by design</span></div>
       </div>
     </section>
 
@@ -281,7 +278,7 @@ html = r'''<!DOCTYPE html>
         <div class="max-w-2xl">
           <p class="section-kicker">The security toolkit</p>
           <h2 class="section-title mt-3 text-3xl font-extrabold sm:text-4xl">The right check for the moment that matters.</h2>
-          <p class="mt-4 max-w-xl text-base leading-7 text-[#607184]">No need to be a cybersecurity expert. Choose the situation you're facing and get a clearer next step.</p>
+          <p class="mt-4 max-w-xl text-base leading-7 text-gray-400">No need to be a cybersecurity expert. Choose the situation you're facing and get a clearer next step.</p>
         </div>
         <a href="/safety-checkup" class="btn-secondary shrink-0">Take the 5-step safety check <span aria-hidden="true">→</span></a>
       </div>
@@ -290,42 +287,42 @@ html = r'''<!DOCTYPE html>
         <a href="/link-checker" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">Link Spotter</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Inspect suspicious URLs, reveal the destination and look for signs of misleading or disguised links.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Inspect suspicious URLs, reveal the destination and look for signs of misleading or disguised links.</p>
           <span class="tool-arrow">Inspect a link <span>→</span></span>
         </a>
 
         <a href="/password-checker" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">Password Checker</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Understand password strength and create memorable passphrases that are harder to guess.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Understand password strength and create memorable passphrases that are harder to guess.</p>
           <span class="tool-arrow">Strengthen a password <span>→</span></span>
         </a>
 
         <a href="/sender-check" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="m4 7 8 6 8-6"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">Sender Guard</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Review email-domain authentication records and learn how to check call-forwarding settings.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Review email-domain authentication records and learn how to check call-forwarding settings.</p>
           <span class="tool-arrow">Check a sender <span>→</span></span>
         </a>
 
         <a href="/ai_content-checker" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path stroke-linecap="round" d="m21 15-5-5L5 20"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">AI Reality Check</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Learn to examine images, videos and messages for clues that content may be AI-generated.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Learn to examine images, videos and messages for clues that content may be AI-generated.</p>
           <span class="tool-arrow">Explore AI clues <span>→</span></span>
         </a>
 
         <a href="/cipher-lab" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m8 4-4 4 4 4m8-8 4 4-4 4M14 3l-4 18"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">Cipher Lab</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Experiment with letter shifts, simple ciphers and password concepts in a hands-on learning space.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Experiment with letter shifts, simple ciphers and password concepts in a hands-on learning space.</p>
           <span class="tool-arrow">Enter the lab <span>→</span></span>
         </a>
 
         <a href="/sci-fi-lab" class="tool-card">
           <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span>
           <h3 class="mt-5 text-lg font-extrabold">Sci-Fi Lab</h3>
-          <p class="mt-2 text-sm leading-6 text-[#607184]">Practise making security decisions through interactive scenarios and threat-response simulations.</p>
+          <p class="mt-2 text-sm leading-6 text-gray-400">Practise making security decisions through interactive scenarios and threat-response simulations.</p>
           <span class="tool-arrow">Try a simulation <span>→</span></span>
         </a>
       </div>
@@ -338,12 +335,12 @@ html = r'''<!DOCTYPE html>
           <div class="max-w-2xl">
             <p class="section-kicker">Learn without the jargon</p>
             <h2 class="section-title mt-3 text-3xl font-extrabold sm:text-4xl">Small lessons. Smarter digital habits.</h2>
-            <p class="mt-4 text-base leading-7 text-[#607184]">Straightforward guides to help you recognise risks, protect your accounts and make safer decisions online.</p>
+            <p class="mt-4 text-base leading-7 text-gray-400">Straightforward guides to help you recognise risks, protect your accounts and make safer decisions online.</p>
           </div>
           <a href="/guides" class="btn-secondary shrink-0">Explore all 8 guides <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="mt-9 grid gap-x-12 rounded-2xl border border-slate-200 bg-white px-6 sm:grid-cols-2 sm:px-9">
+        <div class="mt-9 grid gap-x-12 rounded-2xl border border-slate-800 bg-[#0b0f17] px-6 sm:grid-cols-2 sm:px-9">
           <div>
             <a href="/guide-passwords" class="guide-link"><span class="guide-number">01</span><span>Why long passphrases beat short tricky passwords</span></a>
             <a href="/guide-2fa" class="guide-link"><span class="guide-number">02</span><span>Two-step login, authenticator apps and passkeys</span></a>
@@ -364,38 +361,38 @@ html = r'''<!DOCTYPE html>
     <section class="container-wide py-16 sm:py-20">
       <div class="cta-band px-7 py-10 text-white sm:px-12 sm:py-14">
         <div class="relative z-10 max-w-2xl">
-          <p class="text-xs font-extrabold uppercase tracking-[.16em] text-[#75e6db]">Make your next click a safer one</p>
+          <p class="text-xs font-extrabold uppercase tracking-[.16em] text-emerald-400">Make your next click a safer one</p>
           <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">A few seconds of caution can save you a lot of trouble.</h2>
-          <p class="mt-4 max-w-xl text-sm leading-7 text-[#c1d3dc]">Build better online habits with practical tools and guidance you can return to whenever you need them.</p>
+          <p class="mt-4 max-w-xl text-sm leading-7 text-gray-300">Build better online habits with practical tools and guidance you can return to whenever you need them.</p>
           <a href="/safety-checkup" class="btn-primary mt-7">Start the safety check <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <!-- About -->
-    <section class="border-t border-slate-100 py-10">
+    <section class="border-t border-slate-800/90 py-10">
       <div class="container-wide flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div class="max-w-3xl">
-          <p class="text-sm leading-7 text-[#607184]"><strong class="text-[#183247]">CyberShield Check</strong> is created by <strong class="text-[#183247]">Mr. Soulwizard</strong> to make everyday digital safety practical and easier to understand. Have a question or suggestion? We'd love to hear from you.</p>
-          <p class="mt-2 text-sm"><a class="font-bold text-[#078f83] hover:underline" href="mailto:official@cybershieldcheck.com">official@cybershieldcheck.com</a></p>
+          <p class="text-sm leading-7 text-gray-400"><strong class="text-white">CyberShield Check</strong> is created by <strong class="text-white">Mr. Soulwizard</strong> to make everyday digital safety practical and easier to understand. Have a question or suggestion? We'd love to hear from you.</p>
+          <p class="mt-2 text-sm"><a class="font-bold text-emerald-400 hover:underline" href="mailto:official@cybershieldcheck.com">official@cybershieldcheck.com</a></p>
         </div>
-        <a href="/about" class="shrink-0 text-sm font-bold text-[#078f83] hover:underline">More about CyberShield →</a>
+        <a href="/about" class="shrink-0 text-sm font-bold text-emerald-400 hover:underline">More about CyberShield →</a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#071a2b] py-10 text-white">
+  <footer class="bg-[#0b0f17] border-t border-slate-800/90 py-10 text-white">
     <div class="container-wide">
-      <div class="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row">
+      <div class="flex flex-col justify-between gap-8 border-b border-slate-800 pb-8 md:flex-row">
         <div class="max-w-sm">
           <a href="/" class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5ce0d1]/15 text-[#5ce0d1]">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
-            <span class="font-extrabold tracking-tight">CyberShield <span class="text-[#5ce0d1]">Check</span></span>
+            <span class="font-extrabold tracking-tight">CyberShield <span class="text-emerald-400">Check</span></span>
           </a>
-          <p class="mt-4 text-sm leading-6 text-[#a8bac8]">Helping people make safer, more informed decisions in a connected world.</p>
+          <p class="mt-4 text-sm leading-6 text-gray-400">Helping people make safer, more informed decisions in a connected world.</p>
         </div>
         <div class="grid grid-cols-2 gap-x-10 gap-y-3 text-sm sm:grid-cols-3">
           <a class="footer-link" href="/safety-checkup">Safety Check</a>
@@ -411,7 +408,7 @@ html = r'''<!DOCTYPE html>
           <a class="footer-link" href="/contact">Contact</a>
         </div>
       </div>
-      <div class="flex flex-col gap-2 pt-6 text-xs text-[#8da3b3] sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-2 pt-6 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
         <p>© <span id="year">2026</span> CyberShield Check. All rights reserved.</p>
         <p>Think before you click. Stay one step ahead.</p>
       </div>
@@ -441,8 +438,3 @@ html = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-path = Path("/mnt/data/CyberShield_Check_Redesigned_Homepage.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created: {path}\nSize: {path.stat().st_size:,} bytes\nLines: {len(html.splitlines())}")
