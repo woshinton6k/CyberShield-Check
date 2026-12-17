@@ -28,8 +28,8 @@
       theme: {
         extend: {
           colors: {
-            slate: { 950: '#070b14', 900: '#0d1322', 850: '#121a2e', 800: '#19233c' },
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+            slate: { 950: '#0b0f17', 900: '#111827', 850: '#161f30', 800: '#1f293d' },
+            emerald: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -41,74 +41,64 @@
   </script>
   <style>
     body {
-      background-color: #070b14;
-      color: #e2e8f0;
+      background-color: #0b0f17;
+      color: #e5e7eb;
       overflow-x: hidden;
     }
-    .hero-glow {
+    .hero-surface {
       background:
-        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.22) 0%, rgba(7, 11, 20, 0) 52%),
-        radial-gradient(circle at 82% 10%, rgba(56, 189, 248, 0.14) 0%, rgba(7, 11, 20, 0) 50%),
-        radial-gradient(circle at 50% 30%, rgba(244, 63, 94, 0.12) 0%, rgba(7, 11, 20, 0) 58%);
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11) 0%, rgba(11, 15, 23, 0) 62%),
+        linear-gradient(180deg, #111827 0%, #0b0f17 100%);
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(18, 26, 46, 0.94) 0%, rgba(13, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.24);
-      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    .surface-panel {
+      background-color: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .glass-card:hover {
-      border-color: rgba(168, 85, 247, 0.45);
+    .chapter-divider {
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .float-badge {
-      animation: floatSlow 4s ease-in-out infinite;
     }
     button:active, a:active {
       transform: scale(0.98);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
+<body class="antialiased selection:bg-emerald-500/25 selection:text-white">
 
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-900">
-    <div id="readProgressBar" class="h-full w-0 bg-gradient-to-r from-violet-400 via-cyan-400 to-rose-400 transition-all duration-150"></div>
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-slate-900">
+    <div id="readProgressBar" class="h-full w-0 bg-emerald-500 transition-all duration-150"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="/" class="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 transition-transform duration-300 group-hover:scale-105">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </span>
         <span>CyberShield <span class="text-emerald-400">Check</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="/#tools" class="hover:text-emerald-400 transition">All Tools</a>
-        <a href="/cipher-lab" class="hover:text-cyan-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-amber-400 transition">Sci-Fi Lab</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="/#tools" class="hover:text-white transition">All Tools</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition shadow-md shadow-emerald-950/40">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-white font-semibold hover:bg-emerald-500 transition">Contact</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -122,73 +112,79 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">All Safety Tools</a>
-        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-cyan-400">Cipher Lab</a>
-        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-violet-400">AI Reality Check</a>
-        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-amber-400">Sci-Fi Lab</a>
+        <a href="/#tools" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">All Safety Tools</a>
+        <a href="/cipher-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Cipher Lab</a>
+        <a href="/ai_content-checker" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">AI Reality Check</a>
+        <a href="/sci-fi-lab" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Sci-Fi Lab</a>
         <a href="/guides" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-emerald-400 font-semibold">Security Guides</a>
-        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">About</a>
-        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-emerald-400">Privacy &amp; Terms</a>
+        <a href="/about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">About</a>
+        <a href="/privacy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white">Privacy &amp; Terms</a>
         <a href="mailto:official@cybershieldcheck.com" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mt-1 rounded-lg bg-emerald-600 px-3.5 py-2 text-center text-white font-semibold">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero-glow border-b border-slate-800/70 py-12 sm:py-16">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-      <div class="float-badge mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-violet-300">
-        <span class="h-2 w-2 rounded-full bg-violet-400 animate-pulse"></span>
-        Guide 07 Masterclass • AI Photos, Deepfake Videos &amp; Cloned Voice Scams
+  <!-- Hero Header -->
+  <section class="hero-surface border-b border-slate-800/90 py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+        Guide 07 • AI Photos, Deepfake Videos &amp; Cloned Voice Scams
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-        How to Spot <span class="text-violet-400">AI-Generated Photos</span>, <span class="text-cyan-400">Fake Videos</span> &amp; <span class="text-rose-400">Voice Clones</span>
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.15]">
+        How to Spot AI-Generated Photos, Fake Videos &amp; <span class="text-emerald-400">Voice Clones</span>
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+      <p class="mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
         Seeing and hearing are no longer automatic proof on the internet. Learn how to check the original source first, spot subtle visual and audio clues in synthetic media, and use a simple "hang up and call back" habit plus a family safe word to defeat cloned-voice scams.
       </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="/ai_content-checker" class="rounded-xl bg-violet-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-violet-950/50 hover:bg-violet-500 transition">
+      <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
+        <span>By <strong class="text-white">Mr. Soulwizard</strong></span>
+        <span>•</span>
+        <span>Updated <time datetime="2026-12-17">December 17, 2026</time></span>
+        <span>•</span>
+        <span>8 min read</span>
+      </div>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="/ai_content-checker" class="rounded-lg bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition">
           Open AI Reality Check ↗
         </a>
-        <a href="/guides" class="rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-violet-400/50 transition">
+        <a href="/guides" class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
           ← All 8 Guides
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Main Article + Sticky Chapter Sidebar -->
-  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6">
-    <div class="grid gap-8 lg:grid-cols-12">
+  <!-- Main Editorial Layout + Sticky Index -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
 
-      <!-- Sidebar -->
+      <!-- Sticky Sidebar -->
       <aside class="min-w-0 lg:col-span-4">
         <div class="space-y-6 lg:sticky lg:top-24">
-          <div class="glass-card rounded-2xl p-5">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapters in This Guide</div>
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">In This Guide</div>
             <nav class="mt-3.5 space-y-1.5 text-xs text-slate-300">
-              <a href="#ch-1" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">1. The Digital Mask &amp; Voice Double Analogy</a>
-              <a href="#ch-2" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">2. Check the Source First, Pixels Second</a>
-              <a href="#ch-3" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">3. Visual &amp; Video Clues to Inspect</a>
-              <a href="#ch-4" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">4. How AI Voice Cloning Scams Work</a>
-              <a href="#ch-5" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">5. Real-Life Scenario: Urgent Family Call</a>
-              <a href="#ch-6" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">6. Fake Celebrity Ads &amp; Investment Videos</a>
-              <a href="#ch-7" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">7. AI Media Myths vs. Everyday Facts</a>
-              <a href="#ch-8" class="block rounded-lg px-2.5 py-2 hover:bg-slate-800/80 hover:text-violet-400 transition">8. 30-Second Verification Routine</a>
+              <a href="#ch-1" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">01. Digital Masks and Borrowed Voices</a>
+              <a href="#ch-2" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">02. Check the Source First, Pixels Second</a>
+              <a href="#ch-3" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">03. Clues Inside Photos, Videos &amp; Calls</a>
+              <a href="#ch-4" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">04. How AI Voice Cloning Scams Operate</a>
+              <a href="#ch-5" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">05. Urgent Call Using a Loved One's Voice</a>
+              <a href="#ch-6" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">06. Fake Celebrity &amp; Investment Videos</a>
+              <a href="#ch-7" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">07. AI &amp; Deepfake Myths vs. Facts</a>
+              <a href="#ch-8" class="block rounded-lg px-2.5 py-1.5 hover:bg-slate-800/80 hover:text-emerald-400 transition">08. 30-Second Verification Routine</a>
             </nav>
           </div>
 
-          <div class="glass-card rounded-2xl p-5 border-cyan-500/25">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Inspect Suspicious Media</div>
+          <div class="surface-panel min-w-0 rounded-xl p-5 break-words">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Inspect Suspicious Media</div>
             <p class="mt-2 text-xs text-slate-300 leading-relaxed">
               Use our browser-based AI Reality Check to inspect file metadata, text phrasing patterns, and audio/visual warning signs.
             </p>
             <div class="mt-4 space-y-2">
-              <a href="/ai_content-checker" class="block w-full rounded-xl bg-violet-600 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-violet-500 transition">
+              <a href="/ai_content-checker" class="block w-full rounded-lg bg-emerald-600 px-4 py-2 text-center text-xs font-semibold text-white hover:bg-emerald-500 transition">
                 Launch AI Reality Check ↗
               </a>
-              <a href="/sender-check" class="block w-full rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-center text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition">
+              <a href="/sender-check" class="block w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-center text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition">
                 Check Suspicious Call/Text ↗
               </a>
             </div>
@@ -196,19 +192,19 @@
         </div>
       </aside>
 
-      <!-- Long-Form Masterclass Content -->
-      <article class="min-w-0 lg:col-span-8 space-y-8">
+      <!-- Long-Form Editorial Article -->
+      <article class="min-w-0 lg:col-span-8 space-y-10 break-words">
 
         <!-- Chapter 1 -->
-        <section id="ch-1" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 01 • The Core Mental Model</span>
+        <section id="ch-1" class="reveal min-w-0 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">01 • The Core Mental Model</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Digital Masks and Borrowed Voices</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              For generations, hearing a loved one's voice on the phone or watching a video clip of someone speaking was automatic proof that the person really said those words. Today, generative AI tools can create realistic images from a sentence of text, swap a person's face onto another speaker in a video (a <strong>deepfake</strong>), or clone someone's voice from just a few seconds of audio posted on social media, status updates, or voicemail.
+              For generations, hearing a loved one's voice on the phone or watching a video clip of someone speaking was automatic proof that the person really said those words. Today, generative AI tools can create realistic images from a sentence of text, swap a person's face onto another speaker in a video (a <strong class="text-white">deepfake</strong>), or clone someone's voice from just a few seconds of audio posted on social media, status updates, or voicemail.
             </p>
             <p>
-              Think of a deepfake or voice clone like a <strong>hyper-realistic theater mask</strong>. The mask itself is not magic—its power comes from making you trust a request immediately so you skip normal verification steps and rush into sending money, sharing codes, or forwarding misinformation.
+              Think of a deepfake or voice clone like a <strong class="text-white">hyper-realistic theater mask</strong>. The mask itself is not magic—its power comes from making you trust a request immediately so you skip normal verification steps and rush into sending money, sharing codes, or forwarding misinformation.
             </p>
             <p>
               Even when a clip is meant purely as entertainment or satire, stripping away the context and reposting it with a dramatic caption can trick thousands of people in minutes. Knowing how to slow down and check before reacting protects both your wallet and your judgment.
@@ -217,38 +213,38 @@
         </section>
 
         <!-- Chapter 2 -->
-        <section id="ch-2" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-cyan-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 02 • The #1 Investigation Rule</span>
+        <section id="ch-2" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">02 • The #1 Investigation Rule</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Check the Source First, and the Pixels Second</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
               Because modern AI media continues to improve rapidly, relying solely on squinting at pixels on a small phone screen is no longer enough—a polished fake might show no obvious glitches at all. Always verify in this order:
             </p>
             <ol class="list-decimal space-y-3 pl-5 text-slate-300">
-              <li><strong>Trace Where It Appeared First:</strong> Run a reverse image search (such as Google Lens or Bing Visual Search) to see if the photo is an old picture taken out of context, recycled from an unrelated event, or already debunked by reputable outlets.</li>
-              <li><strong>Check the Account &amp; Official Channels:</strong> If a video claims a public figure, bank, utility, or government agency announced a giveaway, emergency rule, or account freeze, visit their official website or verified account directly—never trust a newly created account, forwarded clip, or paid ad.</li>
-              <li><strong>Look for Content Credentials / Labels:</strong> Some images carry digital provenance tags (such as C2PA Content Credentials or platform "AI-generated" labels), though screenshots, crops, and chat forwards often strip those labels away.</li>
-              <li><strong>Evaluate What the Media Wants From You:</strong> Artificial urgency, secrecy, strong anger, gift cards, mobile transfers, crypto payments, or login requests are the loudest warning signs regardless of how real a photo or voice sounds.</li>
+              <li><strong class="text-white">Trace Where It Appeared First:</strong> Run a reverse image search (such as Google Lens or Bing Visual Search) to see if the photo is an old picture taken out of context, recycled from an unrelated event, or already debunked by reputable outlets.</li>
+              <li><strong class="text-white">Check the Account &amp; Official Channels:</strong> If a video claims a public figure, bank, utility, or government agency announced a giveaway, emergency rule, or account freeze, visit their official website or verified account directly—never trust a newly created account, forwarded clip, or paid ad.</li>
+              <li><strong class="text-white">Look for Content Credentials / Labels:</strong> Some images carry digital provenance tags (such as C2PA Content Credentials or platform "AI-generated" labels), though screenshots, crops, and chat forwards often strip those labels away.</li>
+              <li><strong class="text-white">Evaluate What the Media Wants From You:</strong> Artificial urgency, secrecy, strong anger, gift cards, mobile transfers, crypto payments, or login requests are the loudest warning signs regardless of how real a photo or voice sounds.</li>
             </ol>
           </div>
         </section>
 
         <!-- Chapter 3 -->
-        <section id="ch-3" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 03 • Visual &amp; Video Inspection</span>
+        <section id="ch-3" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Visual &amp; Video Inspection</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Clues Inside Photos, Videos &amp; Live Calls</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
             When you inspect a suspicious image or video clip—especially on a phone or computer—zoom in on details that generators and face-swappers frequently get wrong:
           </p>
           <div class="mt-5 overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full min-w-[460px] text-left text-xs sm:text-sm">
-              <thead class="border-b border-slate-800 bg-slate-950 font-mono text-slate-300">
+              <thead class="border-b border-slate-800 bg-slate-900 font-mono text-slate-300">
                 <tr>
                   <th class="p-3.5">Area to Check</th>
                   <th class="p-3.5">Common AI / Deepfake Signs</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/80 bg-slate-950/60 text-slate-300">
+              <tbody class="divide-y divide-slate-800/80 bg-slate-950/70 text-slate-300">
                 <tr>
                   <td class="p-3.5 font-semibold text-white">Hands, Teeth &amp; Ears</td>
                   <td class="p-3.5">Merged or extra fingers, uniform or blurry teeth, mismatched earrings, or glasses frames melting into skin</td>
@@ -274,8 +270,8 @@
         </section>
 
         <!-- Chapter 4 -->
-        <section id="ch-4" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-rose-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Chapter 04 • Audio Impersonation</span>
+        <section id="ch-4" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">04 • Audio Impersonation</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">How AI Voice Cloning Scams Operate</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
@@ -286,28 +282,27 @@
             </p>
           </div>
         </section>
-
         <!-- Chapter 5 -->
-        <section id="ch-5" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-amber-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">Chapter 05 • Real-Life Scenario</span>
+        <section id="ch-5" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">05 • Real-Life Scenario</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">The Frantic Call From an Unknown Number Using a Loved One's Voice</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              Imagine receiving a call or voice note from an unfamiliar number where a voice sounding just like your sibling, parent, or business partner says urgently: <em>"I'm stuck and need money sent right now—please don't call my normal number or tell anyone because my phone battery is almost dead."</em>
+              Imagine receiving a call or voice note from an unfamiliar number where a voice sounding just like your sibling, parent, or business partner says urgently: <em class="text-white">"I'm stuck and need money sent right now—please don't call my normal number or tell anyone because my phone battery is almost dead."</em>
             </p>
-            <div class="rounded-xl border border-violet-500/30 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-200">
-              <strong class="text-violet-400">Two Defenses That Beat Every Voice Clone:</strong>
-              <ul class="mt-2 list-disc space-y-1.5 pl-5">
-                <li><strong>Hang Up &amp; Dial Their Saved Number Yourself:</strong> End the incoming call and ring the person's real saved contact number (or call another trusted family member or colleague who can check on them).</li>
-                <li><strong>Use a Private Family Safe Word:</strong> Agree offline with close family members on a secret code word—never shared in group chats or social media—that anyone must say before an emergency transfer is ever sent.</li>
+            <div class="surface-panel rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-300 border-l-2 border-l-emerald-500">
+              <strong class="text-white">Two Defenses That Beat Every Voice Clone:</strong>
+              <ul class="mt-2.5 list-disc space-y-2 pl-5">
+                <li><strong class="text-white">Hang Up &amp; Dial Their Saved Number Yourself:</strong> End the incoming call and ring the person's real saved contact number (or call another trusted family member or colleague who can check on them).</li>
+                <li><strong class="text-white">Use a Private Family Safe Word:</strong> Agree offline with close family members on a secret code word—never shared in group chats or social media—that anyone must say before an emergency transfer is ever sent.</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Chapter 6 -->
-        <section id="ch-6" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Chapter 06 • Social Feed Traps</span>
+        <section id="ch-6" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">06 • Social Feed Traps</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Fake Celebrity Endorsements &amp; "Guaranteed Return" Videos</h2>
           <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
@@ -320,61 +315,77 @@
         </section>
 
         <!-- Chapter 7 -->
-        <section id="ch-7" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 07 • Myths vs. Facts</span>
+        <section id="ch-7" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">07 • Myths vs. Facts</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">AI &amp; Deepfake Myths vs. Everyday Facts</h2>
-          <div class="mt-4 space-y-4 text-sm text-slate-300 leading-relaxed">
-            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "An AI detector tool can prove with 100% certainty whether any photo or video is real."</div>
-              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> No automated detector is 100% infallible—heavy compression, filters, and cropping can confuse detectors. Treat automated checks as helpful clues alongside source verification and out-of-band confirmation.</p>
+          <div class="mt-4 divide-y divide-slate-800/80 border-y border-slate-800/80 text-sm text-slate-300 leading-relaxed">
+            <div class="py-4">
+              <div class="font-mono text-xs font-semibold text-slate-400">MYTH: "An AI detector tool can prove with 100% certainty whether any photo or video is real."</div>
+              <p class="mt-1.5"><strong class="text-emerald-400">FACT:</strong> No automated detector is 100% infallible—heavy compression, filters, and cropping can confuse detectors. Treat automated checks as helpful clues alongside source verification and out-of-band confirmation.</p>
             </div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-              <div class="font-mono text-xs font-bold text-rose-400">MYTH: "A live video call proves the person on screen is real."</div>
-              <p class="mt-1"><strong class="text-emerald-400">FACT:</strong> Real-time face-swap filters can run during live video calls. For high-stakes business or family money requests, confirm through a separate known phone number or pre-agreed approval step.</p>
+            <div class="py-4">
+              <div class="font-mono text-xs font-semibold text-slate-400">MYTH: "A live video call proves the person on screen is real."</div>
+              <p class="mt-1.5"><strong class="text-emerald-400">FACT:</strong> Real-time face-swap filters can run during live video calls. For high-stakes business or family money requests, confirm through a separate known phone number or pre-agreed approval step.</p>
             </div>
           </div>
         </section>
 
         <!-- Chapter 8 -->
-        <section id="ch-8" class="reveal glass-card rounded-2xl p-6 sm:p-8 scroll-mt-24 border-violet-500/30">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-violet-400">Chapter 08 • 30-Second Verification Routine</span>
+        <section id="ch-8" class="reveal chapter-divider min-w-0 pt-10 scroll-mt-24">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">08 • 30-Second Verification Routine</div>
           <h2 class="mt-1.5 text-2xl font-bold text-white">Pause, Verify, Confirm Before Acting</h2>
           <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <li><strong>Pause Before Paying or Sharing:</strong> Refusing to rush breaks the scammer's emotional pressure.</li>
-            <li><strong>Verify Through a Second Independent Channel:</strong> Call the person's known number or check official sources directly.</li>
-            <li><strong>Use Your Family Safe Word or Personal Question:</strong> Ask something only the real person would know.</li>
-            <li><strong>Tighten Public Social Privacy:</strong> Limit who can view or download your personal voice notes and videos online.</li>
+            <li><strong class="text-white">Pause Before Paying or Sharing:</strong> Refusing to rush breaks the scammer's emotional pressure.</li>
+            <li><strong class="text-white">Verify Through a Second Independent Channel:</strong> Call the person's known number or check official sources directly.</li>
+            <li><strong class="text-white">Use Your Family Safe Word or Personal Question:</strong> Ask something only the real person would know.</li>
+            <li><strong class="text-white">Tighten Public Social Privacy:</strong> Limit who can view or download your personal voice notes and videos online.</li>
           </ol>
 
           <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-5 text-xs font-mono">
-            <a href="/guide-wifi" class="text-cyan-400 hover:underline">← Previous: Guide 06 — Home &amp; Public Wi-Fi Safety</a>
-            <a href="/guide-money" class="text-rose-400 font-bold hover:underline">Next Masterclass: Guide 08 — Online Money &amp; 3-2-1 Backups →</a>
+            <a href="/guide-wifi" class="text-slate-300 hover:text-emerald-400 transition">← Previous: Guide 06 — Home &amp; Public Wi-Fi Safety</a>
+            <a href="/guide-money" class="text-emerald-400 font-semibold hover:underline">Next Guide: Guide 08 — Online Money &amp; 3-2-1 Backups →</a>
+          </div>
+        </section>
+
+        <!-- Author Note -->
+        <section class="reveal surface-panel min-w-0 rounded-xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">About the Author</div>
+              <div class="mt-1 text-sm font-bold text-white">Mr. Soulwizard — CyberShield Check</div>
+              <p class="mt-1 text-xs text-slate-300 leading-relaxed max-w-xl">
+                Plain-English guides and browser-only safety tools built to help everyday users protect their accounts, spot scams early, and browse with less stress.
+              </p>
+            </div>
+            <a href="/about" class="shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition text-center">
+              Read About Page →
+            </a>
           </div>
         </section>
 
         <!-- Suggested Pages -->
-        <section class="reveal glass-card rounded-2xl p-6 sm:p-8 border-cyan-500/25">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Suggested Pages Next</span>
+        <section class="reveal chapter-divider min-w-0 pt-10">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Suggested Pages Next</div>
           <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Related Tools &amp; Guides to Explore</h2>
           <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
             Put these habits into practice with our browser-based tools or read related safety guides:
           </p>
           <div class="mt-5 grid gap-3.5 sm:grid-cols-2">
-            <a href="/ai_content-checker" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-violet-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-violet-400">INTERACTIVE TOOL</div>
-              <div class="mt-1 text-sm font-bold text-white">AI Reality Check (Photo, Audio, Video &amp; Text) →</div>
+            <a href="/ai_content-checker" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">INTERACTIVE TOOL</div>
+              <div class="mt-1 text-sm font-semibold text-white">AI Reality Check (Photo, Audio, Video &amp; Text) →</div>
             </a>
-            <a href="/guide-phishing" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-amber-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-amber-400">GUIDE 04</div>
-              <div class="mt-1 text-sm font-bold text-white">Spotting Fake Links &amp; Urgent Alerts →</div>
+            <a href="/guide-phishing" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 04</div>
+              <div class="mt-1 text-sm font-semibold text-white">Spotting Fake Links &amp; Urgent Alerts →</div>
             </a>
-            <a href="/guide-money" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-rose-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-rose-400">GUIDE 08</div>
-              <div class="mt-1 text-sm font-bold text-white">Protecting Online Money &amp; 3-2-1 Backups →</div>
+            <a href="/guide-money" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">GUIDE 08</div>
+              <div class="mt-1 text-sm font-semibold text-white">Protecting Online Money &amp; 3-2-1 Backups →</div>
             </a>
-            <a href="/guides" class="rounded-xl border border-slate-800 bg-slate-950/85 p-4 hover:border-emerald-400/60 transition">
-              <div class="font-mono text-[11px] font-bold text-emerald-400">ALL GUIDES</div>
-              <div class="mt-1 text-sm font-bold text-white">Browse All 8 Plain-English Safety Guides →</div>
+            <a href="/guides" class="surface-panel rounded-xl p-4 hover:border-emerald-500/45 transition">
+              <div class="font-mono text-[11px] font-semibold text-emerald-400">ALL GUIDES</div>
+              <div class="mt-1 text-sm font-semibold text-white">Browse All 8 Plain-English Safety Guides →</div>
             </a>
           </div>
         </section>
@@ -384,34 +395,48 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/90 bg-slate-950 py-10 text-xs text-slate-400">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div><span class="font-semibold text-slate-200">© 2026 CyberShield Check (cybershieldcheck.com).</span> All rights reserved.</div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/password-checker" class="hover:text-emerald-400 transition">Password Tool</a>
-        <a href="/safety-checkup" class="hover:text-cyan-400 transition">Safety Checkup</a>
-        <a href="/sender-check" class="hover:text-amber-400 transition">Sender Guard</a>
-        <a href="/link-checker" class="hover:text-rose-400 transition">Link Spotter</a>
-        <a href="/cipher-lab" class="hover:text-sky-400 transition">Cipher Lab</a>
-        <a href="/ai_content-checker" class="hover:text-violet-400 transition">AI Reality Check</a>
-        <a href="/sci-fi-lab" class="hover:text-fuchsia-400 transition">Sci-Fi Lab</a>
+        <a href="/password-checker" class="hover:text-white transition">Password Tool</a>
+        <a href="/safety-checkup" class="hover:text-white transition">Safety Checkup</a>
+        <a href="/sender-check" class="hover:text-white transition">Sender Guard</a>
+        <a href="/link-checker" class="hover:text-white transition">Link Spotter</a>
+        <a href="/cipher-lab" class="hover:text-white transition">Cipher Lab</a>
+        <a href="/ai_content-checker" class="hover:text-white transition">AI Reality Check</a>
+        <a href="/sci-fi-lab" class="hover:text-white transition">Sci-Fi Lab</a>
         <a href="/guides" class="text-emerald-400 font-semibold transition">Guides</a>
-        <a href="/about" class="hover:text-emerald-400 transition">About</a>
-        <a href="/privacy" class="hover:text-emerald-400 transition">Privacy</a>
-        <a href="mailto:official@cybershieldcheck.com" class="hover:text-emerald-400 transition">Contact</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy</a>
+        <a href="mailto:official@cybershieldcheck.com" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
 
   <script>
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      document.getElementById('readProgressBar').style.width = `${pct}%`;
-    }, { passive: true });
-
     document.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('readProgressBar');
+      const revealEls = document.querySelectorAll('.reveal');
+
+      const showVisible = () => {
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+            el.classList.add('visible');
+          }
+        });
+      };
+
+      const updateProgress = () => {
+        if (bar) {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          bar.style.width = `${pct}%`;
+        }
+        showVisible();
+      };
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -419,8 +444,11 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      }, { threshold: 0.05 });
+
+      revealEls.forEach(el => observer.observe(el));
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      showVisible();
     });
   </script>
 </body>
